@@ -76,21 +76,39 @@ async function init() {
     return;
   }
   const list = $("list");
-  for (const item of idx.qcm) {
-    const row = document.createElement("button");
-    row.className = "qcm-row";
-    row.innerHTML = `<span class="qcm-icon ${esc(item.couleur || "violet")}">${iconSvg(item.icone)}</span>
-      <span class="qcm-text"><span class="qcm-name">${esc(item.titre)}</span><span class="qcm-meta"></span></span>${CHEVRON}`;
-    row.onclick = async () => {
-      try { start(await fetchYaml("qcm/" + item.fichier), item.titre); }
-      catch (e) { showError("Impossible de charger ce QCM : " + e.message); }
-    };
-    list.appendChild(row);
-    // nombre de questions, affiché une fois le fichier chargé
-    fetchYaml("qcm/" + item.fichier).then((d) => {
-      row.querySelector(".qcm-meta").textContent = d.questions.length + " questions";
-    }).catch(() => {});
+  // Format "sections" (QCM regroupés par matière) ; l'ancien format "qcm" (liste simple) reste accepté.
+  const sections = Array.isArray(idx.sections) ? idx.sections : [{ titre: null, qcm: idx.qcm || [] }];
+  for (const sec of sections) {
+    let container = list;
+    if (sec.titre) {
+      const block = document.createElement("section");
+      block.className = "qcm-section";
+      const n = (sec.qcm || []).length;
+      block.innerHTML = `<h2 class="section-title">${esc(sec.titre)}<span class="section-count">${n} QCM</span></h2>`;
+      const rows = document.createElement("div");
+      rows.className = "section-rows";
+      block.appendChild(rows);
+      list.appendChild(block);
+      container = rows;
+    }
+    for (const item of sec.qcm || []) container.appendChild(qcmRow(item));
   }
+}
+
+function qcmRow(item) {
+  const row = document.createElement("button");
+  row.className = "qcm-row";
+  row.innerHTML = `<span class="qcm-icon ${esc(item.couleur || "violet")}">${iconSvg(item.icone)}</span>
+    <span class="qcm-text"><span class="qcm-name">${esc(item.titre)}</span><span class="qcm-meta"></span></span>${CHEVRON}`;
+  row.onclick = async () => {
+    try { start(await fetchYaml("qcm/" + item.fichier), item.titre); }
+    catch (e) { showError("Impossible de charger ce QCM : " + e.message); }
+  };
+  // nombre de questions, affiché une fois le fichier chargé
+  fetchYaml("qcm/" + item.fichier).then((d) => {
+    row.querySelector(".qcm-meta").textContent = d.questions.length + " questions";
+  }).catch(() => {});
+  return row;
 }
 
 /* ---------- passage du QCM ---------- */

@@ -1,0 +1,532 @@
+# QCM : Sciences fondamentales - Mathématiques (CCTL) - 2e session
+# Source : correction CCTL Mathématiques (export du 07/12/2026)
+# Même format que sciences-numerique-cctl.yml (voir l'en-tête de ce fichier).
+# Images utilisées : mathematiques/q38.png et mathematiques/q39.png (mêmes graphes que le premier QCM).
+
+titre: "Sciences fondamentales - Mathématiques (CCTL) - 2"
+note_sur: 20
+
+bareme:
+  unique:
+    0: 1
+  multiple:
+    0: 1
+    1: 0.5
+    2: 0.2
+
+questions:
+  - id: 1
+    type: multiple
+    enonce: 'Si on lance 5 fois une pièce équilibrée, le nombre de "Faces" obtenues suit quelle loi de distribution ?'
+    propositions:
+      - {texte: "Loi de Poisson"}
+      - {texte: "Loi Binomiale", correcte: true}
+      - {texte: "Loi Géométrique"}
+      - {texte: "Loi Normale"}
+      - {texte: "Loi Uniforme discrète"}
+
+  - id: 2
+    type: multiple
+    enonce: "Dans un jeu à somme nulle simple, si une stratégie garantit à un joueur un gain minimum de X, quelle que soit la stratégie de l'adversaire, cette stratégie est dite :"
+    propositions:
+      - {texte: "Une stratégie d'entente coopérative tacite, par laquelle le joueur s'assure ce gain fixe en supposant que l'adversaire adoptera délibérément un comportement visant à minimiser les pertes globales du système."}
+      - {texte: "Aléatoire"}
+      - {texte: "Maximin (pour le joueur qui maximise son minimum)", correcte: true}
+      - {texte: "Dominée"}
+      - {texte: "Incomplète"}
+
+  - id: 3
+    type: multiple
+    enonce: "Quelle mesure statistique représente la valeur centrale qui sépare un ensemble de données ordonnées en deux moitiés égales ?"
+    propositions:
+      - {texte: "La moyenne"}
+      - {texte: "La médiane", correcte: true}
+      - {texte: "Le mode"}
+      - {texte: "L'écart-type"}
+      - {texte: "La variance"}
+
+  - id: 4
+    type: multiple
+    enonce: "Que mesure l'écart-type d'un ensemble de données ?"
+    propositions:
+      - {texte: "La valeur la plus fréquente."}
+      - {texte: "La tendance centrale des données."}
+      - {texte: "La dispersion", correcte: true}
+      - {texte: "Le nombre total d'observations."}
+      - {texte: "L'asymétrie de la distribution."}
+
+  - id: 5
+    type: multiple
+    enonce: "Si la moyenne d'un ensemble de notes d'examen est de 75 et l'écart-type est de 5, que pouvez-vous en déduire concernant la dispersion des notes ?"
+    propositions:
+      - {texte: "Toutes les notes sont comprises entre 70 et 80."}
+      - {texte: "La note la plus fréquente est 75."}
+      - {texte: "La plupart des notes se situent relativement près de 75, avec une dispersion typique d'environ 5 points autour de cette moyenne.", correcte: true}
+      - {texte: "Il y a autant de notes au-dessus qu'en dessous de 75."}
+      - {texte: "Les notes sont uniformément réparties."}
+
+  - id: 6
+    type: multiple
+    enonce: "Lorsqu'on utilise le Z-score pour détecter des anomalies, une valeur est typiquement considérée comme anormale si son Z-score est :"
+    propositions:
+      - {texte: "Proche de 0."}
+      - {texte: "Égal à 1."}
+      - {texte: "Inférieur à 1."}
+      - {texte: "Très élevé (par exemple, > 3) ou très bas (par exemple, < -3) en valeur absolue.", correcte: true}
+      - {texte: "Positif."}
+
+  - id: 7
+    type: multiple
+    enonce: "Voici un algorithme implémenté en Python. Quelle est sa complexité temporelle ?"
+    code: |
+      for i in range(len(arr) - 1):
+          for j in range(i + 1, len(arr)):
+              print(arr[i] * arr[j])
+    propositions:
+      - {texte: '$O(n)$'}
+      - {texte: '$O(n^2)$', correcte: true}
+      - {texte: '$O(n.m)$'}
+      - {texte: '$O(n^3)$'}
+
+  - id: 8
+    type: multiple
+    enonce: "À quoi sert principalement l'algorithme d'Euclide en cryptographie, notamment dans RSA ?"
+    propositions:
+      - {texte: "À générer de grands nombres premiers."}
+      - {texte: "À calculer le plus grand commun diviseur (PGCD) de deux nombres, étape clé pour vérifier des conditions ou calculer des inverses modulaires.", correcte: true}
+      - {texte: "À chiffrer directement des messages longs."}
+      - {texte: "À compresser les données avant chiffrement."}
+      - {texte: "À tester la robustesse d'une clé de chiffrement."}
+
+  - id: 9
+    type: multiple
+    enonce: "Le petit théorème de Fermat est un résultat en arithmétique modulaire. Quelle est son application ou sa généralisation directe en cryptographie ?"
+    propositions:
+      - {texte: "Il est utilisé pour factoriser rapidement de grands nombres."}
+      - {texte: "Il est un cas particulier du théorème d'Euler, qui est fondamental pour la validité de l'algorithme RSA (chiffrement et déchiffrement).", correcte: true}
+      - {texte: "Il permet de créer des fonctions de hachage sécurisées."}
+      - {texte: "Il sert à prouver la sécurité des chiffrements symétriques comme AES."}
+      - {texte: "Il définit la structure des courbes elliptiques utilisées en cryptographie."}
+
+  - id: 10
+    type: multiple
+    enonce: "Lorsqu'on compare un modèle théorique à des résultats expérimentaux, que peut indiquer une différence systématique et significative entre les deux ?"
+    propositions:
+      - {texte: "Toujours une erreur dans la collecte des données expérimentales."}
+      - {texte: "Que le modèle théorique est inutile et doit être abandonné."}
+      - {texte: "Que certaines hypothèses du modèle sont peut-être incorrectes ou incomplètes, ou que des facteurs non pris en compte influencent l'expérience.", correcte: true}
+      - {texte: "Que les outils de calcul utilisés pour le modèle sont défaillants."}
+      - {texte: "Que la théorie sous-jacente est fondamentalement fausse sans autre investigation."}
+
+  - id: 11
+    type: unique
+    enonce: "Pour estimer la « vraie » moyenne d'utilisation du CPU, un étudiant la calcule sur 10 minutes, puis 1 heure, puis 24 heures de relevés. Il obtient trois valeurs différentes, de plus en plus stables. De plus, l'histogramme sur 24 h ressemble bien davantage à la courbe théorique attendue que celui sur 10 min. Comment analyser ces observations ?"
+    propositions:
+      - {texte: "Les trois moyennes étant différentes, aucune ne peut estimer la vraie moyenne"}
+      - {texte: "Plus l'échantillon est grand, plus l'estimation empirique se rapproche de la valeur théorique et plus l'histogramme épouse la loi théorique", correcte: true}
+      - {texte: "La moyenne sur 10 minutes est la plus fiable car elle est plus récente"}
+      - {texte: "L'histogramme sur 10 min est plus fidèle car il contient moins de valeurs aberrantes"}
+
+  - id: 12
+    type: unique
+    enonce: "Un ingénieur mesure le temps d'exécution de son programme pour résoudre un problème et observe une croissance en $O(n^2)$. Par ailleurs, les études théoriques établissent que ce problème admet une solution en $O(n)$. Il en conclut : « Mes mesures montrent du $O(n^2)$, donc le problème est de complexité $O(n^2)$. » Quelle analyse de ce raisonnement est correcte ?"
+    propositions:
+      - {texte: "Le raisonnement est correct : même si la théorie annonce O(n), les constantes cachées de l'implémentation font que le programme est réellement en O(n²)"}
+      - {texte: "Le raisonnement est faux : ses mesures en O(n²) contredisent l'étude théorique en O(n), c'est donc l'étude théorique qui se trompe"}
+      - {texte: "Le raisonnement est faux : il a mesuré le pire cas de son algorithme, alors que la solution en O(n) correspond au cas moyen du même algorithme"}
+      - {texte: "Le raisonnement est faux : il confond la complexité de son programme (O(n²)) avec celle du problème (O(n)) ; sa mesure caractérise son implémentation, pas la difficulté intrinsèque du problème", correcte: true}
+
+  - id: 13
+    type: unique
+    enonce: "Une entreprise souhaite réduire la consommation énergétique de ses traitements informatiques. Elle compare trois algorithmes qui réalisent la même tâche sur un grand dataset. Quelle affirmation illustre le mieux une stratégie Green IT basée sur l'efficacité algorithmique ?"
+    code: |
+      Algorithme | Complexité  | Consommation énergétique estimée
+      A          | O(n²)       | Élevée
+      B          | O(n log n)  | Moyenne
+      C          | O(n)        | Faible
+    propositions:
+      - {texte: "L'algorithme A est préférable car la complexité n'a pas d'impact sur l'énergie consommée."}
+      - {texte: "L'algorithme B est moins écologique que A car O(n log n) est supérieur à O(n²)."}
+      - {texte: "Utiliser l'algorithme C pour réduire la consommation d'énergie, car il est le plus efficace.", correcte: true}
+      - {texte: "La consommation énergétique dépend uniquement du matériel, pas de l'algorithme."}
+      - {texte: "Tous les algorithmes ont la même empreinte carbone car la tâche est identique."}
+
+  - id: 14
+    type: unique
+    enonce: "Quelle définition correspond à la moyenne arithmétique ?"
+    propositions:
+      - {texte: "La valeur centrale d'une série"}
+      - {texte: "La somme des valeurs divisée par leur nombre", correcte: true}
+      - {texte: "La valeur la plus fréquente"}
+      - {texte: "La différence entre maximum et minimum"}
+      - {texte: "La valeur la plus grande"}
+
+  - id: 15
+    type: unique
+    enonce: "Une série avec une moyenne élevée et un écart-type élevé indique :"
+    propositions:
+      - {texte: "Données homogènes"}
+      - {texte: "Données très dispersées", correcte: true}
+      - {texte: "Données constantes"}
+      - {texte: "Absence de données"}
+      - {texte: "Corrélation parfaite"}
+
+  - id: 16
+    type: unique
+    enonce: "Si la médiane est inférieure à la moyenne, la distribution est :"
+    propositions:
+      - {texte: "Symétrique"}
+      - {texte: "Asymétrique à droite", correcte: true}
+      - {texte: "Asymétrique à gauche"}
+      - {texte: "Uniforme"}
+      - {texte: "Normale"}
+
+  - id: 17
+    type: unique
+    enonce: "Une valeur aberrante (outlier) influence principalement :"
+    propositions:
+      - {texte: "La médiane"}
+      - {texte: "La moyenne", correcte: true}
+      - {texte: "Les quantiles"}
+      - {texte: "Le mode"}
+      - {texte: "Le rang"}
+
+  - id: 18
+    type: unique
+    enonce: "Une corrélation proche de 0 signifie :"
+    propositions:
+      - {texte: "Relation forte"}
+      - {texte: "Absence de relation linéaire", correcte: true}
+      - {texte: "Relation parfaite"}
+      - {texte: "Absence de relation"}
+      - {texte: "Distribution normale"}
+
+  - id: 19
+    type: unique
+    enonce: "Deux joueurs A et B s'affrontent dans un tournoi au meilleur des 5 manches (le premier à 3 victoires remporte le tournoi). À chaque manche, A gagne avec probabilité p = 0.6, indépendamment. La probabilité que le tournoi se termine 'exactement en 4 manches' (A gagne la 4e) est :"
+    propositions:
+      - {texte: '$0{,}6^3 \times 0{,}4 = 0{,}0864$'}
+      - {texte: '$\dbinom{3}{2} \cdot (0.6)^3 (0.4)^1 = 0.2592$', correcte: true}
+      - {texte: '$\dbinom{4}{3} \cdot (0.6)^3 (0.4)^1 = 0.3456$'}
+      - {texte: '$(0.6)^4 = 0.1296$'}
+      - {texte: '$\dbinom{3}{2} \cdot (0.6)^2 (0.4)^2 = 0.1728$'}
+    explication: 'A doit gagner exactement 2 des 3 premières manches ($\binom{3}{2}$ façons), puis gagner la 4e : $\binom{3}{2}(0.6)^2(0.4) \times 0.6 = 0.2592$.'
+
+  - id: 20
+    type: unique
+    enonce: "Dans un jeu de stratégie par équipes, deux équipes A et B marquent des points indépendamment. La probabilité que A marque à un tour donné est 0.3 et que B marque est 0.5. La probabilité qu'au même tour ni **A** ni **B** ne marque est :"
+    propositions:
+      - {texte: "0.15"}
+      - {texte: "0.20"}
+      - {texte: "0.30"}
+      - {texte: "0.35", correcte: true}
+      - {texte: "0.50"}
+    explication: '$P = (1-0.3)(1-0.5) = 0.7 \times 0.5 = 0.35$ (événements indépendants).'
+
+  - id: 21
+    type: unique
+    enonce: "Un jeu de cartes utilise un paquet de 32 cartes (7 à As, 4 couleurs). Un joueur tire 2 cartes sans remise. La probabilité que les deux cartes soient de la même couleur (même enseigne) est :"
+    propositions:
+      - {texte: '$\frac{8}{32} \times \frac{8}{32} = \frac{1}{16}$'}
+      - {texte: '$\frac{8}{32} \times \frac{7}{32}$'}
+      - {texte: '$\frac{7}{31} \approx 0{,}226$', correcte: true}
+      - {texte: '$\frac{7}{31}$'}
+      - {texte: '$\frac{4}{31}$'}
+    explication: |
+      Dans un paquet de 32 cartes, il y a 4 couleurs (enseignes) et 8 cartes par couleur.
+      Après avoir tiré une première carte, il reste 31 cartes dont 7 de la même couleur que la première.
+      La probabilité que la deuxième carte soit de la même couleur que la première est donc : $P(\text{même couleur}) = 7/31 \approx 0.2258$
+
+  - id: 22
+    type: unique
+    enonce: 'Dans un jeu de rôle, le nombre de monstres qui attaquent un personnage par heure suit une loi de Poisson de paramètre $\lambda = 3$. La probabilité de recevoir exactement 2 attaques en une heure est :'
+    propositions:
+      - {texte: '$\frac{9}{2}e^{-3} \approx 0{,}224$', correcte: true}
+      - {texte: '$3e^{-3}$'}
+      - {texte: '$e^{-3}$'}
+      - {texte: '$\frac{27}{6}e^{-3}$'}
+      - {texte: '$e^{-3}/2$'}
+    explication: '$P(X=2) = e^{-3}\dfrac{3^2}{2!} = \dfrac{9}{2}e^{-3} \approx 0{,}224$.'
+
+  - id: 23
+    type: unique
+    enonce: "Considérez la matrice de gains suivante (Joueur 1 / ligne). Ce jeu admet-il un point selle, et si oui, lequel ?"
+    code: |2
+           G   D
+      H    5   1
+      B    2   4
+    propositions:
+      - {texte: "Oui, en (H, G) avec valeur v = 5"}
+      - {texte: "Oui, en (B, D) avec valeur v = 4"}
+      - {texte: "Non, les stratégies mixtes sont nécessaires", correcte: true}
+      - {texte: "Oui, en (B, G) avec valeur v = 2"}
+      - {texte: "Oui, en (H, D) avec valeur v = 1"}
+
+  - id: 24
+    type: unique
+    enonce: "Dans un jeu vidéo, un personnage a une probabilité p = 0.25 de trouver un objet rare à chaque coffre ouvert. Le joueur ouvre les coffres jusqu'à trouver son premier objet rare. L'espérance du nombre de coffres ouverts est :"
+    propositions:
+      - {texte: "0.25"}
+      - {texte: "1"}
+      - {texte: "3"}
+      - {texte: "4", correcte: true}
+      - {texte: "8"}
+    explication: 'Le nb de coffres ouverts X suit une loi géométrique de paramètre p = 0.25. Donc l''espérance est $E[X] = 1/p = 1/0.25 = 4$.'
+
+  - id: 25
+    type: unique
+    enonce: "Un investisseur mise sur un jeu financier : avec probabilité 0,4, il gagne 200 € ; avec probabilité 0,6, il perd 80 €. La variance du gain X est :"
+    propositions:
+      - {texte: "56"}
+      - {texte: "3 136"}
+      - {texte: "11 904"}
+      - {texte: "18 816", correcte: true}
+      - {texte: "1 600"}
+    explication: |
+      $E(X) = 0{,}4 \times 200 + 0{,}6 \times (-80) = 80 - 48 = 32$
+      $E(X^2) = 0{,}4 \times 200^2 + 0{,}6 \times (-80)^2 = 19840$
+      $V(X) = E(X^2) - E(X)^2 = 19840 - 32^2 = 18816$
+
+  - id: 26
+    type: unique
+    enonce: "Une série temporelle de consommation électrique contient quelques pics très importants dus à des pannes de capteurs.\nUn analyste souhaite détecter les anomalies restantes dans les données.\nQuelle méthode est généralement la plus appropriée dans ce contexte ?"
+    propositions:
+      - {texte: "Le z-score basé sur la moyenne et l'écart-type."}
+      - {texte: "Un seuil fixé à 90 % de la valeur maximale observée."}
+      - {texte: "Une méthode robuste basée sur la médiane et la MAD (Median Absolute Deviation).", correcte: true}
+      - {texte: "Une détection aléatoire de 5 % des observations."}
+    explication: "Les valeurs extrêmes influencent fortement la moyenne et l'écart-type utilisés par le z-score. Les statistiques robustes (médiane et MAD) sont beaucoup moins sensibles aux valeurs aberrantes déjà présentes dans les données."
+
+  - id: 27
+    type: unique
+    enonce: "Pour surveiller la température d'un équipement industriel, une règle est définie :\n« Toute observation supérieure à 95 % de la température maximale observée est considérée comme anormale. »\nQuel est le principal risque de cette approche ?"
+    propositions:
+      - {texte: "Elle nécessite le calcul de la médiane."}
+      - {texte: "Elle ignore totalement la notion de dispersion des données.", correcte: true}
+      - {texte: "Elle est toujours plus robuste que l'IQR."}
+      - {texte: "Elle ne peut être appliquée qu'à des séries stationnaires."}
+    explication: "Le seuil dépend uniquement de la valeur maximale observée. Il ne tient pas compte de la variabilité globale des données et peut donc être peu représentatif du comportement habituel de la série."
+
+  - id: 28
+    type: unique
+    enonce: "Une borne de recharge reçoit en moyenne $12$ véhicules par heure.\nChaque borne peut traiter en moyenne $4$ véhicules par heure.\nOn souhaite modéliser le nombre minimal $n$ de bornes nécessaires pour éviter une saturation permanente du système.\nQuel modèle est le plus approprié ?"
+    propositions:
+      - {texte: '$n = 12 + 4$'}
+      - {texte: '$n = \frac{4}{12}$'}
+      - {texte: '$4n \geq 12$', correcte: true}
+      - {texte: '$12n \geq 4$'}
+    explication: "La capacité totale du système est $4n$ véhicules par heure. Elle doit être au moins égale au flux entrant de $12$ véhicules par heure."
+
+  - id: 29
+    type: unique
+    enonce: "Un site souhaite recommander des produits à un utilisateur.\nPour chaque produit $i$, on dispose :\n• d'une note moyenne $r_i$ donnée par les utilisateurs ;\n• d'un score de similarité $s_i$ avec les préférences de l'utilisateur.\n\nOn souhaite construire un score unique favorisant à la fois la qualité du produit et sa pertinence pour l'utilisateur. Quel modèle choisir ?"
+    propositions:
+      - {texte: '$Score_i = r_i + s_i$', correcte: true}
+      - {texte: '$Score_i = r_i - s_i$'}
+      - {texte: '$Score_i = \frac{r_i}{s_i}$'}
+      - {texte: '$Score_i = \frac{1}{r_i\, s_i}$'}
+    explication: "L'objectif est de combiner les deux informations disponibles dans un indicateur unique. Le modèle additif est la formulation la plus simple répondant à ce besoin."
+
+  - id: 30
+    type: unique
+    enonce: "Un serveur informatique tombe en panne en moyenne 2 fois par jour. Si ce nombre de pannes suit une loi de Poisson, quelle est la probabilité qu'il n'y ait strictement aucune panne un jour donné ?"
+    propositions:
+      - {texte: "1"}
+      - {texte: '$1 - e^{-2}$'}
+      - {texte: "0.5"}
+      - {texte: '$e^{-2}$', correcte: true}
+      - {texte: '$2e^{-2}$'}
+    explication: '$P(X=0) = e^{-\lambda}\dfrac{\lambda^0}{0!} = e^{-2}$.'
+
+  - id: 31
+    type: unique
+    enonce: "Si l'on ajoute une constante positive C à toutes les valeurs d'un jeu de données statistiques, quel est l'impact sur l'écart-type de cette série ?"
+    propositions:
+      - {texte: "Il est multiplié par la racine carrée de C."}
+      - {texte: "Il augmente de C."}
+      - {texte: "Il reste inchangé.", correcte: true}
+      - {texte: "Il diminue de C."}
+      - {texte: "Il est divisé par C."}
+
+  - id: 32
+    type: unique
+    enonce: "Quelle est l'espérance mathématique (la moyenne théorique) du résultat d'un lancer de dé équilibré à 6 faces ?"
+    propositions:
+      - {texte: "3"}
+      - {texte: "3.5", correcte: true}
+      - {texte: "4.75"}
+      - {texte: "6"}
+      - {texte: "21"}
+    explication: '$E = \dfrac{1+2+3+4+5+6}{6} = \dfrac{21}{6} = 3{,}5$.'
+
+  - id: 33
+    type: unique
+    enonce: 'Dans une modélisation de file d''attente basique (type M/M/1), si le taux d''arrivée des requêtes $\lambda$ est strictement supérieur au taux de traitement du système $\mu$, que se passe-t-il à long terme ?'
+    propositions:
+      - {texte: "Le système atteint un état stationnaire stable."}
+      - {texte: "La file se vide périodiquement."}
+      - {texte: "La longueur de la file augmente indéfiniment.", correcte: true}
+      - {texte: "Le temps d'attente moyen tend vers zéro."}
+      - {texte: 'Le taux de traitement $\mu$ augmente automatiquement pour compenser.'}
+
+  - id: 34
+    type: unique
+    enonce: "Quelle affirmation décrit le mieux la caractéristique principale d'un jeu à somme nulle entre deux joueurs ?"
+    propositions:
+      - {texte: "Il n'existe jamais de point selle dans ce type de jeu."}
+      - {texte: "La somme des gains (ou pertes) des deux joueurs est constante à chaque issue.", correcte: true}
+      - {texte: "Les joueurs peuvent coopérer pour augmenter le gain commun total."}
+      - {texte: "Les paiements de chaque joueur sont toujours égaux à la fin de la partie."}
+      - {texte: "Ce jeu ne peut être résolu qu'avec des stratégies mixtes aléatoires."}
+
+  - id: 35
+    type: unique
+    enonce: "Bien que très efficace en moyenne, quelle est la complexité asymptotique de l'algorithme de tri rapide (QuickSort) dans le pire des cas ?"
+    propositions:
+      - {texte: '$O(1)$'}
+      - {texte: '$O(n)$'}
+      - {texte: '$O(n \log n)$'}
+      - {texte: '$O(n^2)$', correcte: true}
+      - {texte: '$O(2^n)$'}
+
+  - id: 36
+    type: unique
+    enonce: "Quelle est la complexité temporelle d'un parcours en profondeur (DFS) ou en largeur (BFS) sur un graphe modélisé par des listes d'adjacence, comprenant V sommets (Vertices) et E arêtes (Edges) ?"
+    propositions:
+      - {texte: '$O(V^2)$'}
+      - {texte: '$O(V \ast E)$'}
+      - {texte: '$O(V + E)$', correcte: true}
+      - {texte: '$O(E^2)$'}
+      - {texte: '$O(1)$'}
+
+  - id: 37
+    type: unique
+    enonce: 'En statistiques inférentielles, que signifie exactement le fait qu''un estimateur (comme la moyenne empirique) soit dit "sans biais" ?'
+    propositions:
+      - {texte: "Il garantit de ne jamais commettre d'erreur sur un échantillon donné."}
+      - {texte: "Sa variance est toujours strictement nulle."}
+      - {texte: "Il est résistant et robuste face aux valeurs aberrantes."}
+      - {texte: "Son espérance mathématique est égale à la vraie valeur du paramètre qu'il cherche à estimer.", correcte: true}
+      - {texte: "Il est obligatoirement calculé sur la population entière."}
+
+  - id: 38
+    type: unique
+    image: "mathematiques/q38.png"
+    enonce: "À partir du graphe pondéré ci-dessus, on souhaite aller du sommet A au sommet F en minimisant le coût total du chemin. Quel est le plus court chemin de A vers F ?"
+    propositions:
+      - {texte: "A→B→D→F, coût total = 12"}
+      - {texte: "A→C→E→F, coût total = 9"}
+      - {texte: "A→C→D→E→F, coût total = 6", correcte: true}
+      - {texte: "A→B→D→E→F, coût total = 10"}
+      - {texte: "A→C→D→F, coût total = 8"}
+
+  - id: 39
+    type: unique
+    image: "mathematiques/q39.png"
+    enonce: "On considère le graphe non orienté pondéré suivant. Les nombres indiqués sur les arêtes représentent les coûts de connexion entre les sommets. Quel est le coût total de l'arbre couvrant minimal (ACM) de ce graphe ?"
+    propositions:
+      - {texte: "6"}
+      - {texte: "7"}
+      - {texte: "8"}
+      - {texte: "9", correcte: true}
+      - {texte: "10"}
+
+  - id: 40
+    type: unique
+    enonce: "Un graphe simple est un graphe qui :"
+    propositions:
+      - {texte: "Ne contient ni arêtes multiples entre deux sommets distincts, ni boucles.", correcte: true}
+      - {texte: "Peut contenir des arêtes multiples entre deux sommets, mais pas de boucles."}
+      - {texte: "Ne contient aucun cycle."}
+      - {texte: "Est nécessairement connexe."}
+      - {texte: "Peut relier un sommet à lui-même par une arête, à condition qu'il n'y ait pas d'arêtes multiples."}
+    explication: |
+      1. VRAI : c'est la définition d'un graphe simple : ni arêtes multiples, ni boucles.
+      2. FAUX : un graphe avec des arêtes multiples est un multigraphe.
+      3. FAUX : un graphe simple peut contenir des cycles (par exemple un triangle) ; c'est un arbre qui n'en contient pas.
+      4. FAUX : la connexité ne fait pas partie de la définition ; un graphe simple peut avoir plusieurs composantes.
+      5. FAUX : une arête reliant un sommet à lui-même est une boucle, interdite dans un graphe simple.
+
+  - id: 41
+    type: unique
+    enonce: "Une équipe entraîne quotidiennement un modèle de machine learning sur une infrastructure cloud. Quelle action aura, en général, l'impact le plus déterminant sur les émissions de CO₂e ?"
+    propositions:
+      - {texte: "Compresser les logs applicatifs générés pendant l'entraînement."}
+      - {texte: "Déporter l'exécution vers une région cloud dont le mix électrique est fortement décarboné.", correcte: true}
+      - {texte: "Remplacer l'infrastructure GPU actuelle par des GPU plus récents, avec un meilleur ratio performance/watt."}
+      - {texte: "Paralléliser l'entraînement sur davantage de GPU pour réduire le temps d'exécution total."}
+      - {texte: "Augmenter la taille des batchs afin de réduire le nombre d'itérations nécessaires."}
+    explication: |
+      Compresser les logs : FAUX. Le stockage des logs pèse très peu face au calcul GPU.
+      Région décarbonée : VRAI. L'intensité carbone de l'électricité varie d'un facteur 10 à 20 selon les régions. C'est le levier le plus important.
+      GPU plus récents : FAUX. Le gain est réel mais limité (facteur 1,5 à 3), et la fabrication du nouveau matériel a sa propre empreinte.
+      Paralléliser sur plus de GPU : FAUX. On réduit la durée, mais l'énergie totale (nombre de GPU × temps) reste similaire, voire augmente.
+      Augmenter la taille des batchs : FAUX. Chaque itération coûte plus cher, donc le calcul total reste comparable.
+
+  - id: 42
+    type: multiple
+    enonce: 'Quelles affirmations sont exactes concernant l''algorithme d''Euclide dans RSA ?
+
+      Rappel des notations : $N = p \cdot q$ avec $p$ et $q$ premiers ; $\varphi(N) = (p-1)(q-1)$ ; $E$ est l''exposant public ; $d$ est l''exposant privé, tel que $E \cdot d \equiv 1$ modulo $\varphi(N)$.'
+    propositions:
+      - {texte: 'Il permet de vérifier que $E$ est premier avec $\varphi(N)$, condition pour que $E$ soit inversible modulo $\varphi(N)$.', correcte: true}
+      - {texte: 'Sa version étendue fournit les coefficients de Bézout, qui permettent d''obtenir l''inverse $d$ de $E$ modulo $\varphi(N)$.', correcte: true}
+      - {texte: 'Il permet de factoriser rapidement $N$.'}
+      - {texte: "Il reste rapide même sur de très grands nombres, car son nombre d'étapes croît avec le nombre de chiffres et non avec la valeur des nombres.", correcte: true}
+      - {texte: "Il sert à chiffrer chaque caractère du message."}
+    explication: |
+      1. VRAI : Euclide calcule $\text{pgcd}(E, \varphi(N))$ ; $E$ est inversible modulo $\varphi(N)$ si et seulement si ce pgcd vaut 1.
+      2. VRAI : on obtient $E \cdot u + \varphi(N) \cdot v = 1$, et $d = u$ modulo $\varphi(N)$.
+      3. FAUX : Euclide calcule un pgcd, il ne factorise pas ; la difficulté de factoriser $N$ fonde la sécurité de RSA.
+      4. VRAI : d'après le théorème de Lamé, le nombre d'étapes est au plus environ 5 fois le nombre de chiffres du plus petit nombre.
+      5. FAUX : le chiffrement $C \equiv M^E$ modulo $N$ se fait par exponentiation modulaire rapide ; Euclide ne sert qu'à la génération des clés.
+
+  - id: 43
+    type: multiple
+    enonce: 'Quelles affirmations justifient que le déchiffrement RSA, $M \equiv C^d$ modulo $N$, permet de retrouver le message initial ?
+
+      Rappel des notations : $N = p \cdot q$ avec $p$ et $q$ premiers ; $\varphi(N) = (p-1)(q-1)$ ; $E$ est l''exposant public ; $d$ est l''exposant privé (clé de déchiffrement) ; $C \equiv M^E$ modulo $N$ est le message chiffré.'
+    propositions:
+      - {texte: 'Parce que $d$ est choisi tel que $E \cdot d \equiv 1$ modulo $\varphi(N)$, c''est-à-dire $E \cdot d = 1 + k \cdot \varphi(N)$ pour un certain entier $k$.', correcte: true}
+      - {texte: 'Parce que, d''après le théorème d''Euler, $M^{\varphi(N)} \equiv 1$ modulo $N$ lorsque $M$ est premier avec $N$, donc $M^{E \cdot d} \equiv M$ modulo $N$', correcte: true}
+      - {texte: 'Parce que $\varphi(N)$ est public'}
+      - {texte: 'Parce que $M^N \equiv 1$ modulo $N$ pour tout $M$'}
+      - {texte: "Parce que l'exponentiation modulaire est une opération facilement réversible sans clé"}
+    explication: |
+      1. VRAI : la clé privée $d$ est construite comme l'inverse de $E$ modulo $\varphi(N)$, d'où $E \cdot d = 1 + k\,\varphi(N)$.
+      2. VRAI : $M^{E \cdot d} = M^{1 + k\varphi(N)} = M \cdot (M^{\varphi(N)})^k \equiv M \cdot 1^k \equiv M \pmod N$, grâce au théorème d'Euler.
+      3. FAUX : $\varphi(N)$ est secret ; le connaître permettrait de calculer $d$.
+      4. FAUX : faux en général, par exemple $2^{15} \equiv 8 \pmod{15}$.
+      5. FAUX : sans la clé privée, inverser l'exponentiation modulaire est difficile ; c'est ce qui fonde la sécurité de RSA.
+
+  - id: 44
+    type: unique
+    enonce: 'Le parchemin commence par « $9153$ ». Quel résultat donne le déchiffrement de ce message, chiffré par un décalage de César de clé $K = 4$ (modulo $10$) ?'
+    propositions:
+      - {texte: "3597"}
+      - {texte: "5311"}
+      - {texte: "5719", correcte: true}
+      - {texte: "4608"}
+      - {texte: "9153"}
+    explication: |
+      Chaque chiffre est remplacé par (c − 4) mod 10 : 9 → 5, 1 → 7 (car −3 mod 10 = 7), 5 → 1 et 3 → 9 (car −1 mod 10 = 9). On retrouve bien le début de la latitude, 57°19'. Chaque distracteur correspond à une erreur type :
+      • 3597 : le décalage est appliqué dans le mauvais sens (+4).
+      • 5311 : la valeur absolue est utilisée à la place du modulo (|1 − 4| = 3 et |3 − 4| = 1).
+      • 4608 : la clé utilisée est K = 5.
+      • 9153 : aucun déchiffrement n'a été appliqué.
+
+  - id: 45
+    type: unique
+    enonce: 'On cherche à factoriser le module RSA $N = 3233$ en testant les diviseurs premiers dans l''ordre croissant. Quel est le premier facteur trouvé ?'
+    propositions:
+      - {texte: "3"}
+      - {texte: "7"}
+      - {texte: "47"}
+      - {texte: "53", correcte: true}
+      - {texte: "61"}
+    explication: |
+      $3233 = 53 \times 61$ et $\sqrt{3233} \approx 56{,}9$. En testant les diviseurs premiers dans l'ordre croissant, le premier qui divise $3233$ est $53$.
+      • $3$ : ne divise pas $3233$, car la somme des chiffres vaut $11$.
+      • $7$ : ne divise pas $3233$, car $3233 = 7 \times 461 + 6$.
+      • $47$ : ne divise pas $3233$, car $3233 = 47 \times 68 + 37$.
+      • $61$ : c'est le second facteur ; il dépasse $\sqrt{3233}$ et n'est jamais atteint, puisqu'on trouve $53$ avant.
