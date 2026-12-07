@@ -1,0 +1,1007 @@
+# QCM : Sciences fondamentales - Sciences du numérique (CCTL) - 2e session
+# Source : correction CCTL Sciences du numérique (export du 07/12/2026)
+# Format : voir sciences-numerique-cctl.yml
+# Images attendues dans images/sciences-numerique-2/ : graphe-abc.png, graphe-abcde-1.png, graphe-abcde-2.png
+
+titre: "Sciences fondamentales - Sciences du numérique (CCTL) - 2"
+note_sur: 20
+
+bareme:
+  unique:
+    0: 1
+  multiple:
+    0: 1
+    1: 0.5
+    2: 0.2
+
+questions:
+  - id: 1
+    type: unique
+    enonce: "Un système d'exploitation assure la gestion de la mémoire. Parmi les affirmations suivantes, laquelle est correcte, et quel outil permet d'en analyser l'utilisation ?"
+    propositions:
+      - {texte: "L'OS ne gère pas la mémoire virtuelle ; l'outil `top` permet seulement de mesurer la température du CPU."}
+      - {texte: "L'OS exécute uniquement les processus en mémoire vive ; la commande `df` (Linux) permet d'analyser leur consommation."}
+      - {texte: "L'OS réserve toute la mémoire au noyau ; la commande `vmstat` sert uniquement à surveiller le trafic réseau."}
+      - {texte: "L'OS alloue la mémoire aux processus et peut utiliser un espace de swap ; la commande `free` (Linux) permet d'afficher l'état de la mémoire et du swap.", correcte: true}
+      - {texte: "L'OS alloue la mémoire de manière fixe au démarrage ; l'outil Task Manager (Windows) est incapable d'afficher l'utilisation de la RAM."}
+
+  - id: 2
+    type: unique
+    enonce: "Dans une régression linéaire, la pente représente :"
+    propositions:
+      - {texte: "La moyenne des valeurs"}
+      - {texte: "L'évolution de y en fonction de x", correcte: true}
+      - {texte: "La variance"}
+      - {texte: "La médiane"}
+      - {texte: "La fréquence"}
+
+  - id: 3
+    type: unique
+    enonce: "Un étudiant souhaite tester les performances d'un serveur web sous charge. Quelle démarche illustre correctement l'identification des ressources, l'expérimentation et la collecte des données ?"
+    propositions:
+      - {texte: "Lire uniquement la documentation du serveur sans exécuter de tests."}
+      - {texte: "Utiliser un générateur de charge comme Apache JMeter ou ab (ApacheBench) pour simuler des requêtes, puis collecter les temps de réponse et le taux d'erreur.", correcte: true}
+      - {texte: "Installer un antivirus sur le serveur et relever le nombre de fichiers analysés."}
+      - {texte: "Exécuter une commande `ls` répétée en boucle et compter le nombre de lignes affichées."}
+      - {texte: "Consulter les journaux système sans lancer aucune expérimentation et conclure à la robustesse du serveur."}
+
+  - id: 4
+    type: unique
+    enonce: "Un administrateur collecte les mesures suivantes sur un serveur réseau. Quelle recommandation est la plus appropriée pour optimiser le réseau et la sécurité du serveur ?"
+    code: |
+      Heure | Bande passante (Mbps) | Latence (ms) | Perte (%) | Temp. CPU (°C)
+      9h    | 200                   | 15           | 0,5       | 65
+      10h   | 450                   | 25           | 1,2       | 78
+      11h   | 500                   | 30           | 2,0       | 82
+      12h   | 300                   | 20           | 0,8       | 70
+    propositions:
+      - {texte: "Maintenir la configuration actuelle ; la température CPU n'est pas préoccupante."}
+      - {texte: "Augmenter les connexions sans contrôle risque de saturer le réseau et de surchauffer le CPU."}
+      - {texte: "Réduire la bande passante aux heures creuses pour économiser de l'énergie."}
+      - {texte: "Ignorer la latence et le taux de perte, car seule la température CPU est importante."}
+      - {texte: "Prioriser le trafic critique (QoS) aux heures de pointe et surveiller/rafraîchir le serveur pour éviter une surchauffe CPU.", correcte: true}
+
+  - id: 5
+    type: unique
+    enonce: "Lors d'une campagne de mesure, plusieurs valeurs sont manquantes et certains capteurs semblent avoir été déconnectés. Quelle action est la plus appropriée avant de commencer l'analyse ?"
+    propositions:
+      - {texte: "Ignorer les données manquantes et poursuivre directement l'analyse."}
+      - {texte: "Vérifier la qualité des données collectées et documenter les problèmes observés.", correcte: true}
+      - {texte: "Supprimer aléatoirement d'autres observations."}
+      - {texte: "Remplacer toutes les valeurs manquantes par zéro sans justification."}
+    explication: "Avant toute analyse, il est nécessaire d'évaluer la qualité des données afin d'identifier les erreurs de mesure, les valeurs manquantes ou les problèmes de collecte."
+
+  - id: 6
+    type: unique
+    enonce: "Quel est l'objectif de la méthode des moindres carrés ?"
+    propositions:
+      - {texte: "Maximiser la moyenne"}
+      - {texte: "Minimiser la somme des carrés des erreurs", correcte: true}
+      - {texte: "Trier les données"}
+      - {texte: "Supprimer les valeurs extrêmes"}
+      - {texte: "Calculer la médiane"}
+
+  - id: 7
+    type: unique
+    enonce: "Quelle affirmation décrit **le mieux** le principe du Green IT ?"
+    propositions:
+      - {texte: "Utiliser le numérique pour réduire l'impact environnemental d'autres secteurs (transport, agriculture, énergie...)"}
+      - {texte: "Réduire l'impact environnemental du numérique lui-même, sur l'ensemble de son cycle de vie", correcte: true}
+      - {texte: "Développer des logiciels open source pour favoriser l'accès au numérique"}
+      - {texte: "Utiliser des énergies renouvelables pour alimenter les data centers uniquement"}
+      - {texte: "Concevoir des logiciels et sites web plus légers pour consommer moins de ressources"}
+
+  - id: 8
+    type: unique
+    enonce: "Une droite de régression est définie par :"
+    propositions:
+      - {texte: "Deux moyennes"}
+      - {texte: "Une pente et une ordonnée à l'origine", correcte: true}
+      - {texte: "Un écart-type"}
+      - {texte: "Une fréquence"}
+      - {texte: "Une médiane"}
+
+  - id: 9
+    type: multiple
+    enonce: "En Python, la fonction `math.factorial(n)` calcule $n!$. Quel est le résultat de `math.factorial(0)` ?"
+    propositions:
+      - {texte: "0"}
+      - {texte: "-1"}
+      - {texte: "Une erreur"}
+      - {texte: "1", correcte: true}
+      - {texte: "Non défini"}
+
+  - id: 10
+    type: multiple
+    enonce: "Quel outil permet d'observer les processus et l'utilisation des ressources ?"
+    propositions:
+      - {texte: "L'explorateur de fichiers"}
+      - {texte: "L'éditeur de registre"}
+      - {texte: "Le panneau de configuration"}
+      - {texte: "Le navigateur Internet"}
+      - {texte: "Le gestionnaire de tâches", correcte: true}
+
+  - id: 11
+    type: unique
+    enonce: 'On dispose des données suivantes : $(x, y) = (1,2), (2,3), (3,5)$. On veut ajuster la droite de régression linéaire $y = a + bx$ par la méthode des moindres carrés. Quelle est la valeur correcte de la pente $b$ ?'
+    propositions:
+      - {texte: "0,5"}
+      - {texte: "1"}
+      - {texte: "1,5", correcte: true}
+      - {texte: "2"}
+      - {texte: "2,5"}
+    explication: |
+      Moyennes : $\bar{x} = (1+2+3)/3 = 2$ et $\bar{y} = (2+3+5)/3 = 10/3 \approx 3{,}33$
+      Numérateur : $\sum (x_i - \bar{x})(y_i - \bar{y}) = (-1)(-1{,}33) + (0)(-0{,}33) + (1)(1{,}67) = 3$
+      Dénominateur : $\sum (x_i - \bar{x})^2 = 1 + 0 + 1 = 2$
+      Donc $b = 3/2 = 1{,}5$
+
+  - id: 12
+    type: multiple
+    enonce: "Quel est le rôle principal d'un \"pilote de périphérique\" (driver) dans un système d'exploitation ?"
+    propositions:
+      - {texte: "Optimiser la vitesse de calcul du processeur."}
+      - {texte: "Permettre au système d'exploitation de communiquer avec et de contrôler un composant matériel spécifique.", correcte: true}
+      - {texte: "Gérer l'interface graphique pour l'utilisateur."}
+      - {texte: "Stocker les fichiers système importants."}
+      - {texte: "Assurer la sécurité du réseau."}
+
+  - id: 13
+    type: unique
+    enonce: "Voici un programme python. Comment le compléter pour représenter les données sous forme d'histogramme ?"
+    code: |
+      import matplotlib.pyplot as plt
+      data = [2, 3, 3, 4, 4, 4, 5, 6]
+    propositions:
+      - {texte: "`plt.plot.hist(data)`"}
+      - {texte: "`plt.line(data)`"}
+      - {texte: "`plt.hist(data)`", correcte: true}
+      - {texte: "`plt.bar(data)`"}
+      - {texte: "`plt.scatter(data)`"}
+
+  - id: 14
+    type: multiple
+    enonce: "Soit le code suivant en Python (≥ 3.7), sélectionner les **propositions correctes** : (2 propositions)"
+    code: |
+      d = dict()
+      d["3"] = "foo"
+      d["2"] = "bar"
+      # === BREAK POINT 1 ===
+      print(d)
+      d["2"] = "baz"
+      del d["3"]
+      # === BREAK POINT 2 ===
+      print(d["2"])
+      print(d.get("3"))
+      # === BREAK POINT 3 ===
+      d = dict()
+      d[(1, 2)] = "foo"
+      d[[1, 2]] = "bar"
+      print(d)
+    propositions:
+      - {texte: "Le BREAK POINT 1 affichera : `{'2': 'bar', '3': 'foo'}`."}
+      - {texte: "Le BREAK POINT 2 affichera `baz`, puis soulèvera une erreur `KeyError`."}
+      - {texte: "Le BREAK POINT 2 affichera `baz`, puis `None`", correcte: true}
+      - {texte: "Le BREAK POINT 3 déclenchera une erreur `TypeError: unhashable type: 'tuple'` à l'instruction `d[(1, 2)] = \"foo\"`"}
+      - {texte: "Le BREAK POINT 3 déclenchera une erreur `TypeError: unhashable type: 'list'` à l'instruction `d[[1, 2]] = \"bar\"`", correcte: true}
+    explication: |
+      A faux. Depuis Python 3.7, un dict conserve l'ordre d'insertion. On obtient donc {'3': 'foo', '2': 'bar'}, et non {'2': 'bar', '3': 'foo'}.
+      B faux. d.get("3") renvoie None quand la clé est absente. C'est d["3"] qui lèverait une KeyError.
+      C vrai. baz puis None.
+      D faux. Un tuple est immuable, donc hachable, et peut servir de clé.
+      E vrai. Une liste est mutable, donc non hachable.
+
+  - id: 15
+    type: unique
+    enonce: "On dispose d'un nuage de points représentant la relation entre deux variables quantitatives. Pour appliquer la méthode des moindres carrés et obtenir la droite de régression linéaire, il faut :"
+    propositions:
+      - {texte: "Minimiser la somme des valeurs absolues des résidus"}
+      - {texte: "Minimiser la somme des carrés des résidus", correcte: true}
+      - {texte: "Maximiser le coefficient de corrélation linéaire"}
+      - {texte: "Minimiser la variance de la variable explicative"}
+      - {texte: "Maximiser la moyenne des résidus"}
+
+  - id: 16
+    type: multiple
+    enonce: "Pourquoi le système d'exploitation isole-t-il les processus en mémoire ?"
+    propositions:
+      - {texte: "Pour améliorer l'affichage"}
+      - {texte: "Pour empêcher un processus d'accéder à un autre processus", correcte: true}
+      - {texte: "Pour réduire la taille de la mémoire utilisée"}
+      - {texte: "Pour accélérer leur lancement"}
+      - {texte: "Pour faciliter la sauvegarde des fichiers éventuellement créés"}
+
+  - id: 17
+    type: multiple
+    enonce: "Pour trouver si un élément `x` est présent dans une liste Python `ma_liste` triée, quelle méthode de recherche est généralement plus efficace qu'une recherche séquentielle pour les grandes listes ?"
+    propositions:
+      - {texte: "Parcourir la liste avec une boucle `while`."}
+      - {texte: "La recherche dichotomique (binaire).", correcte: true}
+      - {texte: "Utiliser `ma_liste.find(x)`."}
+      - {texte: "Convertir la liste en ensemble puis chercher."}
+      - {texte: "Mélanger la liste puis chercher."}
+
+  - id: 18
+    type: multiple
+    enonce: "En Python, pour calculer la somme des `N` premiers entiers positifs (1 + 2 + ... + `N`), quelle est la formule mathématique directe souvent utilisée pour une solution efficace ?"
+    propositions:
+      - {texte: "`N * N`"}
+      - {texte: "Une boucle `for` additionnant chaque nombre."}
+      - {texte: "`N * (N+1) / 2`", correcte: true}
+      - {texte: "`N + (N-1) + (N-2)`"}
+      - {texte: "`pow(N, N+1)`"}
+
+  - id: 19
+    type: multiple
+    enonce: "Sélectionne les propositions correctes concernant les fonctions de hachage :\nRappel des termes :\n• Clé : identifiant d'une donnée\n• Valeur : donnée associée à la clé\n• Hash : résultat de h(clé)."
+    propositions:
+      - {texte: 'Une fonction de hachage $h$ est une application de $U$, l''ensemble des clés possibles, dans un ensemble fini, typiquement $\{0, \dots, m-1\}$ où $m$ est le nombre de cases de la table.', correcte: true}
+      - {texte: 'Une fonction de hachage $h$ est une application de $U$, l''ensemble des clés possibles, dans un ensemble infini.'}
+      - {texte: 'Une collision se définit par : $h(k_1) = h(k_2)$ avec $k_1 \neq k_2$.', correcte: true}
+      - {texte: 'Le temps de calcul de $h(\text{clé})$ dépend du nombre d''éléments déjà stockés dans la table.'}
+      - {texte: "Si une donnée est insérée avec un hash existant et une clé différente, elle remplace automatiquement l'ancienne donnée"}
+
+  - id: 20
+    type: multiple
+    enonce: "Qu'est-ce qu'un \"processus\" dans un système d'exploitation ?"
+    propositions:
+      - {texte: "Un fichier stocké sur le disque dur."}
+      - {texte: "Une instance d'un programme en cours d'exécution, avec son propre espace mémoire et ses ressources.", correcte: true}
+      - {texte: "Un thread léger exécutant une fonction."}
+      - {texte: "Un pilote de périphérique matériel."}
+      - {texte: "Une commande tapée dans le terminal."}
+
+  - id: 21
+    type: multiple
+    enonce: "Pour calculer la factorielle d'un nombre n (notée n!) en Python, quelle approche est correcte si n=0 (sachant que 0!=1) ?"
+    propositions:
+      - {texte: "Une fonction qui retourne 0."}
+      - {texte: "Une fonction qui multiplie les nombres de 1 à n−1."}
+      - {texte: "Une fonction qui retourne 1 si n=0, et n×(n−1)! si n>0 (approche récursive ou itérative équivalente).", correcte: true}
+      - {texte: "Utiliser la fonction `math.log(n)`."}
+      - {texte: "Lever une exception car la factorielle n'est pas définie pour 0."}
+
+  - id: 22
+    type: multiple
+    enonce: "Que permet le code suivant ?"
+    code: |
+      import pandas as pd
+      data = pd.read_excel('data.xlsx')
+      data.head()
+    propositions:
+      - {texte: "Lire un fichier Excel", correcte: true}
+      - {texte: "Ecrire un fichier Excel"}
+      - {texte: "Extraire les premières lignes d'un tableur", correcte: true}
+      - {texte: "Découper des données tabulées"}
+      - {texte: "Récupérer les métadonnées"}
+
+  - id: 23
+    type: unique
+    enonce: "Une équipe souhaite analyser l'évolution de la température d'un moteur industriel au cours d'une journée afin d'identifier d'éventuelles anomalies. Quelle ressource est la plus appropriée pour collecter les données nécessaires ?"
+    propositions:
+      - {texte: "Un questionnaire distribué aux opérateurs."}
+      - {texte: "Un capteur de température enregistrant les mesures à intervalles réguliers.", correcte: true}
+      - {texte: "Une estimation réalisée par le responsable de maintenance."}
+      - {texte: "Un rapport financier de l'entreprise."}
+    explication: "L'objectif est de mesurer l'évolution d'une variable physique dans le temps. Un capteur fournissant des mesures régulières est la ressource la plus adaptée."
+
+  - id: 24
+    type: multiple
+    enonce: "Quel paradigme de programmation met l'accent sur l'utilisation de fonctions comme des entités de première classe, l'immuabilité des données et l'évitement des effets de bord ?"
+    propositions:
+      - {texte: "Programmation impérative."}
+      - {texte: "Programmation orientée objet."}
+      - {texte: "Programmation fonctionnelle.", correcte: true}
+      - {texte: "Programmation procédurale."}
+      - {texte: "Programmation logique."}
+
+  - id: 25
+    type: multiple
+    enonce: "En Python, pour trouver le plus grand commun diviseur (PGCD) de deux nombres entiers `a` et `b`, quelle fonction du module `math` peut-on utiliser directement ?"
+    propositions:
+      - {texte: "`math.factorial()`"}
+      - {texte: "`math.sqrt()`"}
+      - {texte: "`math.lcm()`"}
+      - {texte: "`math.gcd()`", correcte: true}
+      - {texte: "`math.modf()`"}
+
+  - id: 26
+    type: multiple
+    enonce: 'On cherche à estimer la droite de régression linéaire ($y = a + bx$) par la méthode des moindres carrés à partir de n couples $(x_i, y_i)$. Quelle est l''expression correcte du coefficient (b) (la pente) ?'
+    propositions:
+      - {texte: '$b = \dfrac{COV(x,y)}{VAR(x,y)}$', correcte: true}
+      - {texte: '$b = \dfrac{\sum (x_i - \bar{x})(y_i - \bar{y})}{\sum (x_i - \bar{x})^2}$', correcte: true}
+      - {texte: '$b = \dfrac{\sum (x_i - \bar{x})^2}{\sum (y_i - \bar{y})^2}$'}
+      - {texte: '$b = \dfrac{\sum (y_i - \bar{y})}{\sum (x_i - \bar{x})}$'}
+      - {texte: '$b = \dfrac{\sum (x_i y_i)}{\sum (x_i^2)}$'}
+
+  - id: 27
+    type: unique
+    image: "sciences-numerique-2/graphe-abcde-1.png"
+    enonce: "On considère le graphe suivant. On commence le parcours depuis le sommet A. **Les voisins d'un sommet sont visités par ordre alphabétique.** Quel est l'ordre **de première visite** des sommets si on utilise la méthode **DFS** ?"
+    propositions:
+      - {texte: "A, B, C, D, E"}
+      - {texte: "A, C, B, E, D"}
+      - {texte: "A, B, D, E, C", correcte: true}
+      - {texte: "A, B, C, E, D"}
+      - {texte: "A, C, B, D, E"}
+    explication: |
+      DFS suit un chemin le plus loin possible avant de revenir en arrière, en visitant les voisins par ordre alphabétique. Depuis A, on va en B, puis en D (cul-de-sac). On revient en B pour aller en E, puis on remonte jusqu'à A pour visiter C. Ordre final : A, B, D, E, C.
+      • A, B, C, D, E : c'est un parcours en largeur (BFS).
+      • A, C, B, E, D ; A, C, B, D, E : ce sont des ordres DFS possibles, mais qui ne respectent pas l'ordre alphabétique.
+      • A, B, C, E, D : ce n'est ni un DFS ni un BFS, puisqu'on visite C avant d'avoir terminé la branche de B, et E avant D.
+
+  - id: 28
+    type: unique
+    enonce: "Quel est l'intérêt d'un histogramme ?"
+    propositions:
+      - {texte: "Montrer la relation entre deux variables"}
+      - {texte: "Visualiser la répartition des valeurs", correcte: true}
+      - {texte: "Calculer la moyenne"}
+      - {texte: "Trier les données"}
+      - {texte: "Calculer la corrélation"}
+
+  - id: 29
+    type: unique
+    image: "sciences-numerique-2/graphe-abc.png"
+    enonce: "On considère le graphe suivant. Quelle représentation Python est une matrice d'adjacence correcte de ce graphe, les sommets étant rangés dans l'ordre A, B, C ?"
+    propositions:
+      - texte: |
+          graph = {
+              "A": ["C"],
+              "B": ["C"],
+              "C": ["B"]
+          }
+        code: true
+      - texte: |
+          graph = [
+              [1,1,1],
+              [1,1,1],
+              [1,1,1]
+          ]
+        code: true
+      - texte: |
+          graph = {
+              "A": ["B","C"],
+              "B": ["A"],
+              "C": ["A"]
+          }
+        code: true
+      - texte: |
+          graph = [
+              [0,1,0],
+              [1,0,1],
+              [0,1,0]
+          ]
+        code: true
+      - texte: |
+          graph = [
+              [0,1,1],
+              [1,0,0],
+              [1,0,0]
+          ]
+        code: true
+        correcte: true
+    explication: |
+      Le graphe possède 2 arêtes, A–B et A–C. Ligne A : [0,1,1] ; ligne B : [1,0,0] ; ligne C : [1,0,0]. La matrice est symétrique car le graphe est non orienté.
+      • Dictionnaire A: [B, C], B: [A], C: [A] : c'est la bonne liste d'adjacence de ce graphe, mais pas une matrice.
+      • Dictionnaire A: [C], B: [C], C: [B] : ce n'est pas une matrice, et il ne décrit pas le bon graphe.
+      • Matrice [[0,1,0],[1,0,1],[0,1,0]] : elle décrit le chemin A–B–C (B relié à C au lieu de A relié à C).
+      • Matrice remplie de 1 : elle décrit un graphe complet avec des boucles.
+
+  - id: 30
+    type: unique
+    enonce: "Quel graphique est adapté pour représenter la relation entre deux variables ?"
+    propositions:
+      - {texte: "Histogramme"}
+      - {texte: "Nuage de points", correcte: true}
+      - {texte: "Diagramme circulaire"}
+      - {texte: "Barre"}
+      - {texte: "Boxplot"}
+
+  - id: 31
+    type: multiple
+    enonce: "Nous disposons du tableau `data` suivant. Quelle instruction Python permet de calculer la moyenne des températures ?"
+    code: |2
+         weathersit  temperature       hum  windspeed
+      0           2      34.4167  0.805833   0.160446
+      1           2      36.3478  0.696087   0.248539
+      2           1      19.6364  0.437273   0.248309
+      3           1      20.0000  0.590435   0.160296
+      4           1      22.6957  0.436957   0.186900
+    propositions:
+      - {texte: "`data.mean()`"}
+      - {texte: "`data.average()`"}
+      - {texte: "`data[\"temperature\"].mean()`", correcte: true}
+      - {texte: "`mean(data)`"}
+      - {texte: "`data[0].mean()`"}
+
+  - id: 32
+    type: multiple
+    enonce: "Si vous devez fréquemment vérifier si un mot de passe saisi par un utilisateur existe dans une grande liste de mots de passe compromis (sans vous soucier de l'ordre), quelle structure offre une recherche rapide en moyenne ?"
+    propositions:
+      - {texte: "Une liste chaînée simple"}
+      - {texte: "Un tableau trié"}
+      - {texte: "Une table de hachage", correcte: true}
+      - {texte: "Une file de priorité"}
+      - {texte: "Une pile"}
+
+  - id: 33
+    type: multiple
+    enonce: "Que représente la variable `graph` définie ci-dessous ? (une seule bonne réponse)"
+    code: |
+      graph = [
+          [0, 1, 1],
+          [1, 0, 0],
+          [1, 0, 0]
+      ]
+    propositions:
+      - {texte: "Une liste d'adjacence d'un graphe à 3 sommets."}
+      - {texte: "La matrice d'adjacence d'un graphe non orienté à 3 sommets et 2 arêtes.", correcte: true}
+      - {texte: "La matrice d'adjacence d'un graphe non orienté à 3 sommets et 3 arêtes."}
+      - {texte: "La matrice d'adjacence d'un graphe orienté à 3 sommets et 2 arcs."}
+      - {texte: "La matrice d'incidence d'un graphe à 3 sommets et 3 arêtes."}
+    explication: |
+      graph[i][j] vaut 1 si les sommets i et j sont reliés, 0 sinon : c'est une matrice d'adjacence. Elle est symétrique, donc le graphe est non orienté. Elle contient quatre 1, et chaque arête est comptée deux fois (graph[i][j] et graph[j][i]) : le graphe a donc 2 arêtes, 0–1 et 0–2.
+      • Liste d'adjacence : elle associerait à chaque sommet la liste de ses voisins, par exemple {0: [1, 2], 1: [0], 2: [0]}.
+      • 3 arêtes : ce serait un triangle, avec aussi graph[1][2] = graph[2][1] = 1.
+      • Graphe orienté à 2 arcs : la matrice ne contiendrait que deux 1, par exemple graph[0][1] et graph[0][2] ; ici, elle est symétrique.
+      • Matrice d'incidence : elle croise les sommets et les arêtes (une colonne par arête) ; avec 3 arêtes, chaque colonne contiendrait exactement deux 1, ce qui n'est pas le cas ici.
+
+  - id: 34
+    type: unique
+    enonce: "Quel énoncé décrit correctement une fonction essentielle d'un système d'exploitation et l'outil d'analyse correspondant ?"
+    propositions:
+      - {texte: "L'OS gère l'accès concurrent aux ressources matérielles ; l'outil Gestionnaire des tâches (Windows) permet d'observer l'utilisation du processeur et de la mémoire.", correcte: true}
+      - {texte: "L'OS fournit uniquement une interface graphique pour l'utilisateur ; l'outil Wireshark permet de surveiller la consommation de RAM."}
+      - {texte: "L'OS se limite à lancer des applications ; l'outil `top` (Linux) sert à modifier le code source des programmes en cours d'exécution."}
+      - {texte: "L'OS exécute directement toutes les instructions matérielles sans médiation ; l'outil `perf` (Linux) est un antivirus intégré."}
+      - {texte: "L'OS gère uniquement le réseau ; l'outil Process Explorer sert exclusivement à tracer les requêtes HTTP."}
+
+  - id: 35
+    type: unique
+    enonce: "Parmi les propositions suivantes, laquelle **décrit le mieux** le cycle de vie complet d'un équipement numérique pris en compte par le Green IT ?"
+    propositions:
+      - {texte: "Extraction des matières premières, fabrication, distribution, utilisation, fin de vie", correcte: true}
+      - {texte: "Achat, utilisation, revente"}
+      - {texte: "Conception, développement logiciel, déploiement, maintenance"}
+      - {texte: "Achat, utilisation, mise à jour, remplacement"}
+      - {texte: "Fabrication, utilisation, recyclage uniquement"}
+
+  - id: 36
+    type: unique
+    enonce: "Quelle fonction Python est utilisée pour tracer un nuage de points avec matplotlib ?"
+    propositions:
+      - {texte: "`plt.hist()`"}
+      - {texte: "`plt.scatter()`", correcte: true}
+      - {texte: "`plt.boxplot()`"}
+      - {texte: "`plt.bar()`"}
+      - {texte: "`plt.line()`"}
+
+  - id: 37
+    type: unique
+    enonce: "Parmi les propositions suivantes, laquelle décrit correctement un rôle du système d'exploitation et l'outil d'analyse associé ?"
+    propositions:
+      - {texte: "L'OS planifie l'exécution des processus ; la commande `top` (Linux) permet de visualiser en temps réel leur consommation CPU.", correcte: true}
+      - {texte: "L'OS compile le code source des applications ; l'outil Task Manager (Windows) est un compilateur intégré."}
+      - {texte: "L'OS fournit uniquement une interface graphique ; l'outil `strace` (Linux) sert à mesurer la consommation de mémoire en pourcentage."}
+      - {texte: "L'OS exécute directement les programmes sans isolation ; l'outil `dstat` permet de désinstaller automatiquement les applications."}
+      - {texte: "L'OS se limite à gérer les fichiers ; l'outil `htop` (Linux) est utilisé pour tracer le trafic réseau."}
+
+  - id: 38
+    type: multiple
+    enonce: "Quel composant principal d'un système d'exploitation gère les ressources matérielles (CPU, mémoire, périphériques) ?"
+    propositions:
+      - {texte: "L'interface utilisateur graphique (GUI)"}
+      - {texte: "Le système de fichiers"}
+      - {texte: "Le noyau (Kernel)", correcte: true}
+      - {texte: "L'interpréteur de commandes (Shell)"}
+      - {texte: "Les pilotes de périphériques uniquement"}
+
+  - id: 39
+    type: unique
+    enonce: 'On souhaite résoudre le système : $\begin{cases} 2x + y = 5 \\ x - y = 1 \end{cases}$ Quel programme Python est le plus approprié ?'
+    propositions:
+      - texte: |
+          import numpy as np
+
+          A = np.array([[2,1],
+                        [1,-1]])
+          b = np.array([5,1])
+
+          x = np.linalg.solve(A,b)
+          print(x)
+        code: true
+        correcte: true
+      - texte: |
+          import numpy as np
+
+          A = np.array([[2,1],
+                        [1,-1]])
+
+          print(np.mean(A))
+        code: true
+      - texte: |
+          x = 2 + 1
+          print(x)
+        code: true
+      - texte: |
+          print("solution")
+        code: true
+    explication: "`numpy.linalg.solve()` est spécifiquement conçu pour résoudre des systèmes linéaires sous forme matricielle."
+
+  - id: 40
+    type: multiple
+    enonce: "Quel type d'outil d'analyse système permet de visualiser l'utilisation du CPU et de la mémoire par les processus en cours d'exécution ?"
+    propositions:
+      - {texte: "Un défragmenteur de disque."}
+      - {texte: "Un compilateur."}
+      - {texte: "Un gestionnaire de tâches ou moniteur système (ex: `top` sous Linux, Gestionnaire des tâches sous Windows).", correcte: true}
+      - {texte: "Un éditeur de registre."}
+      - {texte: "Un client FTP."}
+
+  - id: 41
+    type: unique
+    enonce: "On souhaite simuler un parcours en largeur (BFS) et un parcours en profondeur (DFS) sur un graphe en Python. Parmi les propositions suivantes, laquelle est correcte ?"
+    propositions:
+      - {texte: "BFS et DFS explorent les sommets dans le même ordre, donc le choix de l'algorithme n'a aucune importance."}
+      - {texte: "DFS explore toujours les voisins les plus éloignés en priorité, BFS explore les sommets dans l'ordre inverse de l'insertion dans le graphe."}
+      - {texte: "BFS est uniquement applicable aux graphes orientés, DFS uniquement aux graphes non orientés."}
+      - {texte: "BFS utilise une pile (stack) pour gérer les sommets à explorer, DFS utilise une file (queue)."}
+      - {texte: "BFS explore tous les voisins d'un sommet avant de passer au niveau suivant ; DFS explore d'abord un chemin le plus loin possible avant de revenir en arrière.", correcte: true}
+    explication: |
+      1. FAUX : BFS et DFS visitent en général les sommets dans des ordres différents.
+      2. FAUX : cette description ne correspond ni à BFS ni à DFS.
+      3. FAUX : BFS et DFS s'appliquent aussi bien aux graphes orientés qu'aux graphes non orientés.
+      4. FAUX : c'est l'inverse : BFS utilise une file (FIFO), DFS une pile (LIFO) ou la récursivité.
+      5. VRAI : BFS explore le graphe niveau par niveau ; DFS suit un chemin le plus loin possible, puis revient en arrière (backtracking).
+
+  - id: 42
+    type: unique
+    enonce: 'Un analyste souhaite mesurer la relation linéaire entre deux variables stockées dans les tableaux NumPy $x$ et $y$. Quelle instruction permet d''obtenir le coefficient de corrélation de Pearson ?'
+    propositions:
+      - {texte: "`np.sum(x-y)`"}
+      - {texte: "`np.corrcoef(x,y)[0,1]`", correcte: true}
+      - {texte: "`np.max(x*y)`"}
+      - {texte: "`np.var(x+y)`"}
+    explication: "La fonction `corrcoef()` calcule la matrice de corrélation dont l'élément `[0,1]` correspond à la corrélation entre `x` et `y`.\n(NB : la correction officielle coche la proposition A, ce qui semble être une erreur de saisie : d'après son propre commentaire, la bonne réponse est B, `np.corrcoef(x,y)[0,1]`.)"
+
+  - id: 43
+    type: multiple
+    enonce: "Quelle instruction faut-il exécuter pour que ce dictionnaire représente un graphe non orienté ? (une seule bonne réponse)"
+    code: |
+      graph = {'A': ['B', 'C'], 'B': [], 'C': ['A']}
+    propositions:
+      - {texte: "`graph['B'].append('A')`", correcte: true}
+      - {texte: "`graph['A'].append('B')`"}
+      - {texte: "`graph['C'].append('B')`"}
+      - {texte: "`graph['B'].append('C')`"}
+      - {texte: "`graph['C'].append('A')`"}
+    explication: |
+      Dans un graphe non orienté, chaque arête apparaît dans les deux listes d'adjacence. Ici, A–C est bien présente dans les deux sens ('C' dans la liste de A, 'A' dans celle de C), mais A–B n'apparaît que dans la liste de A. Il faut donc ajouter 'A' dans la liste de B : graph['B'].append('A').
+      • graph['A'].append('B') et graph['C'].append('A') : ces arêtes sont déjà présentes, on créerait un doublon.
+      • graph['C'].append('B') et graph['B'].append('C') : on créerait une arête B–C qui n'existe pas dans le graphe, et elle ne serait elle-même présente que dans un seul sens.
+
+  - id: 44
+    type: multiple
+    image: "sciences-numerique-2/graphe-abcde-2.png"
+    enonce: "On considère le graphe suivant. On part du sommet A et les voisins d'un sommet sont visités par ordre alphabétique. Quel est l'ordre de première visite des sommets avec l'algorithme **DFS** ? (une seule bonne réponse)"
+    propositions:
+      - {texte: "A, B, C, D, E"}
+      - {texte: "A, C, B, D, E"}
+      - {texte: "A, B, D, E, C", correcte: true}
+      - {texte: "E, D, B, C, A"}
+      - {texte: "A, B, D, C, E"}
+    explication: |
+      DFS suit un chemin le plus loin possible avant de revenir en arrière, en visitant les voisins par ordre alphabétique. Depuis A, on va en B, puis en D, puis en E (cul-de-sac). On remonte jusqu'à A pour visiter C. Ordre final : A, B, D, E, C.
+      • A, B, C, D, E : c'est un parcours en largeur (BFS).
+      • A, C, B, D, E : c'est un ordre DFS possible, mais qui ne respecte pas l'ordre alphabétique.
+      • E, D, B, C, A : c'est l'ordre de fin de traitement (post-ordre), pas l'ordre de première visite.
+      • A, B, D, C, E : le parcours revient en arrière avant d'avoir exploré E, le voisin de D.
+
+  - id: 45
+    type: multiple
+    enonce: "Un data center souhaite réduire son empreinte énergétique. Les mesures actuelles sont les suivantes. Parmi les actions suivantes, lesquelles sont les plus efficaces pour réduire l'empreinte carbone ?"
+    code: |
+      Ressource                  | Consommation annuelle | CO₂ émis annuel
+      Serveurs physiques (50)    | 500 000 kWh           | 250 t
+      Serveurs virtualisés (20)  | 120 000 kWh           | 60 t
+      Éclairage et climatisation | 80 000 kWh            | 40 t
+    propositions:
+      - {texte: "Remplacer uniquement les serveurs virtuels par des modèles plus puissants."}
+      - {texte: "Virtualiser davantage de serveurs pour réduire le nombre de machines physiques.", correcte: true}
+      - {texte: "Optimiser le refroidissement et l'éclairage pour diminuer la consommation des systèmes auxiliaires.", correcte: true}
+      - {texte: "Migrer une partie des serveurs vers un cloud alimenté par des énergies renouvelables.", correcte: true}
+      - {texte: "Ignorer la consommation des systèmes auxiliaires et concentrer les efforts uniquement sur le stockage des données."}
+
+  - id: 46
+    type: multiple
+    enonce: "Dans un système d'exploitation, que se passe-t-il lorsqu'un processus se termine ?"
+    propositions:
+      - {texte: "Sa mémoire reste en \"pause\" pour accélérer le lancement de processus identiques dans le futur"}
+      - {texte: "Il y a une fuite de mémoire"}
+      - {texte: "Les fichiers sont automatiquement supprimés"}
+      - {texte: "Le système libère les ressources utilisées", correcte: true}
+      - {texte: "Le processus est mis en veille"}
+
+  - id: 47
+    type: multiple
+    enonce: "Si vous voulez générer un nombre à virgule flottante aléatoire entre 0.0 (inclus) et 1.0 (exclus) en Python, quelle fonction du module `random` utiliseriez-vous ?"
+    propositions:
+      - {texte: "`random.randint(0, 1)`"}
+      - {texte: "`random.uniform(0, 1)` (fonctionne aussi, mais `random()` est spécifique à [0.0, 1.0))"}
+      - {texte: "`random.choice([0.0, 1.0])`"}
+      - {texte: "`random.gauss(0.5, 0.1)`"}
+      - {texte: "`random.random()`", correcte: true}
+
+  - id: 48
+    type: multiple
+    enonce: "A quoi servent les journaux système (logs) ?"
+    propositions:
+      - {texte: "Stocker des fichiers temporaires"}
+      - {texte: "Installer des logiciels"}
+      - {texte: "Diagnostiquer les pannes et analyser les performances", correcte: true}
+      - {texte: "Organiser les fichiers"}
+      - {texte: "Consulter les permissions des utilisateurs"}
+
+  - id: 49
+    type: multiple
+    enonce: "Qu'est-ce que la planification des tâches (scheduling) pour un système d'exploitation ?"
+    propositions:
+      - {texte: "L'organisation des fichiers sur le disque"}
+      - {texte: "La répartition du temps processeur entre les processus", correcte: true}
+      - {texte: "La priorisation des utilisateurs"}
+      - {texte: "La sauvegarde automatique des données"}
+      - {texte: "La gestion des fichiers temporaires"}
+
+  - id: 50
+    type: multiple
+    enonce: "Qu'est-ce que la mémoire virtuelle permet principalement de faire ?"
+    propositions:
+      - {texte: "Augmenter la vitesse physique de la RAM."}
+      - {texte: "Permettre aux processus d'utiliser un espace d'adressage plus grand que la mémoire physique disponible, en utilisant le disque comme extension.", correcte: true}
+      - {texte: "Crypter automatiquement les données en mémoire."}
+      - {texte: "Partager la mémoire entre plusieurs ordinateurs sur un réseau."}
+      - {texte: "Réduire la consommation d'énergie de la mémoire."}
+
+  - id: 51
+    type: unique
+    enonce: "Un étudiant souhaite étudier l'influence de la vitesse d'un convoyeur sur le nombre de pièces défectueuses produites. Quelle démarche permet de collecter les données les plus pertinentes ?"
+    propositions:
+      - {texte: "Modifier simultanément la vitesse, la température et la matière première."}
+      - {texte: "Faire varier la vitesse du convoyeur tout en maintenant les autres paramètres constants.", correcte: true}
+      - {texte: "Observer uniquement les données historiques disponibles."}
+      - {texte: "Interroger les opérateurs sur leur opinion."}
+    explication: "Pour étudier l'effet d'une variable, il est préférable de contrôler les autres facteurs afin d'isoler son influence."
+
+  - id: 52
+    type: unique
+    enonce: "Le concept de Green IT (technologies de l'information écologiques) vise principalement à :"
+    propositions:
+      - {texte: "Réduire la consommation énergétique des systèmes informatiques et limiter leur impact environnemental.", correcte: true}
+      - {texte: "Accélérer les processeurs pour améliorer les performances, même si cela augmente la consommation énergétique."}
+      - {texte: "Installer exclusivement des serveurs très puissants sans se soucier de leur efficacité énergétique."}
+      - {texte: "Remplacer tous les logiciels propriétaires par des logiciels open source."}
+      - {texte: "Stocker toutes les données sur des serveurs distants sans optimiser la consommation locale."}
+
+  - id: 53
+    type: unique
+    enonce: "Quel graphique permet de visualiser la distribution d'une variable numérique continue ?"
+    propositions:
+      - {texte: "Histogramme", correcte: true}
+      - {texte: "Nuage de points"}
+      - {texte: "Diagramme en lignes"}
+      - {texte: "Diagramme circulaire"}
+      - {texte: "Tableau"}
+
+  - id: 54
+    type: multiple
+    enonce: "En considérant le code suivant en Python (≥ 3.7), sélectionner les **affirmations correctes** : (3 propositions)"
+    code: |
+      d = {"a": 1, "b": 2, "c": 3}
+    propositions:
+      - {texte: "`d[\"a\"] = 10` s'exécute en O(1) moyen grâce au hash de la clé, indépendamment du nombre d'éléments dans `d`.", correcte: true}
+      - {texte: "`\"a\" in d` s'exécute en O(1) moyen car on hashe la clé au lieu de parcourir toutes les clés existantes.", correcte: true}
+      - {texte: "`10 in d.values()` s'exécute en O(1) car les valeurs sont indexées par hash comme les clés."}
+      - {texte: "`len(d)` s'exécute en O(1) car ce compteur est maintenu à jour à chaque insertion/suppression, indépendamment du hachage.", correcte: true}
+      - {texte: "`sorted(d.keys())` s'exécute en O(1) car les clés sont déjà indexées."}
+    explication: |
+      1. VRAI : le hash de la clé donne directement la case, sans parcours (O(n) dans le pire cas).
+      2. VRAI : on hache "a" et on regarde la case correspondante, sans parcourir les clés.
+      3. FAUX : seules les clés sont hachées. Chercher une valeur demande un parcours en O(n).
+      4. VRAI : le dict stocke un compteur d'éléments mis à jour à chaque modification.
+      5. FAUX : le hachage ne range pas les clés dans l'ordre, et le tri coûte O(n log n).
+
+  - id: 55
+    type: multiple
+    enonce: "On donne le code suivant. Comment calculer les points qui constituent la droite de régression linéaire ?"
+    code: |
+      from scipy.stats import linregress
+      pente, ordonnee_a_lorigine, r_value, p_value, std_err = linregress(x, y)
+    propositions:
+      - {texte: "`regression_line = pente * x`"}
+      - {texte: "`regression_line = pente * x + ordonnee_a_lorigine`", correcte: true}
+      - {texte: "`regression_line = pente * x + ordonnee_a_lorigine + r_value`"}
+      - {texte: "`regression_line = (pente - std_err) * x + ordonnee_a_lorigine`"}
+      - {texte: "`regression_line = (pente - std_err) * x + ordonnee_a_lorigine + r_value`"}
+
+  - id: 56
+    type: multiple
+    enonce: "On représente un graphe par un dictionnaire d'adjacence, par exemple `graphe = {\"A\": [\"B\", \"C\"], \"B\": [\"A\", \"D\"], ...}`. Quel algorithme implémente la fonction `parcours` ci-dessous ? (une seule bonne réponse)"
+    code: |
+      from collections import deque
+      def parcours(graphe, depart):
+          visites = {depart}
+          a_explorer = deque([depart])
+          while a_explorer:
+              sommet = a_explorer.popleft()
+              for voisin in graphe[sommet]:
+                  if voisin not in visites:
+                      visites.add(voisin)
+                      a_explorer.append(voisin)
+          return visites
+    propositions:
+      - {texte: "Un tri topologique"}
+      - {texte: "Un parcours en largeur (BFS)", correcte: true}
+      - {texte: "Un parcours en profondeur (DFS)"}
+      - {texte: "L'algorithme de Dijkstra"}
+      - {texte: "Une coloration du graphe"}
+    explication: |
+      a_explorer est utilisée comme une file (FIFO) : on ajoute à droite avec append et on retire à gauche avec popleft. Les sommets sont donc traités dans leur ordre de découverte, niveau par niveau : c'est un BFS.
+      • DFS : il faudrait une pile (LIFO), par exemple a_explorer.pop(), qui retire le dernier élément ajouté.
+      • Dijkstra : il faudrait des poids sur les arêtes et une file de priorité (heapq).
+      • Coloration : aucune couleur n'est attribuée aux sommets.
+      • Tri topologique : il s'applique aux graphes orientés sans cycle et renvoie une liste ordonnée, pas un ensemble de sommets.
+
+  - id: 57
+    type: multiple
+    enonce: "Sélectionner les propositions **incorrectes** portant sur le GREEN IT (2 réponses) :"
+    propositions:
+      - {texte: "Le Green IT est le synonyme d'IT for Green", correcte: true}
+      - {texte: "Le Green IT se définit uniquement par la mise en place de solutions techniques pour réduire l'empreinte environnementale du numérique", correcte: true}
+      - {texte: "Le Green IT est une approche systémique qui vise aussi à repenser les usages du numérique"}
+      - {texte: "L'IT for good fait partie des principes du Green IT"}
+      - {texte: "La lutte contre l'obsolescence fait partie des principes du Green IT"}
+
+  - id: 58
+    type: unique
+    enonce: "Voici un programme python. Comment le compléter pour tracer la droite de régression linéaire associée aux données (x,y) ?"
+    code: |
+      import matplotlib.pyplot as plt
+      import numpy as np
+
+      x = [1, 2, 3, 4, 5]
+      y = [2, 4, 5, 4, 5]
+    propositions:
+      - texte: |
+          plt.scatter(x, y)
+          plt.plot(x, y)
+          plt.show()
+        code: true
+      - texte: |
+          plt.hist(x, y)
+          plt.show()
+        code: true
+      - texte: |
+          b, a = np.polyfit(x, y, 1)
+          plt.scatter(x, y)
+          plt.plot(x, a + b*np.array(x))
+          plt.show()
+        code: true
+        correcte: true
+      - texte: |
+          plt.bar(x, y)
+          plt.show()
+        code: true
+      - texte: |
+          plt.boxplot(y)
+          plt.show()
+        code: true
+
+  - id: 59
+    type: unique
+    enonce: 'On souhaite approximer $\displaystyle\int_0^1 e^{-x^2}\,dx$ à partir de valeurs discrètes de $x$ et $y = e^{-x^2}$. Quelle fonction NumPy est la plus adaptée ?'
+    propositions:
+      - {texte: "`np.trapz()`", correcte: true}
+      - {texte: "`np.mean(y)`"}
+      - {texte: "`np.trapz(y, x)`"}
+      - {texte: "`np.std(y)`"}
+      - {texte: "`np.argmax(y)`"}
+    explication: "`np.trapz()` applique la méthode des trapèzes pour approximer numériquement une intégrale. (Réponse attendue telle que donnée dans la correction : A.)"
+
+  - id: 60
+    type: multiple
+    enonce: "Parmi les propositions suivantes, lesquelles illustrent correctement des pratiques de Green IT ?"
+    propositions:
+      - {texte: "Virtualiser les serveurs pour réduire le nombre de machines physiques et optimiser leur utilisation.", correcte: true}
+      - {texte: "Mettre en veille ou éteindre les ordinateurs inactifs pour réduire la consommation énergétique.", correcte: true}
+      - {texte: "Stocker toutes les données sur des serveurs haute performance, même s'ils restent sous-utilisés."}
+      - {texte: "Choisir des centres de données utilisant des énergies renouvelables et des systèmes de refroidissement efficaces.", correcte: true}
+      - {texte: "Installer des logiciels uniquement pour améliorer la vitesse des applications, sans se préoccuper de la consommation énergétique."}
+
+  - id: 61
+    type: multiple
+    enonce: "Pour une expérience visant à mesurer le temps de réponse d'un site web, quelle est une ressource clé à standardiser ou contrôler ?"
+    propositions:
+      - {texte: "La couleur de fond du site web."}
+      - {texte: "La vitesse de la connexion Internet utilisée pour les tests.", correcte: true}
+      - {texte: "Le nombre total de lignes de code du site."}
+      - {texte: "Le navigateur web utilisé par les développeurs du site."}
+      - {texte: "L'âge de l'ordinateur du testeur."}
+
+  - id: 62
+    type: unique
+    image: "sciences-numerique-2/graphe-abcde-1.png"
+    enonce: "On considère le graphe suivant. On commence le parcours depuis le sommet A. **Les voisins d'un sommet sont visités par ordre alphabétique**. Quel est l'ordre correct des sommets visités si on utilise la méthode **BFS** ?"
+    propositions:
+      - {texte: "A, B, C, D, E", correcte: true}
+      - {texte: "A, C, B, E, D"}
+      - {texte: "A, B, D, E, C"}
+      - {texte: "A, B, C, E, D"}
+      - {texte: "A, C, B, D, E"}
+    explication: |
+      BFS explore le graphe couche par couche, en visitant les voisins par ordre alphabétique. Depuis A, on visite ses voisins B puis C, puis les voisins non encore visités de B, D puis E. Ordre final : A, B, C, D, E.
+      • A, B, D, E, C : c'est un parcours en profondeur (DFS), qui descend dans la branche de B avant de visiter C.
+      • A, C, B, E, D ; A, B, C, E, D ; A, C, B, D, E : ce sont des ordres BFS possibles, mais qui ne respectent pas l'ordre alphabétique.
+
+  - id: 63
+    type: multiple
+    enonce: "Pour stocker une collection d'éléments uniques où l'ordre n'importe pas et où l'on veut vérifier rapidement la présence d'un élément, quelle structure est souvent appropriée ?"
+    propositions:
+      - {texte: "Liste"}
+      - {texte: "Pile"}
+      - {texte: "Ensemble (Set) ou Table de hachage (HashSet)", correcte: true}
+      - {texte: "File"}
+      - {texte: "Tableau trié"}
+
+  - id: 64
+    type: multiple
+    enonce: "Quel est l'objectif principal du Green IT (ou informatique durable) ?"
+    propositions:
+      - {texte: "Augmenter la puissance de calcul des ordinateurs."}
+      - {texte: "Réduire l'impact environnemental associé aux technologies de l'information et de la communication (TIC).", correcte: true}
+      - {texte: "Rendre les logiciels moins chers."}
+      - {texte: "Promouvoir l'utilisation exclusive de matériel informatique recyclé."}
+      - {texte: "Limiter l'accès à Internet pour économiser l'énergie."}
+
+  - id: 65
+    type: unique
+    enonce: "Une machine effectue un cycle complet toutes les 5 secondes. Des anomalies peuvent apparaître pendant une fraction de seconde. Quelle stratégie de collecte est la plus appropriée ?"
+    propositions:
+      - {texte: "Enregistrer une mesure toutes les heures."}
+      - {texte: "Enregistrer une mesure toutes les minutes."}
+      - {texte: "Enregistrer des mesures à une fréquence suffisamment élevée pour capturer les variations rapides.", correcte: true}
+      - {texte: "Réaliser une seule mesure en début de journée."}
+    explication: "La fréquence d'acquisition doit être adaptée à la dynamique du phénomène observé afin de ne pas manquer les événements importants."
+
+  - id: 66
+    type: multiple
+    enonce: "L'encapsulation, l'héritage et le polymorphisme sont des concepts clés de quel paradigme de programmation ?"
+    propositions:
+      - {texte: "Programmation structurée."}
+      - {texte: "Programmation orientée objet", correcte: true}
+      - {texte: "Programmation fonctionnelle."}
+      - {texte: "Programmation déclarative."}
+      - {texte: "Programmation par contraintes."}
+
+  - id: 67
+    type: multiple
+    enonce: "Sous Linux, quelle commande est typiquement utilisée pour afficher la liste des processus en cours d'exécution avec des informations comme leur PID et leur utilisation du CPU/mémoire ?"
+    propositions:
+      - {texte: "`ls -l`"}
+      - {texte: "`ps aux` ou `top`", correcte: true}
+      - {texte: "`ifconfig`"}
+      - {texte: "`mkdir`"}
+      - {texte: "`mount`"}
+
+  - id: 68
+    type: multiple
+    enonce: "Dans un système d'exploitation multitâche, l'ordonnanceur (scheduler) est responsable de :"
+    propositions:
+      - {texte: "Sélectionner le prochain processus à exécuter sur le CPU parmi la liste des processus prêts.", correcte: true}
+      - {texte: "Allouer l'espace disque pour les nouveaux fichiers."}
+      - {texte: "Gérer les connexions réseau entrantes et sortantes."}
+      - {texte: "Vérifier les erreurs dans le code des applications."}
+      - {texte: "Charger les pilotes de périphériques au démarrage."}
+
+  - id: 69
+    type: multiple
+    enonce: "Le concept de \"mode noyau\" (kernel mode) par opposition au \"mode utilisateur\" (user mode) dans un OS sert principalement à :"
+    propositions:
+      - {texte: "Permettre aux utilisateurs d'écrire leurs propres noyaux."}
+      - {texte: "Protéger le système d'exploitation et le matériel des actions potentiellement dangereuses des applications utilisateur, en limitant leurs privilèges.", correcte: true}
+      - {texte: "Accélérer l'exécution des jeux vidéo."}
+      - {texte: "Faciliter la communication entre différents utilisateurs sur la même machine."}
+      - {texte: "Réduire la consommation d'énergie du processeur."}
+
+  - id: 70
+    type: unique
+    enonce: "Si tous les points sont parfaitement alignés, alors :"
+    propositions:
+      - {texte: "Les résidus sont nuls", correcte: true}
+      - {texte: "La variance est maximale"}
+      - {texte: "La médiane est nulle"}
+      - {texte: "La moyenne est nulle"}
+      - {texte: "Il n'y a pas de corrélation"}
+
+  - id: 71
+    type: multiple
+    image: "sciences-numerique-2/graphe-abcde-1.png"
+    enonce: "On souhaite représenter le graphe ci-dessus en Python. Quelles représentations correspondent correctement à ce graphe ? (2 propositions)\nPour les matrices d'adjacence, les sommets sont rangés dans l'ordre A, B, C, D, E."
+    propositions:
+      - texte: |
+          graph = {
+              "A": ["B", "C"],
+              "B": ["A", "D", "E"],
+              "C": ["A"],
+              "D": ["B"],
+              "E": ["B"]
+          }
+        code: true
+        correcte: true
+      - texte: |
+          graph = [
+              [0,1,0,1,0],
+              [1,0,1,0,1],
+              [0,1,0,0,0],
+              [1,0,0,0,1],
+              [0,1,0,1,0]
+          ]
+        code: true
+      - texte: |
+          import networkx as nx
+          G = nx.Graph()
+          G.add_edges_from([("A","B"),("A","C"),("B","D"),("B","E")])
+        code: true
+        correcte: true
+      - texte: |
+          graph = {
+              "A": ["D","E"],
+              "B": ["C"],
+              "C": ["B"],
+              "D": ["A"],
+              "E": ["B"]
+          }
+        code: true
+      - texte: |
+          graph = [
+              [1,1,1,1,1],
+              [1,1,1,1,1],
+              [1,1,1,1,1],
+              [1,1,1,1,1],
+              [1,1,1,1,1]
+          ]
+        code: true
+    explication: |
+      Le graphe possède 4 arêtes : A–B, A–C, B–D et B–E.
+      • Liste d'adjacence (dictionnaire A: [B, C], B: [A, D, E]…) : VRAI, chaque sommet a exactement ses voisins.
+      • NetworkX (add_edges_from) : VRAI, les 4 arêtes sont présentes.
+      • Matrice commençant par [0,1,0,1,0] : FAUX, elle relie A à D au lieu de C. La bonne matrice serait [[0,1,1,0,0], [1,0,0,1,1], [1,0,0,0,0], [0,1,0,0,0], [0,1,0,0,0]].
+      • Dictionnaire A: [D, E]… : FAUX, A n'est pas relié à D ni à E, et les listes sont incohérentes (E contient B, mais B ne contient pas E).
+      • Matrice remplie de 1 : FAUX, elle décrit un graphe complet avec des boucles.
+
+  - id: 72
+    type: unique
+    enonce: 'Une série temporelle est stockée dans un tableau NumPy $A$. On souhaite détecter les observations dont le z-score est supérieur à 3 en valeur absolue. Quel programme répond à cet objectif ?'
+    propositions:
+      - texte: |
+          from scipy.stats import zscore
+
+          z = zscore(A)
+          anomalies = A[np.abs(z) > 3]
+        code: true
+        correcte: true
+      - {texte: "anomalies = A[A > np.mean(A)]", code: true}
+      - {texte: "anomalies = A[A > np.max(A)]", code: true}
+      - {texte: "anomalies = np.sort(A)", code: true}
+    explication: 'La méthode utilise explicitement le critère statistique demandé : $|z| > 3$.'
+
+  - id: 73
+    type: multiple
+    enonce: "Un \"thread\" (ou fil d'exécution) est souvent décrit comme une \"unité d'exécution légère\" car :"
+    propositions:
+      - {texte: "Il consomme très peu de CPU."}
+      - {texte: "Il ne peut pas effectuer d'opérations d'entrée/sortie."}
+      - {texte: "Il est stocké sur une partie plus rapide de la mémoire."}
+      - {texte: "Il s'exécute toujours en mode noyau."}
+      - {texte: "Plusieurs threads au sein d'un même processus partagent le même espace d'adressage et d'autres ressources, rendant leur création et commutation plus rapide que pour les processus.", correcte: true}
