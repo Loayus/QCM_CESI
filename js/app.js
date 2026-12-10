@@ -18,7 +18,7 @@ const iconSvg = (name) =>
 const CHEVRON = '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>';
 
 let quiz = null;     // QCM en cours
-let answers = [];    // answers[i] = Set des index cochés
+let answers = [];    // answers[i] = Set des index cochés (ou Map élément -> réponse pour une association)
 
 /* ---------- utilitaires ---------- */
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -64,6 +64,30 @@ function propBody(p) {
   if (p.image) return imgHtml(p.image);
   if (p.texte == null) return "";
   return p.code ? `<pre><code>${esc(p.texte.replace(/\n+$/, ""))}</code></pre>` : fmt(p.texte);
+}
+
+/* ---------- questions d'association ---------- */
+const isAssoc = (q) => q.type === "association";
+const emptyAnswer = (q) => (isAssoc(q) ? new Map() : new Set());
+// Une association n'est complète que si tous ses éléments sont reliés.
+const isComplete = (q, given) => (isAssoc(q) ? given.size === q.paires.length : given.size > 0);
+
+function assocInputs(q, qi) {
+  // Réponses triées par ordre alphabétique, pour ne pas suivre l'ordre des éléments.
+  const options = q.paires.map((p, i) => ({ i, texte: p.reponse })).sort((a, b) => a.texte.localeCompare(b.texte, "fr"));
+  const opts = options.map((o) => `<option value="${o.i}">${esc(o.texte)}</option>`).join("");
+  return q.paires.map((p, pi) => `<label class="assoc"><span class="assoc-el">${fmt(p.element)}</span>
+    <select data-q="${qi}" data-p="${pi}"><option value="">Choisir…</option>${opts}</select></label>`).join("");
+}
+function assocCorrection(q, given) {
+  return q.paires.map((p, pi) => {
+    const mine = given.get(pi), good = mine === pi;
+    const wrong = mine != null && !good
+      ? `<div class="assoc-line"><span class="tag err">Ta réponse</span> ${fmt(q.paires[mine].reponse)}</div>` : "";
+    const tags = `<span class="tag exp">Attendue</span>${good ? ' <span class="tag mine">Ta réponse</span>' : ""}`;
+    return `<div class="prop static ${good ? "good" : mine == null ? "missed" : "bad"}"><span class="body"><b>${fmt(p.element)}</b>
+      <div class="assoc-line">${tags} ${fmt(p.reponse)}</div>${wrong}</span></div>`;
+  }).join("");
 }
 
 /* ---------- accueil ---------- */
@@ -117,7 +141,7 @@ function start(data, titre) {
   if (!data || !Array.isArray(data.questions) || !data.questions.length) { showError("Ce fichier ne contient aucune question."); return; }
   quiz = data;
   quiz._titre = titre || data.titre || "QCM";
-  answers = quiz.questions.map(() => new Set());
+  answers = quiz.questions.map(emptyAnswer);
   $("quiz-title").textContent = quiz._titre;
 
   const box = $("questions");
@@ -126,17 +150,18 @@ function start(data, titre) {
     const multi = q.type === "multiple";
     const card = document.createElement("div");
     card.className = "card";
-    let h = `<div class="qhead"><span>Question ${qi + 1}</span><span class="kind">${multi ? "Réponses multiples" : "Réponse unique"}</span></div>`;
+    let h = `<div class="qhead"><span>Question ${qi + 1}</span><span class="kind">${isAssoc(q) ? "Association" : multi ? "Réponses multiples" : "Réponse unique"}</span></div>`;
     if (q.enonce) h += `<p class="enonce">${fmt(q.enonce)}</p>`;
     h += media(q);
-    q.propositions.forEach((p, pi) => {
+    if (isAssoc(q)) h += assocInputs(q, qi);
+    else q.propositions.forEach((p, pi) => {
       h += `<label class="prop"><input type="${multi ? "checkbox" : "radio"}" name="q${qi}" data-q="${qi}" data-p="${pi}">
         <span class="letter">${LETTERS[pi]}</span><span class="body">${propBody(p)}</span></label>`;
     });
     card.innerHTML = h;
     box.appendChild(card);
   });
-  box.querySelectorAll("input").forEach((inp) => (inp.onchange = onAnswer));
+  box.querySelectorAll("input, select").forEach((inp) => (inp.onchange = onAnswer));
   renderMath(box);
   updateProgress();
   show("quiz");
@@ -144,18 +169,29 @@ function start(data, titre) {
 
 function onAnswer(ev) {
   const qi = +ev.target.dataset.q, pi = +ev.target.dataset.p;
+  if (isAssoc(quiz.questions[qi])) {
+    if (ev.target.value === "") answers[qi].delete(pi); else answers[qi].set(pi, +ev.target.value);
+    updateProgress();
+    return;
+  }
   if (quiz.questions[qi].type !== "multiple") answers[qi] = new Set();
   if (ev.target.checked) answers[qi].add(pi); else answers[qi].delete(pi);
   updateProgress();
 }
 function updateProgress() {
-  const done = answers.filter((s) => s.size > 0).length, n = quiz.questions.length;
+  const done = answers.filter((s, i) => isComplete(quiz.questions[i], s)).length, n = quiz.questions.length;
   $("progress-text").textContent = done + " / " + n;
   $("bar").style.width = (100 * done / n) + "%";
 }
 
 /* ---------- notation ---------- */
 function gradeQuestion(q, given) {
+  if (isAssoc(q)) {
+    // 1 discordance par élément mal associé (ou laissé vide)
+    const disc = q.paires.filter((_, i) => given.get(i) !== i).length;
+    const table = q.bareme || (quiz.bareme && quiz.bareme.association) || { 0: 1 };
+    return { disc, pts: given.size > 0 ? table[disc] ?? 0 : 0, answered: given.size > 0 };
+  }
   const expected = new Set(q.propositions.map((p, i) => (p.correcte ? i : -1)).filter((i) => i >= 0));
   let disc = 0;
   q.propositions.forEach((_, i) => { if (expected.has(i) !== given.has(i)) disc++; });
@@ -194,7 +230,8 @@ function showResult() {
     let h = `<div class="qhead"><span>Question ${qi + 1}</span><span class="pts">${fmtNum(r.pts)} / 1${detail}</span></div>`;
     if (q.enonce) h += `<p class="enonce">${fmt(q.enonce)}</p>`;
     h += media(q);
-    q.propositions.forEach((p, pi) => {
+    if (isAssoc(q)) h += assocCorrection(q, given);
+    else q.propositions.forEach((p, pi) => {
       const exp = r.expected.has(pi), mine = given.has(pi);
       const state = exp && mine ? "good" : exp ? "missed" : mine ? "bad" : "";
       let tags = "";
@@ -221,8 +258,8 @@ function filterErrors() {
 
 /* ---------- événements ---------- */
 $("submit").onclick = () => {
-  const missing = answers.filter((s) => s.size === 0).length;
-  if (missing && !confirm(missing + " question(s) sans réponse (0 point). Terminer quand même ?")) return;
+  const missing = answers.filter((s, i) => !isComplete(quiz.questions[i], s)).length;
+  if (missing && !confirm(missing + " question(s) sans réponse ou incomplète(s). Terminer quand même ?")) return;
   showResult();
 };
 $("only-errors").onchange = filterErrors;

@@ -41,3 +41,10 @@ sections:
         titre: "Annales Numérique 2025-26 - Rattrapage"
         icone: code
         couleur: orange
+
+  - titre: "Système d'information"
+    qcm:
+      - fichier: systeme-information-cctl.yml
+        titre: "Système d'information - CCTL"
+        icone: globe
+        couleur: violet

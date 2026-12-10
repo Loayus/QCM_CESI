@@ -109,6 +109,14 @@ pre code { background: none; padding: 0; }
 .prop .body { flex: 1; min-width: 0; overflow-wrap: anywhere; min-height: 1.5em; }
 .prop .body pre, .prop .qimg { margin: 0; }
 
+/* Question d'association : élément à gauche, liste déroulante à droite */
+.assoc { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 12px; align-items: center; margin-bottom: 8px; }
+.assoc-el { font-weight: 700; }
+.assoc select { width: 100%; font: inherit; color: inherit; padding: 10px 14px; background: var(--card);
+  border: 1.5px solid var(--border); border-radius: 14px; cursor: pointer; text-overflow: ellipsis; }
+.assoc select:hover, .assoc select:focus-visible { border-color: var(--accent); outline: none; }
+.assoc-line { margin-top: 6px; }
+
 /* ---------- résultat ---------- */
 .score { text-align: center; padding: 28px 22px; }
 .score .big { font-size: 3.4rem; font-weight: 800; line-height: 1.1; color: var(--accent); }
@@ -143,5 +151,6 @@ pre code { background: none; padding: 0; }
 @media (max-width: 560px) {
   .topbar { padding: 12px 16px; } .tagline { display: none; }
   .brand { font-size: 1.25rem; } .brand-logo { width: 34px; height: 34px; }
+  .assoc { grid-template-columns: 1fr; gap: 4px; }
   .qcm-row { gap: 12px; padding-right: 14px; } .qcm-icon { width: 46px; height: 46px; }
 }

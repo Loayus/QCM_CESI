@@ -1,0 +1,251 @@
+# QCM : Système d'information (CCTL)
+# Source : correction CCTL S.I. - Système d'information (export du 07/12/2026)
+# Format : voir sciences-numerique-cctl.yml
+#
+# Type supplémentaire "association" : relier chaque élément à sa réponse (listes déroulantes).
+#   paires:                   -> liste de {element, reponse} ; les réponses sont proposées par ordre alphabétique
+
+titre: "Système d'information (CCTL)"
+note_sur: 20
+
+# Le barème "association" reprend celui de "multiple" (1 discordance = 1 élément mal associé).
+bareme:
+  unique:
+    0: 1
+  multiple:
+    0: 1
+    1: 0.5
+    2: 0.2
+  association:
+    0: 1
+    1: 0.5
+    2: 0.2
+
+questions:
+  - id: 1
+    type: multiple
+    enonce: "Un utilisateur parvient à joindre un serveur en saisissant son adresse IP, mais échoue lorsqu'il utilise son nom DNS. Parmi les propositions suivantes, lesquelles sont pertinentes ? (2 réponses)"
+    propositions:
+      - {texte: "Le dysfonctionnement peut être lié à la résolution de nom DNS", correcte: true}
+      - {texte: "Il est judicieux de contrôler la configuration DNS du poste client", correcte: true}
+      - {texte: "Le contrôleur de domaine est forcément hors service"}
+      - {texte: "La cause est obligatoirement liée à Active Directory"}
+      - {texte: "L'adresse IP du serveur doit impérativement être changée"}
+
+  - id: 2
+    type: multiple
+    enonce: "Parmi les propositions suivantes, lesquelles caractérisent un système d'information (SI) ? (2 réponses)"
+    propositions:
+      - {texte: "Un SI permet de collecter, stocker, traiter et diffuser des informations utiles à l'organisation", correcte: true}
+      - {texte: "Un SI repose uniquement sur des équipements informatiques et des logiciels"}
+      - {texte: "Un SI peut intégrer des personnes, des processus, des données et des technologies", correcte: true}
+      - {texte: "Un SI a pour objectif principal de remplacer les décisions prises par les responsables de l'organisation"}
+      - {texte: "Un SI sert uniquement à assurer la communication entre les ordinateurs"}
+
+  - id: 3
+    type: multiple
+    enonce: "Quel est l'objectif principal de la cartographie d'un système d'information (SI) ? (2 réponses)"
+    propositions:
+      - {texte: "Visualiser les composants du SI", correcte: true}
+      - {texte: "Gérer les comptes utilisateurs"}
+      - {texte: "Configurer les équipements réseau"}
+      - {texte: "Identifier les dépendances entre les composants", correcte: true}
+      - {texte: "Superviser les performances des serveurs"}
+
+  - id: 4
+    type: unique
+    enonce: "Dans Active Directory, quel est le rôle d'une GPO ?"
+    propositions:
+      - {texte: "Assurer la résolution des noms des postes du domaine"}
+      - {texte: "Créer automatiquement des comptes dans Active Directory"}
+      - {texte: "Appliquer des règles de configuration aux utilisateurs et aux ordinateurs", correcte: true}
+      - {texte: "Répliquer les données entre les contrôleurs du domaine"}
+      - {texte: "Surveiller le trafic réseau et détecter les intrusions"}
+
+  - id: 5
+    type: unique
+    enonce: "Un SIEM reçoit des journaux provenant de plusieurs équipements du SI (système d'information). Quelle fonctionnalité permet d'identifier un comportement suspect ?"
+    propositions:
+      - {texte: "Corrélation des événements", correcte: true}
+      - {texte: "Attribution des adresses IP"}
+      - {texte: "Gestion des comptes utilisateurs"}
+      - {texte: "Sauvegarde des journaux"}
+      - {texte: "Configuration des stratégies de groupe (GPO)"}
+
+  - id: 6
+    type: unique
+    enonce: "Quel composant permet d'exécuter plusieurs machines virtuelles (VM) sur un même serveur physique ?"
+    propositions:
+      - {texte: "Hyperviseur", correcte: true}
+      - {texte: "Serveur DNS"}
+      - {texte: "Switch L2"}
+      - {texte: "Serveur DHCP"}
+      - {texte: "NAS"}
+
+  - id: 7
+    type: unique
+    enonce: "Dans quel scénario est-il pertinent de désactiver l'héritage des permissions NTFS sur un dossier, et quelle est la principale conséquence de cette action ?"
+    propositions:
+      - {texte: "Lorsqu'on souhaite accélérer l'accès aux fichiers, car cela réduit le temps de traitement des autorisations"}
+      - {texte: "Lorsqu'un dossier contient des données confidentielles nécessitant des autorisations différentes de celles du dossier parent ; il faut alors gérer les autorisations spécifiques et vérifier celles qui sont conservées ou supprimées", correcte: true}
+      - {texte: "Lorsqu'on souhaite appliquer automatiquement les mêmes autorisations à tous les sous-dossiers"}
+      - {texte: "Lorsqu'on souhaite empêcher les utilisateurs de supprimer des fichiers sans modifier les autorisations existantes."}
+      - {texte: "Lorsqu'on souhaite supprimer définitivement les autorisations NTFS du dossier parent et de tous ses autres sous-dossiers"}
+
+  - id: 8
+    type: unique
+    enonce: "Dans un environnement Active Directory, quel enregistrement DNS permet aux postes clients de localiser les contrôleurs de domaine ?"
+    propositions:
+      - {texte: "Enregistrement A"}
+      - {texte: "Enregistrement MX"}
+      - {texte: "Enregistrement SRV", correcte: true}
+      - {texte: "Enregistrement PTR"}
+      - {texte: "Enregistrement CNAME"}
+
+  - id: 9
+    type: unique
+    enonce: "Quel est le rôle de la commande `ipconfig /flushdns` ?"
+    propositions:
+      - {texte: "Renouveler l'adresse IP du poste"}
+      - {texte: "Vider le cache DNS local", correcte: true}
+      - {texte: "Afficher la configuration réseau"}
+      - {texte: "Réinitialiser la carte réseau"}
+      - {texte: "Supprimer les enregistrements DNS du serveur"}
+
+  - id: 10
+    type: unique
+    enonce: "Un administrateur crée le compte \"Marie Curie\" dans l'UO \"Personnel\". Elle doit accéder aux ressources partagées réservées au groupe \"Direction\", sans modifier les droits des autres utilisateurs. Quelle action est la plus adaptée ?"
+    propositions:
+      - {texte: "Déplacer Marie Curie dans l'UO \"Direction\""}
+      - {texte: "Ajouter Marie Curie au groupe de sécurité \"Direction\"", correcte: true}
+      - {texte: "Créer une GPO spécifique pour Marie Curie"}
+      - {texte: "Ajouter Marie Curie au groupe \"Administrateurs du domaine\""}
+      - {texte: "Modifier directement les autorisations des ressources partagées pour tous les utilisateurs"}
+
+  - id: 11
+    type: multiple
+    enonce: "Quelles sont les principales fonctionnalités d'un SIEM dans un système d'information ?"
+    propositions:
+      - {texte: "Collecter et centraliser les journaux d'événements", correcte: true}
+      - {texte: "Attribuer automatiquement des adresses IP aux équipements"}
+      - {texte: "Détecter des activités suspectes à partir de l'analyse des événements", correcte: true}
+      - {texte: "Remplacer le pare-feu du réseau"}
+      - {texte: "Générer des alertes de sécurité à partir des événements analysés.", correcte: true}
+
+  - id: 12
+    type: unique
+    enonce: "Un utilisateur doit pouvoir consulter des fichiers, exécuter des scripts et naviguer dans les sous-dossiers. Il ne doit ni créer, ni modifier, ni supprimer des fichiers. Quelle autorisation NTFS correspond à ce besoin ?"
+    propositions:
+      - {texte: "Lecture"}
+      - {texte: "Écriture"}
+      - {texte: "Lecture et exécution", correcte: true}
+      - {texte: "Modification"}
+      - {texte: "Contrôle total"}
+
+  - id: 13
+    type: unique
+    enonce: "Une entreprise possède deux domaines Active Directory : paris.entreprise.local et lyon.entreprise.local. Elle souhaite centraliser l'administration tout en conservant une organisation distincte pour chaque site. Quelle affirmation est correcte ?"
+    propositions:
+      - {texte: "Les deux domaines doivent obligatoirement appartenir à deux forêts différentes"}
+      - {texte: "Les deux domaines peuvent appartenir à la même forêt Active Directory et partager un schéma commun", correcte: true}
+      - {texte: "Chaque domaine doit obligatoirement posséder un schéma Active Directory différent"}
+      - {texte: "Un domaine ne peut contenir qu'un seul contrôleur de domaine"}
+      - {texte: "Une forêt Active Directory ne peut contenir qu'un seul domaine"}
+
+  - id: 14
+    type: unique
+    enonce: "Lors d'un audit de sécurité, il est constaté que les données échangées avec un serveur peuvent être interceptées ou modifiées. Quelle mesure permet de protéger à la fois la confidentialité et l'intégrité des échanges ?"
+    propositions:
+      - {texte: "Attribuer une adresse IP fixe à chaque poste utilisateur"}
+      - {texte: "Augmenter la bande passante du réseau"}
+      - {texte: "Mettre en place des VLAN pour séparer les équipements"}
+      - {texte: "Utiliser TLS pour chiffrer les échanges et vérifier leur intégrité", correcte: true}
+      - {texte: "Activer le DHCP snooping sur les commutateurs"}
+
+  - id: 15
+    type: multiple
+    enonce: "Dans Active Directory, quels sont les objectifs d'une unité d'organisation (UO) ? (2 réponses)"
+    propositions:
+      - {texte: "Organiser les utilisateurs, les groupes et les ordinateurs", correcte: true}
+      - {texte: "Faciliter l'application des stratégies de groupe (GPO)", correcte: true}
+      - {texte: "Attribuer automatiquement des adresses IP"}
+      - {texte: "Assurer l'authentification des utilisateurs du domaine"}
+      - {texte: "Répliquer automatiquement les données entre les contrôleurs de domaine"}
+
+  - id: 16
+    type: multiple
+    enonce: "Quels paramètres ou propriétés peuvent être associées à la commande `Get-Service` pour obtenir des informations sur les services Windows ? (3 réponses)"
+    propositions:
+      - {texte: "ComputerName"}
+      - {texte: "RequiredServices", correcte: true}
+      - {texte: "IPAddress"}
+      - {texte: "Name", correcte: true}
+      - {texte: "DisplayName", correcte: true}
+    explication: "Question annulée par le correcteur à l'examen. La correction attend RequiredServices, Name et DisplayName, mais ComputerName est aussi un paramètre valide de `Get-Service` sous Windows PowerShell 5.1 (supprimé dans PowerShell 6 et suivants)."
+
+  - id: 17
+    type: unique
+    enonce: "Dans PowerShell, quel est le rôle du paramètre `-Recurse` utilisé avec la commande `Remove-Item` ?"
+    propositions:
+      - {texte: "Supprimer uniquement les fichiers du dossier courant"}
+      - {texte: "Supprimer un dossier et son contenu, y compris les sous-dossiers et les fichiers", correcte: true}
+      - {texte: "Afficher la liste des fichiers avant leur suppression"}
+      - {texte: "Déplacer le dossier vers un autre emplacement"}
+      - {texte: "Supprimer uniquement les fichiers cachés du dossier courant"}
+
+  - id: 18
+    type: multiple
+    enonce: "Quels formats peuvent être utilisés pour exporter des données PowerShell afin de les réutiliser dans d'autres applications ou de conserver des objets ?"
+    propositions:
+      - {texte: "XML pour conserver des objets PowerShell et JSON pour échanger des données avec des applications", correcte: true}
+      - {texte: "EXE pour créer des programmes exécutables et DLL pour gérer les services"}
+      - {texte: "TXT pour créer des bases de données et BAT pour stocker des objets PowerShell"}
+      - {texte: "JPG pour représenter les résultats et ZIP pour exécuter les commandes"}
+      - {texte: "CSV pour exporter les données sous forme de tableau et les réutiliser dans d'autres applications", correcte: true}
+
+  - id: 19
+    type: unique
+    enonce: "Quelle commande permet d'afficher le contenu de la variable `$MonNom` ?"
+    propositions:
+      - {texte: "`Show-Variable $MonNom`"}
+      - {texte: "`Display $MonNom`"}
+      - {texte: "`Write-Output $MonNom`", correcte: true}
+      - {texte: "`Get-Content $MonNom`"}
+      - {texte: "`Get-Variable $MonNom`"}
+
+  - id: 20
+    type: unique
+    enonce: "Pourquoi créer une nouvelle forêt Active Directory plutôt qu'un nouveau domaine dans une forêt existante ?"
+    propositions:
+      - {texte: "Pour créer une séparation administrative et de sécurité plus forte, notamment avec une frontière distincte d'authentification", correcte: true}
+      - {texte: "Pour augmenter automatiquement le nombre d'adresses IP disponibles"}
+      - {texte: "Pour éviter d'avoir besoin de serveurs DNS"}
+      - {texte: "Pour permettre aux utilisateurs de se connecter sans authentification"}
+      - {texte: "Pour créer automatiquement de nouveaux comptes utilisateurs dans tous les domaines"}
+
+  - id: 21
+    type: association
+    enonce: "Associez chaque modèle ou concept de cloud computing à sa description correspondante"
+    paires:
+      - {element: "IaaS (Infrastructure as a Service)", reponse: "Fourniture de ressources matérielles virtualisées sur lesquelles l'utilisateur gère son système d'exploitation et ses applications"}
+      - {element: "PaaS (Platform as a Service)", reponse: "Offre d'un environnement de développement clés en main sans gérer l'infrastructure"}
+      - {element: "SaaS (Software as a Service)", reponse: "Mise à disposition d'applications logicielles prêtes à l'emploi via Internet, souvent par navigateur"}
+      - {element: "Cloud Privé", reponse: "Infrastructure informatique dédiée à une seule organisation offrant contrôle et sécurité accrus"}
+
+  - id: 22
+    type: association
+    enonce: "Associez chaque type d'attaque informatique à sa caractéristique principale"
+    paires:
+      - {element: "Phishing (Hameçonnage)", reponse: "Technique frauduleuse usurpant l'identité d'un tiers de confiance par e-mail pour récupérer des données sensibles"}
+      - {element: "Ransomware (Rançongiciel)", reponse: "Logiciel malveillant qui chiffre les données et exige une rançon"}
+      - {element: "Attaque par déni de service (DoS / DDoS)", reponse: "Saturation d'un service ou serveur par un afflux massif de requêtes pour le rendre indisponible"}
+      - {element: "Attaque de l'homme du milieu (MitM)", reponse: "Interception des communications entre deux parties à leur insu pour écouter ou modifier les flux"}
+
+  - id: 23
+    type: association
+    enonce: "Associez chaque acteur ou rôle de la sécurité de l'information à sa mission principale au sein de l'organisation."
+    paires:
+      - {element: "RSSI (Responsable de la Sécurité des Systèmes d'Information)", reponse: "Définir la politique de sécurité de l'information et piloter la stratégie globale"}
+      - {element: "Administrateur de la Sécurité", reponse: "Mettre en œuvre techniquement les règles de sécurité et surveiller les alertes"}
+      - {element: "Utilisateur final", reponse: "Appliquer les bonnes pratiques au quotidien pour constituer le premier rempart de l'entreprise"}
+      - {element: "Auditeur de sécurité", reponse: "Évaluer objectivement l'efficacité des mesures de sécurité et identifier les vulnérabilités"}
