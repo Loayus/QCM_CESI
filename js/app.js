@@ -105,10 +105,10 @@ async function init() {
   for (const sec of sections) {
     let container = list;
     if (sec.titre) {
-      const block = document.createElement("section");
+      const block = document.createElement("details"); // repliée par défaut
       block.className = "qcm-section";
       const n = (sec.qcm || []).length;
-      block.innerHTML = `<h2 class="section-title">${esc(sec.titre)}<span class="section-count">${n} QCM</span></h2>`;
+      block.innerHTML = `<summary class="section-head">${CHEVRON}<h2 class="section-title">${esc(sec.titre)}</h2><span class="section-count">${n} QCM</span></summary>`;
       const rows = document.createElement("div");
       rows.className = "section-rows";
       block.appendChild(rows);
