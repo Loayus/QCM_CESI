@@ -1,0 +1,269 @@
+# QCM : Système d'information (Entraînement 1)
+# Source : questions rédigées à partir des prosits 1 à 8 du bloc SI et Sécurité, dans le style du CCTL
+# Format : voir systeme-information-cctl.yml
+
+titre: "Système d'information (Entraînement 1)"
+note_sur: 20
+
+bareme:
+  unique:
+    0: 1
+  multiple:
+    0: 1
+    1: 0.5
+    2: 0.2
+  association:
+    0: 1
+    1: 0.5
+    2: 0.2
+
+questions:
+  - id: 1
+    type: multiple
+    enonce: "Une entreprise en forte croissance n'a aucune documentation de son SI et ses équipes donnent des informations contradictoires. Quelles actions faut-il mener en priorité ? (2 réponses)"
+    propositions:
+      - {texte: "Donner les droits d'administration à tous les techniciens pour aller plus vite"}
+      - {texte: "Remplacer immédiatement l'ensemble des serveurs et des équipements réseau"}
+      - {texte: "Recenser les équipements, les services et les accès dans un inventaire", correcte: true}
+      - {texte: "Réaliser un schéma réseau et une matrice de flux à jour", correcte: true}
+      - {texte: "Attendre la fin de la croissance avant de commencer à documenter"}
+    explication: "**Prosit 1** : On ne peut pas améliorer un SI que l'on ne connaît pas : inventaire et cartographie d'abord."
+
+  - id: 2
+    type: unique
+    enonce: "Plus aucun utilisateur ne peut être créé dans le domaine : les contrôleurs ont épuisé leurs blocs d'identifiants servant à former les SID. Quel rôle FSMO est indisponible ?"
+    propositions:
+      - {texte: "Maître de nommage de domaine"}
+      - {texte: "Maître RID", correcte: true}
+      - {texte: "Maître de schéma"}
+      - {texte: "Maître d'infrastructure"}
+      - {texte: "Émulateur PDC"}
+    explication: "**Prosit 2** : Le maître RID distribue aux contrôleurs de domaine des blocs d'identifiants relatifs, utilisés pour créer des SID uniques."
+
+  - id: 3
+    type: unique
+    enonce: "Que représente l'enchaînement du modèle AGDLP ?"
+    propositions:
+      - {texte: "Comptes → GPO → Domaine → Permissions"}
+      - {texte: "Comptes → Groupes globaux → Groupes locaux de domaine → Permissions", correcte: true}
+      - {texte: "Comptes → Groupes locaux de domaine → Groupes globaux → Permissions"}
+      - {texte: "Annuaire → Groupes globaux → DFS → Permissions"}
+      - {texte: "Administrateurs → GPO → Domaine → Lecteurs → Partages"}
+    explication: "**Prosit 2** : Accounts, Global groups, Domain Local groups, Permissions : le compte va dans le groupe de son service, et c'est le groupe local de domaine qui porte la permission."
+
+  - id: 4
+    type: unique
+    enonce: "Dans quel ordre les stratégies de groupe sont-elles appliquées à un poste du domaine ?"
+    propositions:
+      - {texte: "Locale, Domaine, Site, OU"}
+      - {texte: "Site, Locale, OU, Domaine"}
+      - {texte: "Locale, Site, Domaine, OU", correcte: true}
+      - {texte: "OU, Domaine, Site, Locale"}
+      - {texte: "Domaine, Site, OU, Locale"}
+    explication: "**Prosit 2** : Ordre LSDOU : la dernière stratégie appliquée l'emporte, sauf option « Appliqué » (Enforced) à un niveau supérieur."
+
+  - id: 5
+    type: multiple
+    enonce: "Parmi les cinq rôles FSMO, lesquels sont uniques au niveau de la forêt ? (2 réponses)"
+    propositions:
+      - {texte: "Maître d'infrastructure"}
+      - {texte: "Maître RID"}
+      - {texte: "Émulateur PDC"}
+      - {texte: "Maître de schéma", correcte: true}
+      - {texte: "Maître de nommage de domaine", correcte: true}
+    explication: "**Prosit 2** : 2 rôles par forêt (schéma, nommage) et 3 rôles par domaine (PDC, RID, infrastructure)."
+
+  - id: 6
+    type: multiple
+    enonce: "Un collaborateur quitte définitivement l'entreprise aujourd'hui. Quelles actions sont conformes aux bonnes pratiques de gestion des comptes ? (3 réponses)"
+    propositions:
+      - {texte: "Supprimer immédiatement son compte et toutes ses données"}
+      - {texte: "Transmettre son identifiant et son mot de passe à son remplaçant"}
+      - {texte: "Retirer son compte des groupes dont il est membre", correcte: true}
+      - {texte: "Déplacer son compte dans une OU dédiée aux comptes désactivés", correcte: true}
+      - {texte: "Désactiver son compte le jour du départ", correcte: true}
+    explication: "**Prosit 2** : La désactivation est réversible. La suppression définitive intervient après un délai défini (90 jours par exemple)."
+
+  - id: 7
+    type: unique
+    enonce: "Un dossier est partagé en SMB avec l'autorisation « Lecture » pour un groupe. Ce même groupe dispose de l'autorisation NTFS « Modification » sur le dossier. Quel est le droit effectif d'un membre qui y accède par le réseau ?"
+    propositions:
+      - {texte: "Lecture", correcte: true}
+      - {texte: "Écriture seule"}
+      - {texte: "Contrôle total"}
+      - {texte: "Modification"}
+      - {texte: "Aucun accès"}
+    explication: "**Prosit 3** : Par le réseau, les permissions de partage et NTFS se combinent : la plus restrictive l'emporte."
+
+  - id: 8
+    type: unique
+    enonce: "Quel protocole permet de publier un dossier Windows sur le réseau afin que les utilisateurs y accèdent ?"
+    propositions:
+      - {texte: "Kerberos"}
+      - {texte: "NTFS"}
+      - {texte: "DNS"}
+      - {texte: "SMB", correcte: true}
+      - {texte: "LDAP"}
+    explication: "**Prosit 3** : NTFS est un système de fichiers, pas un protocole. SMB (TCP 445) publie le partage ; Kerberos authentifie, LDAP interroge l'annuaire."
+
+  - id: 9
+    type: unique
+    enonce: "Sur un serveur de fichiers, quel est l'effet de l'énumération basée sur l'accès (ABE) ?"
+    propositions:
+      - {texte: "Répliquer les dossiers partagés vers un second serveur"}
+      - {texte: "Limiter l'espace disque utilisable dans un dossier"}
+      - {texte: "Accorder automatiquement un droit de lecture aux membres du domaine"}
+      - {texte: "Compter le nombre de fichiers ouverts par chaque utilisateur"}
+      - {texte: "Masquer aux utilisateurs les dossiers auxquels ils n'ont pas accès", correcte: true}
+    explication: "**Prosit 3** : L'ABE est une option du partage. La limite d'espace relève des quotas FSRM et la réplication de DFS-R."
+
+  - id: 10
+    type: unique
+    enonce: "La direction accepte de perdre au maximum une heure de données en cas d'incident. Quel indicateur vient-elle de fixer ?"
+    propositions:
+      - {texte: "Le RTO"}
+      - {texte: "Le SLA"}
+      - {texte: "Le PRA"}
+      - {texte: "Le RPO", correcte: true}
+      - {texte: "Le PCA"}
+    explication: "**Prosit 4** : RPO : quantité de données que l'on accepte de perdre (donc fréquence de sauvegarde). RTO : durée d'arrêt supportable."
+
+  - id: 11
+    type: unique
+    enonce: "Un NAS contient quatre disques de 4 To configurés en RAID 5. Quelle est sa capacité utile ?"
+    propositions:
+      - {texte: "8 To"}
+      - {texte: "10 To"}
+      - {texte: "16 To"}
+      - {texte: "12 To", correcte: true}
+      - {texte: "4 To"}
+    explication: "**Prosit 4** : En RAID 5, l'équivalent d'un disque sert à la parité : (4 − 1) × 4 To = 12 To."
+
+  - id: 12
+    type: multiple
+    enonce: "Parmi les propositions suivantes, lesquelles font partie de la règle de sauvegarde 3-2-1-1-0 ? (3 réponses)"
+    propositions:
+      - {texte: "Conserver une copie immuable ou hors ligne", correcte: true}
+      - {texte: "Utiliser trois serveurs répliqués en temps réel"}
+      - {texte: "Ne garder aucune sauvegarde de plus d'un mois"}
+      - {texte: "Conserver une copie hors site", correcte: true}
+      - {texte: "Disposer de trois copies des données", correcte: true}
+    explication: "**Prosit 4** : 3 copies, 2 supports différents, 1 hors site, 1 immuable ou hors ligne, 0 erreur à la vérification."
+
+  - id: 13
+    type: unique
+    enonce: "Une entreprise constate une violation de données personnelles présentant un risque pour les personnes concernées. Dans quel délai maximal le RGPD impose-t-il de notifier la CNIL ?"
+    propositions:
+      - {texte: "72 heures", correcte: true}
+      - {texte: "30 jours"}
+      - {texte: "7 jours"}
+      - {texte: "24 heures"}
+      - {texte: "12 heures"}
+    explication: "**Prosit 5** : Article 33 du RGPD : notification dans les meilleurs délais et, si possible, 72 heures au plus tard après en avoir pris connaissance."
+
+  - id: 14
+    type: unique
+    enonce: "Un portail web doit rester accessible depuis Internet, sans que sa compromission donne accès au réseau interne. Où faut-il le placer ?"
+    propositions:
+      - {texte: "Dans le LAN, avec les postes des utilisateurs"}
+      - {texte: "Sur le contrôleur de domaine"}
+      - {texte: "Dans une DMZ, isolée du LAN par un pare-feu", correcte: true}
+      - {texte: "Dans le VLAN des serveurs internes"}
+      - {texte: "Directement sur Internet, sans pare-feu"}
+    explication: "**Prosit 5** : La DMZ héberge les services exposés. Les flux DMZ → LAN sont interdits, sauf exceptions précises et journalisées."
+
+  - id: 15
+    type: multiple
+    enonce: "Plusieurs salariés ont communiqué leur mot de passe après un e-mail frauduleux. Quelles mesures réduisent ce risque ? (2 réponses)"
+    propositions:
+      - {texte: "Augmenter le débit de la connexion Internet"}
+      - {texte: "Configurer les disques du serveur de messagerie en RAID 5"}
+      - {texte: "Sensibiliser les utilisateurs et organiser des campagnes de test", correcte: true}
+      - {texte: "Désactiver la journalisation des connexions"}
+      - {texte: "Activer l'authentification multifacteur (MFA)", correcte: true}
+    explication: "**Prosit 5** : Le MFA rend un mot de passe volé insuffisant, et la sensibilisation agit sur la cause principale : l'humain."
+
+  - id: 16
+    type: unique
+    enonce: "Quelle est la principale différence entre un conteneur et une machine virtuelle ?"
+    propositions:
+      - {texte: "Le conteneur embarque son propre noyau et un OS complet"}
+      - {texte: "Le conteneur offre une isolation plus forte que la machine virtuelle"}
+      - {texte: "Le conteneur nécessite toujours un hyperviseur"}
+      - {texte: "Le conteneur ne peut fonctionner que sous Windows"}
+      - {texte: "Le conteneur partage le noyau du système hôte", correcte: true}
+    explication: "**Prosit 6** : Partager le noyau rend le conteneur plus léger et plus rapide à démarrer, mais moins isolé qu'une VM."
+
+  - id: 17
+    type: multiple
+    enonce: "Parmi les indicateurs suivants, lesquels relèvent de la supervision technique et non de la supervision fonctionnelle ? (2 réponses)"
+    propositions:
+      - {texte: "La réussite d'un scénario de commande sur l'application"}
+      - {texte: "La possibilité pour un utilisateur de se connecter à l'application"}
+      - {texte: "Le taux d'utilisation du processeur", correcte: true}
+      - {texte: "Le temps de réponse de la page de connexion"}
+      - {texte: "L'espace disque restant sur le serveur", correcte: true}
+    explication: "**Prosit 6** : Technique : « la machine tient-elle la charge ? ». Fonctionnelle : « l'utilisateur peut-il travailler ? »."
+
+  - id: 18
+    type: unique
+    enonce: "Un fichier `arrivees.csv` utilise le point-virgule comme séparateur. Quelle commande PowerShell permet de charger son contenu sous forme d'objets ?"
+    propositions:
+      - {texte: "`Import-Csv arrivees.csv -Delimiter ';'`", correcte: true}
+      - {texte: "`ConvertTo-Csv arrivees.csv -Delimiter ';'`"}
+      - {texte: "`Read-Csv arrivees.csv -Separator ';'`"}
+      - {texte: "`Get-Content arrivees.csv -Split ';'`"}
+      - {texte: "`Export-Csv arrivees.csv -Delimiter ';'`"}
+    explication: "**Prosit 7** : `Import-Csv` transforme chaque ligne en objet, dont les propriétés portent le nom des colonnes."
+
+  - id: 19
+    type: unique
+    enonce: "Avant de lancer un script qui désactive des comptes, un technicien ajoute le paramètre `-WhatIf`. Quel en est l'effet, si le script le prend en charge ?"
+    propositions:
+      - {texte: "Annuler les actions de la dernière exécution"}
+      - {texte: "Relancer le script en cas d'échec"}
+      - {texte: "Simuler les actions sans les exécuter", correcte: true}
+      - {texte: "Demander une confirmation avant chaque action"}
+      - {texte: "Enregistrer toutes les actions dans un journal"}
+    explication: "**Prosit 7** : `-WhatIf` affiche ce qui serait fait. La demande de confirmation correspond à `-Confirm`."
+
+  - id: 20
+    type: unique
+    enonce: "Dans une connexion TLS, comment les deux familles de chiffrement sont-elles combinées ?"
+    propositions:
+      - {texte: "Le symétrique sert à authentifier le serveur, l'asymétrique chiffre toutes les données"}
+      - {texte: "L'asymétrique sert à s'authentifier et à établir une clé de session, le symétrique chiffre les données", correcte: true}
+      - {texte: "Les données sont chiffrées deux fois, d'abord avec RSA puis avec AES"}
+      - {texte: "L'asymétrique chiffre les données envoyées, le symétrique chiffre les données reçues"}
+      - {texte: "Seul le chiffrement asymétrique est utilisé, car il est le plus rapide"}
+    explication: "**Prosit 8** : C'est le chiffrement hybride : RSA ou ECC sont trop lents pour les gros volumes, AES ou ChaCha20 chiffrent les données."
+
+  - id: 21
+    type: association
+    enonce: "Associez chaque type de copie de données à sa caractéristique principale"
+    paires:
+      - {element: "Sauvegarde complète", reponse: "Copie l'ensemble des données à chaque exécution"}
+      - {element: "Sauvegarde différentielle", reponse: "Copie ce qui a changé depuis la dernière sauvegarde complète"}
+      - {element: "Sauvegarde incrémentale", reponse: "Copie ce qui a changé depuis la dernière sauvegarde, quel que soit son type"}
+      - {element: "Snapshot (cliché instantané)", reponse: "Image très rapide d'un volume, conservée sur le même support que la source"}
+    explication: "**Prosit 4** : La différentielle grossit chaque jour mais se restaure avec 2 jeux. L'incrémentale est légère mais exige toute la chaîne."
+
+  - id: 22
+    type: association
+    enonce: "Associez chaque mécanisme cryptographique à sa description"
+    paires:
+      - {element: "Chiffrement symétrique", reponse: "Une même clé secrète sert à chiffrer et à déchiffrer"}
+      - {element: "Chiffrement asymétrique", reponse: "Une clé publique et une clé privée liées mathématiquement sont utilisées"}
+      - {element: "Hachage", reponse: "Une empreinte de taille fixe est calculée, sans retour possible au message"}
+      - {element: "Signature numérique", reponse: "L'empreinte du message est protégée par la clé privée de l'émetteur"}
+    explication: "**Prosit 8** : Exemples : AES (symétrique), RSA (asymétrique), SHA-256 (hachage). MD5 et SHA-1 sont cassés et ne doivent plus être utilisés."
+
+  - id: 23
+    type: association
+    enonce: "Associez chaque élément de la conteneurisation à son rôle"
+    paires:
+      - {element: "Image", reponse: "Modèle en lecture seule contenant l'application et ses dépendances"}
+      - {element: "Conteneur", reponse: "Instance isolée en cours d'exécution"}
+      - {element: "Docker Compose", reponse: "Description et lancement de plusieurs services à partir d'un seul fichier YAML"}
+      - {element: "Kubernetes", reponse: "Orchestration de conteneurs répartis sur plusieurs serveurs"}
+    explication: "**Prosit 6** : Les standards de la conteneurisation sont définis par l'OCI ; Docker est un outil qui les respecte, pas une norme."

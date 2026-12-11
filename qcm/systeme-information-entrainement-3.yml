@@ -1,0 +1,269 @@
+# QCM : Système d'information (Entraînement 3)
+# Source : questions rédigées à partir des prosits 1 à 8 du bloc SI et Sécurité, dans le style du CCTL
+# Format : voir systeme-information-cctl.yml
+
+titre: "Système d'information (Entraînement 3)"
+note_sur: 20
+
+bareme:
+  unique:
+    0: 1
+  multiple:
+    0: 1
+    1: 0.5
+    2: 0.2
+  association:
+    0: 1
+    1: 0.5
+    2: 0.2
+
+questions:
+  - id: 1
+    type: unique
+    enonce: "Deux responsables donnent des informations contradictoires sur les serveurs en service. Quelle est la meilleure démarche pour établir une cartographie fiable ?"
+    propositions:
+      - {texte: "Arrêter tous les serveurs pour voir lesquels sont utilisés"}
+      - {texte: "Refaire entièrement le SI sans étudier l'existant"}
+      - {texte: "Conserver les deux versions sans chercher à les départager"}
+      - {texte: "Vérifier l'existant sur le terrain et avec un outil d'inventaire, puis le documenter", correcte: true}
+      - {texte: "Retenir la version du responsable le plus ancien dans l'entreprise"}
+    explication: "**Prosit 1** : Une cartographie repose sur des faits vérifiés, puis tenus à jour dans une documentation unique."
+
+  - id: 2
+    type: unique
+    enonce: "Le groupe « Support » doit pouvoir réinitialiser les mots de passe des utilisateurs de l'OU « RH », et rien de plus. Quelle solution respecte le moindre privilège ?"
+    propositions:
+      - {texte: "Ajouter le groupe « Support » aux « Admins du domaine »"}
+      - {texte: "Attribuer au groupe « Support » le rôle d'émulateur PDC"}
+      - {texte: "Ajouter le groupe « Support » au groupe « RH »"}
+      - {texte: "Déléguer la réinitialisation des mots de passe au groupe sur l'OU « RH »", correcte: true}
+      - {texte: "Communiquer au support le mot de passe du compte Administrateur"}
+    explication: "**Prosit 2** : La délégation de contrôle sur une OU accorde uniquement le droit utile. Les rôles FSMO n'ont rien à voir avec les droits d'accès."
+
+  - id: 3
+    type: unique
+    enonce: "Dans le journal Sécurité de Windows, quel identifiant d'événement correspond à un échec d'ouverture de session ?"
+    propositions:
+      - {texte: "4720"}
+      - {texte: "4625", correcte: true}
+      - {texte: "4740"}
+      - {texte: "4624"}
+      - {texte: "1102"}
+    explication: "**Prosit 2** : 4624 : ouverture réussie ; 4720 : compte créé ; 4740 : compte verrouillé ; 1102 : journal de sécurité effacé."
+
+  - id: 4
+    type: multiple
+    enonce: "Pourquoi est-il recommandé d'installer au moins deux contrôleurs de domaine ? (2 réponses)"
+    propositions:
+      - {texte: "Pour séparer les comptes utilisateurs des comptes d'ordinateurs"}
+      - {texte: "Pour maintenir l'authentification si l'un des deux tombe en panne", correcte: true}
+      - {texte: "Pour ne plus avoir besoin de sauvegarder l'annuaire"}
+      - {texte: "Pour disposer d'une copie répliquée de l'annuaire", correcte: true}
+      - {texte: "Pour doubler le débit du réseau local"}
+    explication: "**Prosit 2** : Un seul contrôleur de domaine est un point unique de défaillance. La sauvegarde reste nécessaire : les erreurs aussi sont répliquées."
+
+  - id: 5
+    type: unique
+    enonce: "Quelle affirmation sur LDAP et Active Directory est correcte ?"
+    propositions:
+      - {texte: "LDAP est un protocole d'interrogation d'annuaire, qu'Active Directory utilise", correcte: true}
+      - {texte: "LDAP est un annuaire concurrent, incompatible avec Active Directory"}
+      - {texte: "Active Directory est un protocole qui remplace LDAP"}
+      - {texte: "LDAP est le système de fichiers des contrôleurs de domaine"}
+      - {texte: "LDAP sert à attribuer des adresses IP aux postes du domaine"}
+    explication: "**Prosit 2** : LDAP utilise le port 389, et LDAPS le port 636."
+
+  - id: 6
+    type: multiple
+    enonce: "Quelles actions peuvent être réalisées à l'aide d'une GPO ? (3 réponses)"
+    propositions:
+      - {texte: "Déployer un logiciel au format MSI sur les postes", correcte: true}
+      - {texte: "Verrouiller automatiquement l'écran après une période d'inactivité", correcte: true}
+      - {texte: "Distribuer les adresses IP aux postes du réseau"}
+      - {texte: "Connecter un lecteur réseau à l'ouverture de session", correcte: true}
+      - {texte: "Répliquer l'annuaire entre les contrôleurs de domaine"}
+    explication: "**Prosit 2** : L'attribution des adresses IP relève du DHCP, et la réplication des contrôleurs de domaine eux-mêmes."
+
+  - id: 7
+    type: unique
+    enonce: "Que signifie l'autorisation `(OI)(CI)M` accordée à un groupe sur un dossier avec la commande `icacls` ?"
+    propositions:
+      - {texte: "Le groupe a le droit Modification, hérité par les sous-dossiers et les fichiers", correcte: true}
+      - {texte: "Le groupe est interdit de modification dans les sous-dossiers"}
+      - {texte: "Le groupe est masqué dans le dossier et ses sous-dossiers"}
+      - {texte: "Le groupe a le contrôle total sans héritage"}
+      - {texte: "Le groupe a le droit Modification sur ce dossier uniquement"}
+    explication: "**Prosit 3** : OI (Object Inherit) : héritage par les fichiers ; CI (Container Inherit) : héritage par les sous-dossiers ; M : Modification."
+
+  - id: 8
+    type: unique
+    enonce: "Les utilisateurs doivent pouvoir déposer des fichiers dans un dossier d'échange destiné au service RH, sans voir ce que les autres y ont déposé. Quels droits leur accorder ?"
+    propositions:
+      - {texte: "Lecture et exécution sur le dossier et ses sous-dossiers"}
+      - {texte: "Créer des fichiers dans le dossier, sans pouvoir en lister ni en lire le contenu", correcte: true}
+      - {texte: "Modification sur le dossier et ses sous-dossiers"}
+      - {texte: "Lecture seule sur l'ensemble des dossiers RH"}
+      - {texte: "Contrôle total sur le dossier uniquement"}
+    explication: "**Prosit 3** : Le service destinataire dispose, lui, du droit Modification. Une purge automatique complète la solution."
+
+  - id: 9
+    type: multiple
+    enonce: "Quels sont les avantages d'un espace de noms DFS (DFS-N) ? (2 réponses)"
+    propositions:
+      - {texte: "Offrir un chemin d'accès unique, indépendant du nom des serveurs", correcte: true}
+      - {texte: "Remplacer les permissions NTFS par des permissions simplifiées"}
+      - {texte: "Remplacer un serveur de fichiers sans changer le chemin des utilisateurs", correcte: true}
+      - {texte: "Chiffrer les fichiers stockés sur les serveurs"}
+      - {texte: "Créer automatiquement une sauvegarde hors site"}
+    explication: "**Prosit 3** : DFS-N gère les chemins et DFS-R la réplication. Aucun des deux ne remplace NTFS ni une sauvegarde."
+
+  - id: 10
+    type: unique
+    enonce: "Un utilisateur a écrasé par erreur un fichier sur un partage Windows. Quelle fonctionnalité peut lui permettre de le récupérer lui-même ?"
+    propositions:
+      - {texte: "L'énumération basée sur l'accès (ABE)"}
+      - {texte: "Le RAID 1"}
+      - {texte: "La réplication DFS-R"}
+      - {texte: "Les quotas FSRM"}
+      - {texte: "Les versions précédentes (clichés instantanés VSS)", correcte: true}
+    explication: "**Prosit 3** : VSS conserve des clichés du volume. Le RAID et DFS-R reproduisent l'erreur au lieu de la corriger."
+
+  - id: 11
+    type: unique
+    enonce: "Un serveur tombe en panne à 8 h et le service est rétabli à 14 h à partir de la sauvegarde de 2 h. Les objectifs étaient un RTO de 4 h et un RPO de 8 h. Quelle conclusion est correcte ?"
+    propositions:
+      - {texte: "Le RTO et le RPO sont dépassés"}
+      - {texte: "Le RTO et le RPO sont respectés"}
+      - {texte: "Le RPO est respecté mais le RTO est dépassé", correcte: true}
+      - {texte: "Les données fournies ne permettent pas de conclure"}
+      - {texte: "Le RTO est respecté mais le RPO est dépassé"}
+    explication: "**Prosit 4** : Arrêt de 8 h à 14 h : 6 h, donc plus que le RTO de 4 h. Perte de 2 h à 8 h : 6 h, donc moins que le RPO de 8 h."
+
+  - id: 12
+    type: multiple
+    enonce: "Quels indicateurs permettent de juger de l'efficacité d'une politique de sauvegarde ? (2 réponses)"
+    propositions:
+      - {texte: "Le nombre de comptes créés dans l'annuaire"}
+      - {texte: "Le temps réel de restauration mesuré lors des tests", correcte: true}
+      - {texte: "Le taux de sauvegardes réussies", correcte: true}
+      - {texte: "La fréquence de renouvellement des mots de passe"}
+      - {texte: "Le nombre de VLAN configurés sur le réseau"}
+    explication: "**Prosit 4** : Une sauvegarde jamais restaurée n'est qu'une supposition : le temps mesuré doit rester inférieur au RTO."
+
+  - id: 13
+    type: unique
+    enonce: "Quel est le principal intérêt d'une copie de sauvegarde immuable face à un rançongiciel ?"
+    propositions:
+      - {texte: "Elle ne peut être ni modifiée ni supprimée pendant sa durée de verrouillage", correcte: true}
+      - {texte: "Elle rend inutile toute autre sauvegarde"}
+      - {texte: "Elle est toujours plus rapide à restaurer qu'un NAS local"}
+      - {texte: "Elle occupe moins d'espace qu'une copie classique"}
+      - {texte: "Elle détecte et supprime le rançongiciel"}
+    explication: "**Prosit 4** : Même avec les droits d'administration du domaine, l'attaquant ne peut pas détruire cette copie."
+
+  - id: 14
+    type: unique
+    enonce: "Un portail web est rendu inaccessible par un très grand nombre de requêtes. Quel pilier de la sécurité est directement atteint ?"
+    propositions:
+      - {texte: "L'intégrité"}
+      - {texte: "La traçabilité"}
+      - {texte: "La non-répudiation"}
+      - {texte: "La disponibilité", correcte: true}
+      - {texte: "La confidentialité"}
+    explication: "**Prosit 5** : Les trois piliers sont la confidentialité, l'intégrité et la disponibilité."
+
+  - id: 15
+    type: multiple
+    enonce: "Une entreprise sépare son réseau en plusieurs zones (Internet, DMZ, LAN, invités, sauvegarde). Quels flux est-il légitime d'autoriser sur le pare-feu ? (2 réponses)"
+    propositions:
+      - {texte: "DMZ vers l'ensemble des machines du LAN"}
+      - {texte: "Wi-Fi invités vers les serveurs internes"}
+      - {texte: "Serveurs vers la zone de sauvegarde, en sens unique", correcte: true}
+      - {texte: "Internet vers le portail web en DMZ, sur le port 443", correcte: true}
+      - {texte: "Internet vers les postes du LAN en RDP, sur le port 3389"}
+    explication: "**Prosit 5** : Principe : tout est interdit sauf les flux nécessaires. Le Wi-Fi invités n'accède qu'à Internet."
+
+  - id: 16
+    type: unique
+    enonce: "Quelle commande démarre en arrière-plan tous les services décrits dans un fichier `docker-compose.yml` ?"
+    propositions:
+      - {texte: "`docker compose ps`"}
+      - {texte: "`docker compose up -d`", correcte: true}
+      - {texte: "`docker compose build`"}
+      - {texte: "`docker run -it`"}
+      - {texte: "`docker stats`"}
+    explication: "**Prosit 6** : `-d` signifie « detached » (arrière-plan). `docker compose ps` affiche l'état des conteneurs."
+
+  - id: 17
+    type: unique
+    enonce: "Une base de données tourne dans un conteneur. Comment conserver ses données si le conteneur est supprimé puis recréé ?"
+    propositions:
+      - {texte: "Exposer le port de la base de données sur l'hôte"}
+      - {texte: "Renommer le conteneur à chaque démarrage"}
+      - {texte: "Stocker les données dans un volume", correcte: true}
+      - {texte: "Augmenter la mémoire vive allouée au conteneur"}
+      - {texte: "Ajouter l'option `restart: unless-stopped`"}
+    explication: "**Prosit 6** : Sans volume, les données écrites dans le conteneur disparaissent avec lui."
+
+  - id: 18
+    type: unique
+    enonce: "Un script orchestrateur crée un fichier `workflow.lock` au démarrage et le supprime à la fin. À quoi sert ce fichier ?"
+    propositions:
+      - {texte: "Enregistrer l'historique des exécutions"}
+      - {texte: "Conserver le mot de passe du compte de service"}
+      - {texte: "Empêcher deux exécutions simultanées du script", correcte: true}
+      - {texte: "Interdire la modification du script par un utilisateur"}
+      - {texte: "Chiffrer les fichiers CSV traités"}
+    explication: "**Prosit 7** : C'est un verrou. S'il subsiste après un plantage, il faut vérifier qu'aucun processus ne tourne, puis le supprimer."
+
+  - id: 19
+    type: unique
+    enonce: "Un workflow comporte les tâches B (1 min), C (5 min, après B), D (2 min), E (1 min, après D) et F (1 min, après C et E). Les tâches sans dépendance s'exécutent en parallèle. Quelle est la durée minimale du workflow ?"
+    propositions:
+      - {texte: "4 minutes"}
+      - {texte: "6 minutes"}
+      - {texte: "10 minutes"}
+      - {texte: "8 minutes"}
+      - {texte: "7 minutes", correcte: true}
+    explication: "**Prosit 7** : Le chemin critique est B → C → F : 1 + 5 + 1 = 7 min. Le chemin D → E → F ne dure que 4 min."
+
+  - id: 20
+    type: multiple
+    enonce: "Parmi les affirmations suivantes sur une PKI, lesquelles sont correctes ? (2 réponses)"
+    propositions:
+      - {texte: "Un certificat révoqué est signalé par une liste CRL ou par OCSP", correcte: true}
+      - {texte: "Le poste envoie sa clé privée à l'autorité pour obtenir un certificat"}
+      - {texte: "L'autorité de certification racine est de préférence conservée hors ligne", correcte: true}
+      - {texte: "Un certificat X.509 contient la clé privée de son titulaire"}
+      - {texte: "Un certificat reste valable sans limite de durée"}
+    explication: "**Prosit 8** : La clé privée ne quitte pas l'équipement : la demande (CSR) ne contient que la clé publique et l'identité."
+
+  - id: 21
+    type: association
+    enonce: "Associez chaque type de tunnel à sa description"
+    paires:
+      - {element: "IPsec (IKEv2 + ESP)", reponse: "Protection des paquets IP en couche 3, avec négociation des clés par IKE"}
+      - {element: "VPN SSL/TLS", reponse: "Tunnel sur le port 443, qui passe facilement les réseaux filtrés"}
+      - {element: "WireGuard", reponse: "Protocole récent au code très court, à cryptographie fixe, fonctionnant en UDP"}
+      - {element: "SSH", reponse: "Tunnel utilisé pour administrer des serveurs à distance ou rediriger des ports"}
+    explication: "**Prosit 8** : Pour NeoLink : IPsec IKEv2 comme solution principale et VPN SSL en secours."
+
+  - id: 22
+    type: association
+    enonce: "Associez chaque référentiel ou standard à sa description"
+    paires:
+      - {element: "RGPD", reponse: "Règlement européen obligatoire sur la protection des données personnelles"}
+      - {element: "Guide d'hygiène de l'ANSSI", reponse: "Recueil français de 42 bonnes pratiques de sécurité informatique"}
+      - {element: "ISO/IEC 27001", reponse: "Norme internationale de management de la sécurité de l'information"}
+      - {element: "OCI", reponse: "Standard ouvert définissant le format et l'exécution des conteneurs"}
+    explication: "**Prosit 5** : Le RGPD est une obligation légale ; l'ANSSI et l'ISO 27001 guident la démarche. L'OCI concerne la conteneurisation (prosit 6)."
+
+  - id: 23
+    type: association
+    enonce: "Associez chaque outil ou protocole de supervision à sa description"
+    paires:
+      - {element: "Zabbix", reponse: "Solution complète : collecte, historique, alertes et tableaux de bord"}
+      - {element: "Prometheus", reponse: "Collecte de métriques, très utilisée pour les conteneurs et le cloud"}
+      - {element: "Glances", reponse: "Vue instantanée des ressources d'une seule machine"}
+      - {element: "SNMP", reponse: "Protocole d'interrogation des équipements réseau, sans agent"}
+    explication: "**Prosit 6** : Zabbix a été retenu pour son aspect tout-en-un, avec Grafana en option pour l'affichage."

@@ -1,0 +1,269 @@
+# QCM : Système d'information (Entraînement 2)
+# Source : questions rédigées à partir des prosits 1 à 8 du bloc SI et Sécurité, dans le style du CCTL
+# Format : voir systeme-information-cctl.yml
+
+titre: "Système d'information (Entraînement 2)"
+note_sur: 20
+
+bareme:
+  unique:
+    0: 1
+  multiple:
+    0: 1
+    1: 0.5
+    2: 0.2
+  association:
+    0: 1
+    1: 0.5
+    2: 0.2
+
+questions:
+  - id: 1
+    type: multiple
+    enonce: "Quelles informations trouve-t-on dans une matrice de flux ? (2 réponses)"
+    propositions:
+      - {texte: "La liste des fichiers présents sur les serveurs"}
+      - {texte: "Les ports et protocoles utilisés", correcte: true}
+      - {texte: "Le prix d'achat des équipements réseau"}
+      - {texte: "Les mots de passe des comptes de service"}
+      - {texte: "La source et la destination de chaque flux", correcte: true}
+    explication: "**Prosit 1** : La matrice de flux (source, destination, port, usage) sert ensuite à écrire les règles du pare-feu."
+
+  - id: 2
+    type: unique
+    enonce: "Quelle information figure sur un schéma réseau logique plutôt que sur un schéma physique ?"
+    propositions:
+      - {texte: "La position des équipements dans une baie"}
+      - {texte: "Le numéro des prises murales"}
+      - {texte: "Le type et la longueur des câbles"}
+      - {texte: "L'emplacement des baies dans les locaux"}
+      - {texte: "Les VLAN et le plan d'adressage IP", correcte: true}
+    explication: "**Prosit 1** : Le schéma physique montre le matériel et le câblage ; le schéma logique montre l'organisation du réseau."
+
+  - id: 3
+    type: unique
+    enonce: "Dans un domaine Active Directory, les horloges des postes dérivent et des authentifications Kerberos échouent. Quel rôle FSMO faut-il vérifier en priorité ?"
+    propositions:
+      - {texte: "Maître d'infrastructure"}
+      - {texte: "Émulateur PDC", correcte: true}
+      - {texte: "Maître de nommage de domaine"}
+      - {texte: "Maître de schéma"}
+      - {texte: "Maître RID"}
+    explication: "**Prosit 2** : L'émulateur PDC est la référence horaire du domaine ; il doit être synchronisé sur une source NTP fiable."
+
+  - id: 4
+    type: unique
+    enonce: "Quelle affirmation distingue correctement une unité d'organisation (OU) d'un groupe de sécurité ?"
+    propositions:
+      - {texte: "Une OU remplace le domaine lorsqu'une entreprise grandit"}
+      - {texte: "On lie des GPO à une OU et on accorde des permissions à un groupe", correcte: true}
+      - {texte: "Un utilisateur peut être placé dans plusieurs OU mais dans un seul groupe"}
+      - {texte: "On accorde des permissions à une OU et on lie des GPO à un groupe"}
+      - {texte: "Une OU et un groupe sont interchangeables pour gérer les droits"}
+    explication: "**Prosit 2** : L'OU sert à déléguer et à cibler les GPO ; les droits passent par les groupes. Un objet n'est que dans une seule OU, mais peut appartenir à plusieurs groupes."
+
+  - id: 5
+    type: unique
+    enonce: "Le contrôleur de domaine qui détenait les rôles FSMO est définitivement détruit. Que doit faire l'administrateur ?"
+    propositions:
+      - {texte: "Attendre que les rôles basculent automatiquement"}
+      - {texte: "Transférer les rôles depuis l'ancien contrôleur, puis le redémarrer"}
+      - {texte: "Recréer une forêt et y déplacer tous les utilisateurs"}
+      - {texte: "Saisir (seize) les rôles sur un autre contrôleur et ne jamais remettre l'ancien en ligne", correcte: true}
+      - {texte: "Attribuer les rôles à un groupe de sécurité par GPO"}
+    explication: "**Prosit 2** : Le transfert suppose que le contrôleur d'origine fonctionne encore. S'il est perdu, on saisit les rôles."
+
+  - id: 6
+    type: multiple
+    enonce: "Quelles pratiques sont adaptées à la gestion des comptes d'administration ? (2 réponses)"
+    propositions:
+      - {texte: "Ajouter tout nouveau technicien au groupe « Admins du domaine »"}
+      - {texte: "Partager un seul compte administrateur entre tous les techniciens"}
+      - {texte: "Réaliser une revue périodique des membres des groupes privilégiés", correcte: true}
+      - {texte: "Consulter sa messagerie avec le compte administrateur du domaine"}
+      - {texte: "Utiliser un compte d'administration distinct du compte quotidien", correcte: true}
+    explication: "**Prosit 2** : Moindre privilège, comptes dédiés (adm-) et traçabilité : un compte partagé ne permet pas de savoir qui a fait quoi."
+
+  - id: 7
+    type: unique
+    enonce: "Quelle commande permet de vérifier quelles GPO sont réellement appliquées sur un poste ?"
+    propositions:
+      - {texte: "`ipconfig /all`"}
+      - {texte: "`gpresult /r`", correcte: true}
+      - {texte: "`gpupdate /force`"}
+      - {texte: "`netdom query fsmo`"}
+      - {texte: "`dcdiag /v`"}
+    explication: "**Prosit 2** : `gpupdate /force` force l'application des GPO, `dcdiag` teste un contrôleur de domaine et `netdom query fsmo` liste les rôles FSMO."
+
+  - id: 8
+    type: unique
+    enonce: "Un utilisateur vient d'être ajouté au groupe donnant accès au dossier RH, mais l'accès lui est toujours refusé alors que sa session est ouverte. Quelle est la première action à réaliser ?"
+    propositions:
+      - {texte: "Lui demander de fermer puis de rouvrir sa session", correcte: true}
+      - {texte: "Supprimer puis recréer son compte"}
+      - {texte: "Redémarrer le contrôleur de domaine"}
+      - {texte: "Désactiver l'héritage du dossier RH"}
+      - {texte: "Lui accorder le contrôle total directement sur le dossier"}
+    explication: "**Prosit 3** : Le jeton d'accès, qui contient la liste des groupes, est créé à l'ouverture de session."
+
+  - id: 9
+    type: multiple
+    enonce: "Pourquoi la réplication DFS-R ne remplace-t-elle pas une sauvegarde ? (2 réponses)"
+    propositions:
+      - {texte: "Elle ne prend en charge que les fichiers bureautiques"}
+      - {texte: "Elle efface les permissions NTFS des dossiers répliqués"}
+      - {texte: "Une suppression accidentelle est répliquée sur l'autre serveur", correcte: true}
+      - {texte: "Elle ne fonctionne qu'avec un seul serveur de fichiers"}
+      - {texte: "Des fichiers chiffrés par un rançongiciel sont aussi répliqués", correcte: true}
+    explication: "**Prosit 3** : La redondance assure la disponibilité ; seule la sauvegarde permet de revenir en arrière."
+
+  - id: 10
+    type: unique
+    enonce: "Marie quitte le service RH pour le service Finance. Les droits sont gérés selon le modèle AGDLP. Quelle action est la plus adaptée ?"
+    propositions:
+      - {texte: "Ajouter Marie à GG_Finance en conservant son appartenance à GG_RH"}
+      - {texte: "Ajouter une autorisation NTFS au nom de Marie sur le dossier Finance"}
+      - {texte: "Retirer Marie du groupe GG_RH et l'ajouter au groupe GG_Finance", correcte: true}
+      - {texte: "Déplacer le dossier RH dans le dossier Finance"}
+      - {texte: "Ajouter le groupe GG_RH au groupe DL_Finance_RW"}
+    explication: "**Prosit 3** : Un seul point de modification : l'appartenance aux groupes. Conserver GG_RH créerait un droit de trop."
+
+  - id: 11
+    type: unique
+    enonce: "Un utilisateur appartient à deux groupes : le premier a l'autorisation « Modification » sur un dossier, le second un refus explicite d'« Écriture » sur ce même dossier. Peut-il y créer un fichier ?"
+    propositions:
+      - {texte: "Oui, car le premier groupe ajouté est prioritaire"}
+      - {texte: "Non, car un utilisateur ne peut appartenir qu'à un seul groupe"}
+      - {texte: "Oui, mais uniquement s'il se connecte par le réseau"}
+      - {texte: "Oui, car l'autorisation la plus permissive l'emporte"}
+      - {texte: "Non, car le refus explicite est prioritaire sur l'autorisation", correcte: true}
+    explication: "**Prosit 3** : À éviter en pratique : le refus explicite complique le diagnostic des accès."
+
+  - id: 12
+    type: unique
+    enonce: "Quelle affirmation distingue correctement le PCA du PRA ?"
+    propositions:
+      - {texte: "Le PCA et le PRA désignent deux types de sauvegarde"}
+      - {texte: "Le PCA est destiné aux utilisateurs, le PRA est destiné aux fournisseurs"}
+      - {texte: "Le PCA concerne les données, le PRA concerne uniquement le matériel"}
+      - {texte: "Le PCA maintient les activités essentielles pendant l'incident, le PRA remet les services en route après une interruption", correcte: true}
+      - {texte: "Le PCA remet les services en route après une interruption, le PRA maintient les activités pendant l'incident"}
+    explication: "**Prosit 4** : Continuité (redondance, mode dégradé) contre reprise (restauration, procédures)."
+
+  - id: 13
+    type: unique
+    enonce: "Une sauvegarde complète est faite chaque dimanche soir et une incrémentale chaque soir du lundi au samedi. Le serveur tombe en panne le jeudi matin. Que faut-il restaurer ?"
+    propositions:
+      - {texte: "Uniquement l'incrémentale de mercredi"}
+      - {texte: "La complète de dimanche et l'incrémentale de mercredi"}
+      - {texte: "La complète de dimanche et les incrémentales de lundi, mardi et mercredi", correcte: true}
+      - {texte: "Les incrémentales de lundi, mardi, mercredi et jeudi"}
+      - {texte: "Uniquement la complète de dimanche"}
+    explication: "**Prosit 4** : L'incrémentale exige toute la chaîne. Avec des différentielles, la complète et celle de mercredi auraient suffi."
+
+  - id: 14
+    type: multiple
+    enonce: "Parmi les affirmations suivantes sur le RAID, lesquelles sont correctes ? (2 réponses)"
+    propositions:
+      - {texte: "Le RAID 5 peut être créé avec deux disques"}
+      - {texte: "Le RAID 6 supporte la panne de deux disques", correcte: true}
+      - {texte: "Le RAID 0 supporte la panne d'un disque"}
+      - {texte: "Le RAID ne remplace pas une sauvegarde", correcte: true}
+      - {texte: "Le RAID protège les données contre les rançongiciels"}
+    explication: "**Prosit 4** : Le RAID 0 n'offre aucune redondance et le RAID 5 exige au moins trois disques."
+
+  - id: 15
+    type: unique
+    enonce: "Quel est le principal intérêt de la segmentation du réseau en VLAN filtrés lorsqu'un poste est infecté ?"
+    propositions:
+      - {texte: "Limiter la propagation de l'attaque vers les autres zones", correcte: true}
+      - {texte: "Restaurer les fichiers chiffrés par l'attaquant"}
+      - {texte: "Identifier l'auteur de l'attaque"}
+      - {texte: "Empêcher la réception d'e-mails frauduleux"}
+      - {texte: "Supprimer automatiquement le logiciel malveillant"}
+    explication: "**Prosit 5** : La segmentation ne désinfecte pas : elle limite les mouvements latéraux de l'attaquant."
+
+  - id: 16
+    type: unique
+    enonce: "Un navigateur affiche un cadenas devant l'adresse d'un site. Que garantit-il ?"
+    propositions:
+      - {texte: "Le site est honnête et ne peut pas être un site d'hameçonnage"}
+      - {texte: "Le site a été vérifié par l'ANSSI"}
+      - {texte: "Le poste de l'utilisateur ne contient aucun logiciel malveillant"}
+      - {texte: "La connexion est chiffrée et le certificat est valide pour ce nom de domaine", correcte: true}
+      - {texte: "Le site ne contient aucune faille de sécurité"}
+    explication: "**Prosit 8** : Un site d'hameçonnage peut obtenir un certificat valide pour son propre domaine : il faut aussi vérifier l'adresse."
+
+  - id: 17
+    type: unique
+    enonce: "Un outil de supervision envoie une alerte à chaque pic de processeur de quelques secondes. Quelle est la meilleure solution pour éviter ces fausses alertes ?"
+    propositions:
+      - {texte: "Redémarrer le serveur à chaque alerte"}
+      - {texte: "Abaisser le seuil de déclenchement à 10 %"}
+      - {texte: "Envoyer l'alerte à un plus grand nombre de personnes"}
+      - {texte: "Désactiver toutes les alertes liées au processeur"}
+      - {texte: "Déclencher l'alerte lorsque la moyenne sur plusieurs minutes dépasse le seuil", correcte: true}
+    explication: "**Prosit 6** : Exemple Zabbix : une moyenne du CPU sur 5 minutes supérieure à 90 %."
+
+  - id: 18
+    type: unique
+    enonce: "Quel est le rôle de Grafana dans une solution de supervision ?"
+    propositions:
+      - {texte: "Afficher dans des tableaux de bord des données fournies par d'autres outils", correcte: true}
+      - {texte: "Construire les images Docker des applications"}
+      - {texte: "Collecter lui-même les données des équipements par SNMP"}
+      - {texte: "Remplacer la base de données de Zabbix"}
+      - {texte: "Héberger les machines virtuelles supervisées"}
+    explication: "**Prosit 6** : Grafana est un outil de visualisation : il a besoin d'une source de données comme Zabbix ou Prometheus."
+
+  - id: 19
+    type: multiple
+    enonce: "Parmi les tâches suivantes, lesquelles sont de bonnes candidates à l'automatisation par script ? (3 réponses)"
+    propositions:
+      - {texte: "Analyser un incident inédit et sans règle connue"}
+      - {texte: "Produire chaque jour un rapport sur l'état des serveurs", correcte: true}
+      - {texte: "Créer les comptes des nouveaux collaborateurs à partir d'un CSV", correcte: true}
+      - {texte: "Décider d'accorder un droit d'accès exceptionnel"}
+      - {texte: "Archiver les données des comptes désactivés", correcte: true}
+    explication: "**Prosit 7** : On automatise ce qui est répétitif et suit des règles stables ; ce qui demande un jugement reste humain."
+
+  - id: 20
+    type: unique
+    enonce: "Quel mode VPN est recommandé pour que tout le trafic d'un poste nomade passe par le filtrage de l'entreprise ?"
+    propositions:
+      - {texte: "Tunnel GRE seul"}
+      - {texte: "Split tunnel"}
+      - {texte: "Full tunnel", correcte: true}
+      - {texte: "HTTPS sans VPN"}
+      - {texte: "Tunnel PPTP"}
+    explication: "**Prosit 8** : En split tunnel, seul le trafic vers le réseau interne passe par le VPN. GRE seul ne chiffre pas et PPTP est à proscrire."
+
+  - id: 21
+    type: association
+    enonce: "Associez chaque rôle FSMO à sa fonction"
+    paires:
+      - {element: "Maître de schéma", reponse: "Contrôle les modifications de la structure de l'annuaire (classes et attributs)"}
+      - {element: "Maître de nommage de domaine", reponse: "Contrôle l'ajout et la suppression de domaines dans la forêt"}
+      - {element: "Maître RID", reponse: "Distribue les blocs d'identifiants servant à créer les SID"}
+      - {element: "Maître d'infrastructure", reponse: "Met à jour les références vers des objets d'autres domaines"}
+    explication: "**Prosit 2** : Le cinquième rôle est l'émulateur PDC : référence horaire, changements de mot de passe et verrouillages."
+
+  - id: 22
+    type: association
+    enonce: "Associez chaque technologie de stockage à sa description"
+    paires:
+      - {element: "DAS", reponse: "Stockage relié directement à un seul serveur"}
+      - {element: "NAS", reponse: "Stockage accessible par le réseau au niveau fichier (SMB, NFS)"}
+      - {element: "SAN", reponse: "Réseau de stockage dédié, accessible au niveau bloc (iSCSI, Fibre Channel)"}
+      - {element: "Stockage cloud objet", reponse: "Stockage distant via Internet, adapté à la copie hors site et à l'archivage"}
+    explication: "**Prosit 4** : Pour NeoLink, le NAS (cible de sauvegarde) et le cloud (copie hors site) ont été retenus."
+
+  - id: 23
+    type: association
+    enonce: "Associez chaque commande PowerShell à son action"
+    paires:
+      - {element: "`New-ADUser`", reponse: "Créer un compte utilisateur dans l'annuaire"}
+      - {element: "`Disable-ADAccount`", reponse: "Bloquer un compte sans le supprimer"}
+      - {element: "`Compress-Archive`", reponse: "Créer un fichier ZIP à partir d'un dossier"}
+      - {element: "`Register-ScheduledTask`", reponse: "Enregistrer une exécution planifiée"}
+    explication: "**Prosit 7** : Les cmdlets PowerShell suivent toutes la forme Verbe-Nom."

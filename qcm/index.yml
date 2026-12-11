@@ -48,3 +48,15 @@ sections:
         titre: "Système d'information - CCTL"
         icone: globe
         couleur: violet
+      - fichier: systeme-information-entrainement-1.yml
+        titre: "Système d'information - Entraînement 1"
+        icone: globe
+        couleur: vert
+      - fichier: systeme-information-entrainement-2.yml
+        titre: "Système d'information - Entraînement 2"
+        icone: globe
+        couleur: vert
+      - fichier: systeme-information-entrainement-3.yml
+        titre: "Système d'information - Entraînement 3"
+        icone: globe
+        couleur: vert
