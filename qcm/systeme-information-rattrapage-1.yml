@@ -1,0 +1,258 @@
+# QCM : Système d'information - Rattrapage 1 (Active Directory + Système d'information)
+# Source : sujet de rattrapage (copie sans correction officielle).
+# Les bonnes réponses ont été établies à partir du cours : elles sont justifiées dans les explications.
+# Format : voir systeme-information-cctl.yml
+
+titre: "Système d'information - Rattrapage 1 (Active Directory et SI)"
+note_sur: 20
+
+bareme:
+  unique:
+    0: 1
+  multiple:
+    0: 1
+    1: 0.5
+    2: 0.2
+  association:
+    0: 1
+    1: 0.5
+    2: 0.2
+
+questions:
+  # ---------- Active Directory ----------
+  - id: 1
+    type: association
+    enonce: "On utilise la commande `Get-ADDomain` sur un contrôleur de domaine. Associez chaque information renvoyée avec son intitulé."
+    paires:
+      - {element: "ComputersContainer", reponse: "CN=Computers,DC=lab,DC=intra"}
+      - {element: "UsersContainer", reponse: "CN=Users,DC=lab,DC=intra"}
+      - {element: "NetBIOSName", reponse: "LAB"}
+      - {element: "PDCEmulator", reponse: "LAB-DC2.lab.intra"}
+      - {element: "DNSRoot", reponse: "lab.intra"}
+    explication: "Le PDCEmulator est un contrôleur de domaine : il est désigné par son FQDN. Le NetBIOSName est le nom court du domaine, le DNSRoot son nom DNS."
+
+  - id: 2
+    type: multiple
+    enonce: "Qu'est-ce que NTLM ? (2 réponses attendues)"
+    propositions:
+      - {texte: "Un protocole d'authentification basé sur un « challenge-response »", correcte: true}
+      - {texte: "Un protocole qui prend en charge le SSO (single sign-on) et l'authentification déléguée"}
+      - {texte: "Un protocole d'authentification basé sur des tickets"}
+      - {texte: "Un protocole qui repose sur le hachage de mots de passe, qui consiste en une fonction à sens unique produisant une chaîne de texte basée sur un fichier d'entrée", correcte: true}
+      - {texte: "Un protocole qui utilise une clé de chiffrement et une clé de déchiffrement"}
+    explication: "NTLM fonctionne par défi/réponse à partir du hash du mot de passe. Les tickets, le SSO et la délégation sont les caractéristiques de **Kerberos**."
+
+  - id: 3
+    type: association
+    image: "systeme-information/tiers-anssi.png"
+    enonce: "Voici une figure d'illustration du principe de cloisonnement des Tiers, extraite du guide ANSSI d'administration sécurisée des SI reposant sur un annuaire AD. Du texte a été masqué par des étiquettes numérotées. Associez chaque étiquette au texte initial, correspondant aux préconisations de l'ANSSI."
+    paires:
+      - {element: "Étiquette 1", reponse: "Un contrôleur de domaine AD"}
+      - {element: "Étiquette 2", reponse: "Un serveur métier"}
+      - {element: "Étiquette 3", reponse: "Interdit"}
+      - {element: "Étiquette 4", reponse: "Autorisé de manière dérogatoire, sous condition et après évaluation du risque"}
+      - {element: "Étiquette 5", reponse: "Autorisé"}
+    explication: "Tier 0 = ressources qui contrôlent l'AD (contrôleurs de domaine), Tier 1 = serveurs métier. Un tier administre son propre niveau (autorisé). Un tier inférieur ne doit jamais contrôler un tier supérieur (flèche vers le haut : interdit). Un tier supérieur peut contrôler un tier inférieur seulement par dérogation (flèche vers le bas)."
+
+  - id: 4
+    type: unique
+    enonce: "Parmi toutes ces affirmations, sélectionnez celle qui est juste."
+    propositions:
+      - {texte: "Chaque fois que vous créez un domaine dans une forêt, une relation d'approbation transitive bidirectionnelle est automatiquement créée entre le nouveau domaine et son domaine parent", correcte: true}
+      - {texte: "Chaque fois que vous créez un domaine dans une forêt, une relation d'approbation bidirectionnelle mais non transitive est automatiquement créée entre le nouveau domaine et son domaine parent"}
+      - {texte: "Chaque fois que vous créez un domaine dans une forêt, une relation d'approbation transitive unidirectionnelle est automatiquement créée entre le nouveau domaine et son domaine parent"}
+      - {texte: "Chaque fois que vous créez un domaine dans une forêt, une relation d'approbation unidirectionnelle non transitive est automatiquement créée entre le nouveau domaine et son domaine parent"}
+      - {texte: "Chaque fois que vous créez un domaine dans une forêt, vous devez mettre en place une relation d'approbation transitive bidirectionnelle entre le nouveau domaine et son domaine parent"}
+    explication: "L'approbation parent-enfant est créée automatiquement, elle est bidirectionnelle et transitive."
+
+  - id: 5
+    type: unique
+    enonce: "Pour gérer certains types d'opérations dans un environnement Active Directory, on retrouve des maîtres d'opérations, aussi appelés rôles FSMO (Flexible Single Master Operation). Parmi toutes ces affirmations, sélectionnez celle qui est juste."
+    propositions:
+      - {texte: "Dans un environnement mono-domaine, nous aurons 5 maîtres d'opérations", correcte: true}
+      - {texte: "Dans un environnement mono-domaine, nous aurons 3 maîtres d'opérations"}
+      - {texte: "Sur les 5 rôles, 3 sont uniques dans la forêt et 2 sont uniques par domaine"}
+      - {texte: "Dans un environnement ayant un sous-domaine (domaine enfant), nous aurons 5 maîtres d'opérations"}
+      - {texte: "Un contrôleur de domaine doit obligatoirement avoir plusieurs rôles"}
+    explication: "2 rôles par forêt (schéma, nommage de domaine) + 3 par domaine (RID, PDC, infrastructure). Mono-domaine : 5 rôles. Avec un domaine enfant : 2 + 3 × 2 = 8."
+
+  - id: 6
+    type: association
+    enonce: "Associez chaque rôle avec le niveau au sein duquel il fonctionne."
+    paires:
+      - {element: "Maître d'attribution des noms de domaine", reponse: "Forêt"}
+      - {element: "Contrôleur de schéma", reponse: "Forêt"}
+      - {element: "Maître RID", reponse: "Domaine"}
+      - {element: "Maître d'infrastructure", reponse: "Domaine"}
+      - {element: "Émulateur PDC", reponse: "Domaine"}
+
+  - id: 7
+    type: multiple
+    enonce: "Vous créez un nouvel objet groupe dans Active Directory. Quelles étendues de groupe sont disponibles ?"
+    propositions:
+      - {texte: "Domaine local", correcte: true}
+      - {texte: "Global", correcte: true}
+      - {texte: "Universel", correcte: true}
+      - {texte: "Sécurité"}
+      - {texte: "Distribution"}
+    explication: "Sécurité et Distribution sont des **types** de groupe, pas des étendues."
+
+  - id: 8
+    type: unique
+    enonce: "Les groupes intégrés permettent d'assigner des autorisations d'administration, de façon générale ou sur des fonctionnalités précises. Ils sont stockés dans un conteneur accessible via la console « Utilisateurs et ordinateurs Active Directory ». Quel est le nom de ce conteneur ?"
+    propositions:
+      - {texte: "« Builtin »", correcte: true}
+      - {texte: "« Administratifs »"}
+      - {texte: "« Users »"}
+      - {texte: "« Domain »"}
+      - {texte: "« Managed service account »"}
+
+  - id: 9
+    type: unique
+    enonce: "Cochez la proposition qui correspond le mieux à la définition d'un groupe global."
+    propositions:
+      - {texte: "Un groupe global peut contenir d'autres objets du domaine dans lequel il est créé et peut être utilisé pour contrôler l'accès aux ressources du domaine local ainsi que de tous les domaines approuvés", correcte: true}
+      - {texte: "Un groupe global peut être utilisé exclusivement dans le domaine dans lequel il est créé"}
+      - {texte: "Un groupe global peut contenir des utilisateurs, ordinateurs et d'autres groupes de son domaine, forêt et domaine externe approuvé"}
+      - {texte: "Un groupe global n'a pas de notion de sécurité, ce type de groupe ne dispose pas d'identifiant de sécurité"}
+      - {texte: "Les membres d'un groupe global sont uniquement des utilisateurs"}
+    explication: "Un groupe global ne contient que des objets de son propre domaine, mais il peut recevoir des droits dans tous les domaines approuvés."
+
+  - id: 10
+    type: unique
+    enonce: "Dans une entreprise, un partage « Direction » contient des fichiers sensibles : seuls les membres de la Direction doivent y accéder. Les permissions de partage actuelles sont : le groupe « Utilisateurs authentifiés » a les droits « Modifier » et « Lecture ». Quelle proposition correspond le mieux à la situation et aux bonnes pratiques de la méthode AGDLP ?"
+    propositions:
+      - {texte: "Créer un groupe global « GG_Direction » et un groupe de domaine local « GDL_Direction_W ». Mettre « GG_Direction » dans « GDL_Direction_W ». Modifier les permissions NTFS du dossier en donnant le droit de modification à « GDL_Direction_W ». Mettre les comptes de la direction dans « GG_Direction »", correcte: true}
+      - {texte: "Créer un groupe global « GG_Direction » et un groupe de domaine local « GDL_Direction_W ». Mettre « GDL_Direction_W » dans « GG_Direction ». Modifier les permissions NTFS du dossier en donnant le droit de modification à « GG_Direction ». Mettre les comptes de la direction dans « GG_Direction »"}
+      - {texte: "Créer deux groupes globaux « GG_Direction » et « GG_Direction_W ». Mettre « GG_Direction » dans « GG_Direction_W ». Modifier les permissions NTFS du dossier en donnant le droit de modification à « GG_Direction_W ». Mettre les comptes de la direction dans « GG_Direction »"}
+      - {texte: "Créer un groupe global « GG_Direction » et un groupe de domaine local « GDL_Direction_W ». Mettre « GG_Direction » dans « GDL_Direction_W ». Modifier les permissions de partage du dossier en donnant le droit de modification à « GDL_Direction_W ». Mettre les comptes de la direction dans « GDL_Direction_W »"}
+      - {texte: "Créer un groupe global « GG_Direction » et un groupe de domaine local « GDL_Direction_W ». Mettre « GG_Direction » dans « GDL_Direction_W ». Modifier les permissions de partage du dossier en donnant le droit de modification à « GDL_Direction_W ». Mettre les comptes de la direction dans « GG_Direction »"}
+    explication: "AGDLP : comptes → GG → GDL → permission. Le partage est déjà ouvert aux utilisateurs authentifiés : c'est sur les droits **NTFS** qu'on restreint l'accès (le droit effectif est le plus restrictif des deux)."
+
+  - id: 11
+    type: multiple
+    enonce: "Cochez les 3 propositions qui définissent les GPO."
+    propositions:
+      - {texte: "Les GPO sont des objets AD particuliers", correcte: true}
+      - {texte: "Microsoft génère par défaut une GPO pour la gestion du domaine, et une seconde pour la gestion des contrôleurs de domaine : « Default Domain Policy » et « Default Domain Controllers Policy »", correcte: true}
+      - {texte: "Il est possible de filtrer par des groupes l'application des stratégies de groupe", correcte: true}
+      - {texte: "La création et la consultation des GPO se font via la console « Utilisateurs et ordinateurs Active Directory »"}
+      - {texte: "La GPO « Default Domain Controllers Policy » contient exclusivement des paramètres de sécurité, et notamment pour la gestion des comptes utilisateurs : stratégie de mot de passe et de verrouillage de compte"}
+    explication: "Les GPO se gèrent dans la console « Gestion des stratégies de groupe » (GPMC). La stratégie de mot de passe et de verrouillage est dans la **Default Domain Policy**."
+
+  - id: 12
+    type: multiple
+    enonce: "Cochez les 3 propositions qui définissent les niveaux fonctionnels des services de domaine Active Directory."
+    propositions:
+      - {texte: "Les niveaux fonctionnels déterminent quels systèmes d'exploitation Windows Server vous pouvez exécuter sur des contrôleurs de domaine dans le domaine ou la forêt", correcte: true}
+      - {texte: "Ils déterminent quels systèmes d'exploitation Windows Server vous pouvez exécuter sur des contrôleurs de domaine et les serveurs membres dans le domaine ou la forêt"}
+      - {texte: "Lorsque vous déployez une nouvelle forêt, vous devez définir à la fois les niveaux fonctionnels de la forêt et du domaine", correcte: true}
+      - {texte: "Lorsque vous déployez une nouvelle forêt, le niveau fonctionnel de la forêt et du domaine est fixé à Windows Server 2016"}
+      - {texte: "Un niveau fonctionnel Windows Server 2016 nécessite que tous les contrôleurs de domaine disposent de Windows Server 2016 ou d'un système d'exploitation ultérieur installé dans le domaine ou la forêt", correcte: true}
+    explication: "Le niveau fonctionnel ne concerne que les contrôleurs de domaine, pas les serveurs membres."
+
+  - id: 13
+    type: multiple
+    enonce: "Parmi les propositions suivantes, deux sont **erronées**. Sélectionnez-les."
+    propositions:
+      - {texte: "L'infrastructure DNS permet aux utilisateurs d'utiliser des noms conviviaux faciles à mémoriser pour se connecter aux ordinateurs et aux autres ressources sur les réseaux IP"}
+      - {texte: "Après avoir créé votre forêt et votre domaine Active Directory, vous devez concevoir une infrastructure DNS pour prendre en charge votre structure logique Active Directory"}
+      - {texte: "AD DS n'a pas besoin du DNS pour fonctionner", correcte: true}
+      - {texte: "AD DS offre une méthode intégrée de stockage et de réplication des enregistrements DNS par le biais de zones DNS intégrées à Active Directory"}
+      - {texte: "Pour intégrer un poste client à un domaine Active Directory, la configuration réseau du poste doit utiliser principalement le serveur DNS du FAI ou celui de Google par exemple", correcte: true}
+    explication: "AD DS repose sur le DNS (enregistrements SRV pour localiser les DC). Un poste du domaine doit utiliser le DNS de l'AD, sinon il ne trouve pas les contrôleurs."
+
+  - id: 14
+    type: multiple
+    enonce: "Voici des propositions qui concernent les unités d'organisation. Sélectionnez les deux propositions correctes."
+    propositions:
+      - {texte: "Les unités d'organisation sont des conteneurs Active Directory dans lesquels vous pouvez placer des utilisateurs, des groupes, des ordinateurs et d'autres unités d'organisation", correcte: true}
+      - {texte: "Une unité d'organisation ne peut pas contenir d'objets provenant d'autres domaines", correcte: true}
+      - {texte: "Une unité d'organisation peut contenir des objets provenant d'autres domaines"}
+      - {texte: "Les unités d'organisation sont des conteneurs Active Directory dans lesquels vous pouvez placer des utilisateurs, des groupes, des ordinateurs mais pas d'autres unités d'organisation"}
+      - {texte: "Les entreprises répartissent souvent leurs entités Active Directory en créant plusieurs unités organisationnelles (OU) qui sont des groupes de sécurité"}
+    explication: "Une OU n'est pas un groupe de sécurité : on ne peut pas lui donner de permissions."
+
+  # ---------- Système d'information ----------
+  - id: 15
+    type: multiple
+    enonce: "Sélectionnez ce que l'on nomme les 3 dimensions du Système d'information."
+    propositions:
+      - {texte: "Une dimension managériale", correcte: true}
+      - {texte: "Une dimension organisationnelle", correcte: true}
+      - {texte: "Une dimension technologique", correcte: true}
+      - {texte: "Une dimension de rentabilité"}
+      - {texte: "Une dimension de satisfaction des clients"}
+
+  - id: 16
+    type: association
+    enonce: "Associez à chaque définition le type de menace qui lui correspond."
+    paires:
+      - {element: "Logiciel qui s'infiltre dans votre système informatique pour chiffrer ou bloquer l'accès à toutes vos données tant qu'une contrepartie n'a pas été payée", reponse: "Ransomware"}
+      - {element: "Type d'attaque informatique qui utilise l'usurpation d'identité pour obtenir les informations personnelles d'un internaute", reponse: "Phishing"}
+      - {element: "Affiche automatiquement des publicités et des bannières afin de générer des revenus pour son auteur ou son éditeur", reponse: "Adware"}
+      - {element: "Type de programme malveillant qui utilise un code pour installer un logiciel qui semble autorisé, mais qui est masqué pour créer des portes dérobées dans un système", reponse: "Trojan"}
+      - {element: "Nom donné à tout type de logiciel susceptible de nuire à un système informatique", reponse: "Malware"}
+
+  - id: 17
+    type: association
+    enonce: "Associez chaque affirmation au type de cloud qui lui correspond le mieux (un type de cloud peut être associé à deux affirmations)."
+    paires:
+      - {element: "En général considéré comme étant le plus sécurisé, car protégé par le pare-feu de l'entreprise", reponse: "Cloud privé"}
+      - {element: "Possède une grande flexibilité, car il permet de transférer les données entre différents types de cloud en fonction des besoins de l'entreprise", reponse: "Cloud hybride"}
+      - {element: "Offre une grande souplesse et une grande rapidité d'accès à l'utilisateur, qui ne paie que ce qu'il consomme", reponse: "Cloud public"}
+      - {element: "L'entreprise est personnellement responsable de la sécurité des données et de la mise à disposition des services et peut réagir rapidement si nécessaire", reponse: "Cloud privé"}
+      - {element: "L'effort de gestion est toujours plus important que pour les deux autres alternatives. S'il existe un risque que des données sensibles se retrouvent dans le mauvais secteur, il est impossible de garantir la sécurité des données", reponse: "Cloud hybride"}
+
+  - id: 18
+    type: association
+    enonce: "Associez chaque terme à la proposition qui lui correspond."
+    paires:
+      - {element: "Ensemble de bonnes pratiques de management d'un service informatique dans le but d'optimiser l'utilisation des ressources informatiques", reponse: "ITIL"}
+      - {element: "Ensemble des processus et activités de conception, de création, de prestation et de support des services informatiques", reponse: "ITSM"}
+      - {element: "Point de contact unique qui fournit des informations centralisées et un service de gestion du support pour traiter les demandes internes ou externes d'une entreprise", reponse: "Helpdesk"}
+      - {element: "Consiste à assurer la maintenance, l'administration et la mise à jour des équipements informatiques d'une entreprise", reponse: "Gestion de parc informatique"}
+      - {element: "Définit un accord structuré entre deux parties, visant à définir les niveaux de service attendus", reponse: "SLA"}
+
+  - id: 19
+    type: multiple
+    enonce: "Parmi les propositions suivantes, sélectionnez celles qui **ne correspondent pas** à la définition d'un système d'information."
+    propositions:
+      - {texte: "Un système d'information est un système unique, par exemple un logiciel", correcte: true}
+      - {texte: "Un système d'information est un ensemble de ressources, à la fois humaines, matérielles et immatérielles"}
+      - {texte: "Un SI est toujours construit sur la base des processus métiers d'une organisation"}
+      - {texte: "Le rôle du système d'information est de collecter, stocker, traiter et distribuer de l'information"}
+      - {texte: "Un système d'information est toujours construit en fonction de l'ERP qui a été choisi par l'organisation", correcte: true}
+    explication: "Un SI n'est pas un logiciel unique, et il ne dépend pas d'un ERP. Il est en revanche conçu pour servir les processus métiers."
+
+  - id: 20
+    type: multiple
+    enonce: "Votre entreprise utilise un modèle de cloud computing PaaS. Cochez les éléments gérés par le fournisseur de service cloud."
+    propositions:
+      - {texte: "Applications"}
+      - {texte: "Données"}
+      - {texte: "Serveurs", correcte: true}
+      - {texte: "Réseau", correcte: true}
+      - {texte: "Stockage", correcte: true}
+    explication: "En PaaS, le fournisseur gère l'infrastructure et la plateforme (réseau, stockage, serveurs, OS, middleware). Le client gère ses applications et ses données."
+
+  - id: 21
+    type: unique
+    enonce: "Voici un objectif de la sécurité des systèmes d'information : « Les données doivent être celles que l'on attend, et ne doivent pas être altérées de façon fortuite. » À quelle proposition correspond cet objectif ?"
+    propositions:
+      - {texte: "Intégrité", correcte: true}
+      - {texte: "Authenticité"}
+      - {texte: "Confidentialité"}
+      - {texte: "Disponibilité"}
+      - {texte: "Traçabilité"}
+
+  - id: 22
+    type: unique
+    enonce: "Cochez la proposition qui correspond au terme **identification** (d'un utilisateur d'un système d'information)."
+    propositions:
+      - {texte: "Consiste à reconnaître si un utilisateur existe dans le système", correcte: true}
+      - {texte: "Prouver que vous êtes bien qui vous prétendez être"}
+      - {texte: "Attribue et contrôle les privilèges d'accès de l'utilisateur au sein du système"}
+      - {texte: "Confirme le droit d'accès d'un utilisateur"}
+      - {texte: "Consiste à accorder à un utilisateur un accès à des services"}
+    explication: "Identification = dire qui on est (login). Authentification = le prouver (B). Autorisation = les droits accordés (C, D, E)."

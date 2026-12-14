@@ -1,0 +1,187 @@
+# QCM : Système d'information - CCTL 1 Sécurité et Filtrage
+# Source : correction CCTL "Administration du S.I. - Sécurité et filtrage" (Sécurité filtrage + Sécurité configuration)
+# Format : voir systeme-information-cctl.yml
+
+titre: "Système d'information - CCTL 1 Sécurité et Filtrage"
+note_sur: 20
+
+bareme:
+  unique:
+    0: 1
+  multiple:
+    0: 1
+    1: 0.5
+    2: 0.2
+  association:
+    0: 1
+    1: 0.5
+    2: 0.2
+
+questions:
+  # ---------- Sécurité filtrage ----------
+  - id: 1
+    type: unique
+    enonce: "Quelle est la raison principale d'implémenter une DMZ dans l'architecture réseau d'une entreprise ?"
+    propositions:
+      - {texte: "Assurer un service Cloud pour accéder aux données de l'entreprise avec une couche de sécurité supplémentaire à partir d'internet"}
+      - {texte: "Protéger le flux de données de l'entreprise sortant via des serveurs calculateurs assurant la robustesse du chiffrement"}
+      - {texte: "Héberger les services accessibles depuis internet pour isoler et protéger le réseau interne de l'entreprise d'éventuelles attaques", correcte: true}
+      - {texte: "Authentifier les employés de l'entreprise via des serveurs RADIUS"}
+      - {texte: "Assurer l'orchestration des différents conteneurs déployés au sein du cluster de l'entreprise"}
+
+  - id: 2
+    type: multiple
+    enonce: "Parmi les propositions suivantes, quels sont les serveurs/services que l'on trouve souvent dans une DMZ ? (3 réponses)"
+    propositions:
+      - {texte: "Serveur Nginx", correcte: true}
+      - {texte: "Serveur Apache", correcte: true}
+      - {texte: "Serveur d'impression"}
+      - {texte: "Serveurs de messagerie", correcte: true}
+      - {texte: "Contrôleurs de domaine AD"}
+    explication: "La DMZ accueille ce qui doit être joignable depuis Internet (web, messagerie). Les contrôleurs de domaine et serveurs d'impression restent dans le LAN."
+
+  - id: 3
+    type: multiple
+    enonce: "Lesquelles des ACL suivantes sont correctement écrites ? (2 réponses)"
+    propositions:
+      - {texte: "`access-list 99 permit udp 192.168.20.0 0.0.0.255 host 8.8.8.8 eq 53`"}
+      - {texte: "`access-list 2500 permit udp 192.168.20.0 0.0.0.255 host 8.8.8.8 eq 53`", correcte: true}
+      - {texte: "`access-list 1500 permit udp 192.168.20.0 0.0.0.255 host 8.8.8.8 eq 53`"}
+      - {texte: "`access-list 110 permit tcp 192.168.10.1 255.255.255.0 host 181.25.16.31 eq 443`"}
+      - {texte: "`access-list 2600 permit tcp 192.168.53.1 0.0.0.0 host 181.25.16.1 eq 443`", correcte: true}
+    explication: "Une ACL étendue utilise les numéros 100-199 ou 2000-2699 (99 et 1500 sont des numéros d'ACL standard). La D utilise un masque de sous-réseau au lieu d'un wildcard."
+
+  # ---------- Sécurité configuration ----------
+  - id: 4
+    type: unique
+    enonce: "Quel protocole sera bloqué si l'ACL suivante est activée : `access-list 110 deny udp 192.168.1.0 0.0.0.255 host 8.8.8.8 eq domain` ?"
+    propositions:
+      - {texte: "HTTPS"}
+      - {texte: "HTTP"}
+      - {texte: "DNS", correcte: true}
+      - {texte: "SMTP"}
+      - {texte: "SMB"}
+    explication: "Le mot-clé `domain` désigne le port 53 (DNS)."
+
+  - id: 5
+    type: unique
+    enonce: "Un administrateur réseau souhaite bloquer le réseau 172.30.20.32/27 sauf sa première et sa dernière adresse machine utilisables, en autorisant tout autre trafic. Dans quel ordre doit-on appliquer les instructions suivantes via des ACL ?"
+    code: |
+      a - permit any
+      b - deny 172.30.20.32 0.0.0.31
+      c - permit host 172.30.20.32
+      d - permit host 172.30.20.33
+      e - permit host 172.30.20.63
+      f - permit host 172.30.20.62
+    propositions:
+      - {texte: "a > d > e > b"}
+      - {texte: "b > d > f > b"}
+      - {texte: "d > f > b > a", correcte: true}
+      - {texte: "e > c > b > a"}
+      - {texte: "c > f > a > b"}
+    explication: "Premières adresses utilisables : .33 (d) et .62 (f), car .32 est l'adresse réseau et .63 le broadcast. On autorise les exceptions, puis on bloque le réseau, puis on autorise le reste."
+
+  - id: 6
+    type: association
+    enonce: "Associez chaque malware ou attaque avec la définition qui correspond."
+    paires:
+      - {element: "Dialer", reponse: "Programme qui peut établir des connexions au modem à notre insu pour établir des connexions ou composer un numéro sans qu'on le sache"}
+      - {element: "Worms", reponse: "Programme qui se reproduit tout seul sans avoir besoin d'une aide extérieure en infectant plusieurs machines dans le réseau"}
+      - {element: "Cross site scripting (XSS)", reponse: "Attaque basée sur la transmission d'un script malicieux aux victimes, qui s'exécutera ensuite sur leur navigateur web pour accéder aux différents cookies ou aux tokens de session"}
+      - {element: "Rootkit", reponse: "Permet d'avoir un accès privilégié à une machine, souvent contrôlée à distance, tout en étant totalement discret"}
+      - {element: "Distributed Denial-of-Service (DDoS)", reponse: "Attaque dont l'objectif est de rendre inaccessibles des ressources assurant un service donné (ex : hébergement web) en les inondant de requêtes comme TCP SYN ou ICMP echo"}
+
+  - id: 7
+    type: unique
+    enonce: "Laquelle des propositions suivantes représente une solution de sécurité qui consiste à isoler et exécuter un programme jugé suspect dans un environnement de test séparé (en quarantaine), pour étudier son comportement sans impacter l'infrastructure en production ?"
+    propositions:
+      - {texte: "SIEM"}
+      - {texte: "Sandbox", correcte: true}
+      - {texte: "IPS"}
+      - {texte: "SOC"}
+      - {texte: "IDS"}
+
+  - id: 8
+    type: multiple
+    enonce: "Parmi les propositions suivantes, lesquelles **ne sont pas** considérées comme des attaques en cybersécurité ? (2 réponses)"
+    propositions:
+      - {texte: "DHCP spoofing"}
+      - {texte: "Cross site Scripting (XSS)"}
+      - {texte: "OSPF Stub Area", correcte: true}
+      - {texte: "DNS Tunneling"}
+      - {texte: "Split Horizon", correcte: true}
+    explication: "OSPF Stub Area est un type de zone OSPF, et Split Horizon un mécanisme anti-boucle des protocoles de routage : ce ne sont pas des attaques."
+
+  - id: 9
+    type: unique
+    enonce: "Parmi les propositions suivantes, laquelle différencie le mieux un IPS d'un firewall stateless ?"
+    propositions:
+      - {texte: "L'IPS permet de détecter des intrusions en se basant sur une base de données de signatures, tandis que le firewall stateless bloque le trafic réseau selon l'état des protocoles (ex : sessions TCP), selon des règles prédéfinies par l'administrateur de sécurité"}
+      - {texte: "L'IPS permet de détecter et bloquer des intrusions en se basant sur une base de données de signatures, tandis que le firewall stateless bloque le trafic réseau selon l'état des protocoles (ex : sessions TCP), selon des règles prédéfinies par l'administrateur de sécurité"}
+      - {texte: "L'IPS permet de détecter et bloquer des intrusions en se basant sur une base de données de signatures, tandis que le firewall stateless bloque le trafic réseau en se basant sur des règles prédéfinies par l'administrateur de sécurité", correcte: true}
+      - {texte: "L'IPS bloque le trafic réseau selon l'état des protocoles (ex : sessions TCP), selon des règles prédéfinies par l'administrateur de sécurité, tandis que le firewall stateless permet de détecter et bloquer des intrusions en se basant sur une base de données de signatures"}
+      - {texte: "L'IPS bloque le trafic réseau en se basant sur des règles prédéfinies par l'administrateur de sécurité, tandis que le firewall stateless permet de détecter et bloquer des intrusions en se basant sur une base de données de signatures"}
+    explication: "Un IPS détecte ET bloque. Un firewall stateless ne suit pas l'état des sessions (c'est le rôle d'un firewall stateful) : il applique seulement des règles."
+
+  - id: 10
+    type: multiple
+    enonce: "Une sécurité en profondeur implique : (2 réponses)"
+    propositions:
+      - {texte: "Un cumul de plusieurs lignes de défense indépendantes", correcte: true}
+      - {texte: "L'utilisation d'un serveur proxy pour protéger les utilisateurs d'éventuelles attaques"}
+      - {texte: "L'utilisation de produits open source où la communauté est plus active pour proposer des solutions au cas où le SI a été pénétré"}
+      - {texte: "Prévoir un plan de secours et de reprise d'activité en cas de sinistre pour chaque équipement", correcte: true}
+      - {texte: "Implémenter une architecture réseau à 2 tiers pour assurer une défense immédiate contre d'éventuelles attaques"}
+
+  - id: 11
+    type: unique
+    enonce: "Dans quel fichier sont sauvegardés les logs d'accès web via le proxy Squid ?"
+    propositions:
+      - {texte: "`cat /var/squid/logs/access.log`", correcte: true}
+      - {texte: "`cat /tmp/squid/cache/access.log`"}
+      - {texte: "`cat /tmp/squid/logs/access.log`"}
+      - {texte: "`cat /usr/squid/cache/access.log`"}
+      - {texte: "`cat /etc/squid/cache/access.log`"}
+
+  - id: 12
+    type: unique
+    enonce: "Parmi les propositions suivantes, laquelle correspond à la solution de filtrage web à implémenter sur un serveur proxy Squid installé sous pfSense ?"
+    propositions:
+      - {texte: "SquidFilter"}
+      - {texte: "PfSenseFilter"}
+      - {texte: "GuardFilter"}
+      - {texte: "SquidGuard", correcte: true}
+      - {texte: "PfsenseGuard"}
+
+  - id: 13
+    type: multiple
+    enonce: "Parmi les propositions suivantes, lesquelles sont considérées comme des avantages de l'utilisation d'un serveur proxy au sein d'un système d'information ?"
+    propositions:
+      - {texte: "Un chiffrement de bout en bout via un tunnel à travers un réseau non protégé comme le WAN, pour se protéger de toute interception de données via une attaque MITM"}
+      - {texte: "Préserver la bande passante de la structure en mémorisant les sites souvent consultés par les utilisateurs", correcte: true}
+      - {texte: "Cacher l'identité des utilisateurs en utilisant l'adresse IP du serveur proxy sur Internet", correcte: true}
+      - {texte: "Possibilité d'un échange sécurisé de clés asymétriques afin de chiffrer les données transitant sur le réseau WAN"}
+      - {texte: "Téléchargement, installation et déploiement automatique des mises à jour système sur toutes les machines de la structure"}
+    explication: "Un proxy fait cache (économie de bande passante) et masque les IP internes. Le tunnel chiffré relève du VPN, les mises à jour de WSUS."
+
+  - id: 14
+    type: unique
+    enonce: "Parmi les propositions suivantes, laquelle est considérée aussi comme un service d'annuaire ?"
+    propositions:
+      - {texte: "AES"}
+      - {texte: "DES"}
+      - {texte: "X.500", correcte: true}
+      - {texte: "PKI"}
+      - {texte: "Caesar"}
+    explication: "X.500 est la norme d'annuaire dont LDAP est une version allégée."
+
+  - id: 15
+    type: unique
+    enonce: "Quel est le port utilisé par défaut par pfSense pour authentifier des utilisateurs d'un annuaire LDAP ?"
+    propositions:
+      - {texte: "389", correcte: true}
+      - {texte: "390"}
+      - {texte: "3128"}
+      - {texte: "391"}
+      - {texte: "443"}
+    explication: "LDAP : 389 (636 en LDAPS). 3128 est le port par défaut de Squid."

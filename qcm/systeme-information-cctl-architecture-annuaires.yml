@@ -1,0 +1,348 @@
+# QCM : Système d'information - CCTL 1 Architecture du S.I. et Annuaires
+# Source : correction CCTL "Administration du S.I. - Architecture du S.I. et annuaires" (partie S.I. + partie Active Directory)
+# Les questions 12 et 13 de la partie S.I. (doublons exacts des questions 4 et 8) n'ont pas été reprises.
+# Format : voir systeme-information-cctl.yml
+
+titre: "Système d'information - CCTL 1 Architecture du S.I. et Annuaires"
+note_sur: 20
+
+bareme:
+  unique:
+    0: 1
+  multiple:
+    0: 1
+    1: 0.5
+    2: 0.2
+  association:
+    0: 1
+    1: 0.5
+    2: 0.2
+
+questions:
+  # ---------- Partie 1 : Système d'information ----------
+  - id: 1
+    type: multiple
+    enonce: "Identifiez les propositions **incorrectes** concernant le Système d'Information (S.I.). (2 réponses)"
+    propositions:
+      - {texte: "Toute entreprise doit obligatoirement avoir un S.I.", correcte: true}
+      - {texte: "Le S.I. remplit 3 fonctions : stocker, diffuser l'information, aider à la prise de décision"}
+      - {texte: "Le S.I. doit permettre de garantir la fiabilité des informations"}
+      - {texte: "Il faut obligatoirement deux serveurs informatiques pour avoir un S.I. performant", correcte: true}
+      - {texte: "Une information du S.I. doit être stockée dans plusieurs endroits pour augmenter sa fiabilité"}
+    explication: "Rien n'oblige une entreprise à avoir un S.I. formalisé, et un S.I. performant ne dépend pas d'un nombre de serveurs."
+
+  - id: 2
+    type: multiple
+    enonce: "Quels éléments ci-dessous peuvent faire partie d'un Système d'Information ? (2 réponses ou plus)"
+    propositions:
+      - {texte: "Les serveurs informatiques de la société", correcte: true}
+      - {texte: "Le tableau de bord d'affichage de la salle de pause", correcte: true}
+      - {texte: "Le système de badges d'une société", correcte: true}
+      - {texte: "Une borne wifi", correcte: true}
+      - {texte: "Une charte informatique pour les salariés", correcte: true}
+    explication: "Le S.I. ne se limite pas à l'informatique : tout support qui collecte, stocke ou diffuse de l'information (même un tableau d'affichage) en fait partie."
+
+  - id: 3
+    type: multiple
+    enonce: "Quelles sont les propositions vraies concernant la mise en place d'un Système d'Information ? (2 réponses)"
+    propositions:
+      - {texte: "Un S.I. répond à un besoin de structurer les flux dans l'entreprise", correcte: true}
+      - {texte: "C'est uniquement un directeur informatique ou un administrateur réseau qui a la charge de définir le S.I."}
+      - {texte: "Un S.I. doit permettre à l'entreprise d'évaluer ses besoins en outils informatiques (matériels, logiciels)", correcte: true}
+      - {texte: "Un S.I. performant nécessite une lourde infrastructure matérielle"}
+      - {texte: "La mise en place d'un S.I. ne nécessite pas de tenir compte des normes juridiques et légales"}
+
+  - id: 4
+    type: multiple
+    enonce: "Quels équipements **ne sont pas** nécessaires pour mettre un S.I. en place ? (2 réponses)"
+    propositions:
+      - {texte: "Une connexion internet"}
+      - {texte: "Un serveur (local ou déporté)"}
+      - {texte: "Une machine à affranchir", correcte: true}
+      - {texte: "Un système de badges si la situation de l'entreprise s'y prête"}
+      - {texte: "Un ascenseur si l'entreprise dispose de plus d'1 étage", correcte: true}
+
+  - id: 5
+    type: multiple
+    enonce: "Quels logiciels peuvent être utilisés dans le S.I. ? (2 réponses ou plus)"
+    propositions:
+      - {texte: "Un SGBDR", correcte: true}
+      - {texte: "Un ERP", correcte: true}
+      - {texte: "Un outil Business Intelligence", correcte: true}
+      - {texte: "Un intranet", correcte: true}
+      - {texte: "Une application métier", correcte: true}
+
+  - id: 6
+    type: multiple
+    enonce: "Quelles sont les propositions vraies ci-dessous ? (2 réponses ou plus)"
+    propositions:
+      - {texte: "Le S.I. doit être piloté par des fonctions centrales"}
+      - {texte: "Un community manager peut faire partie du S.I.", correcte: true}
+      - {texte: "Le DRH fait partie du S.I.", correcte: true}
+      - {texte: "Le S.I. aide les gestionnaires de l'entreprise à la prise de décision, grâce à des données entrantes et les processus de traitement de l'entreprise", correcte: true}
+      - {texte: "La fiabilité de l'information dans un S.I. dépend de la qualité de traitement par les personnes concernées dans l'entreprise", correcte: true}
+    explication: "Le S.I. inclut aussi les personnes qui manipulent l'information (community manager, DRH...)."
+
+  - id: 7
+    type: multiple
+    enonce: "Qu'est-ce qu'un S.I. **ne permet pas** de garantir ? (2 réponses)"
+    propositions:
+      - {texte: "Un retour sur investissements rapide"}
+      - {texte: "Une augmentation du chiffre d'affaires"}
+      - {texte: "De meilleures prises de décisions", correcte: true}
+      - {texte: "La pérennité de l'entreprise"}
+      - {texte: "Le stockage de l'information", correcte: true}
+    explication: "Réponses de la correction officielle (C et E). L'énoncé est ambigu : le S.I. *permet* justement le stockage et l'aide à la décision. Retiens la réponse attendue."
+
+  - id: 8
+    type: multiple
+    enonce: "Quelles sont les propositions vraies ci-dessous ? (2 réponses ou plus)"
+    propositions:
+      - {texte: "Dans le cadre de l'utilisation des outils informatiques dans le S.I., il faut une procédure (testée) de sauvegarde des données", correcte: true}
+      - {texte: "La fiabilité du S.I. est liée à l'intégrité des données : stockage, lecture et diffusion", correcte: true}
+      - {texte: "Un S.I. performant doit permettre de trouver des données à jour pour les utiliser", correcte: true}
+      - {texte: "La sécurité des données du S.I. est un enjeu majeur pour les entreprises", correcte: true}
+      - {texte: "La sécurité d'un S.I. utilisant l'outil informatique passe obligatoirement par une politique d'accès aux données", correcte: true}
+
+  - id: 9
+    type: multiple
+    enonce: "Choisissez les deux propositions **non valides** concernant la juridiction du S.I."
+    propositions:
+      - {texte: "Toutes les données du S.I. doivent faire l'objet d'une déclaration à la CNIL", correcte: true}
+      - {texte: "Le Directeur du Système d'Information est au cœur de la sécurité du S.I."}
+      - {texte: "Les principaux risques juridiques pour le S.I. sont les données à caractère personnel, le droit d'auteur, la contrefaçon ou les usages illicites des outils de l'entreprise"}
+      - {texte: "La gestion des risques pour le S.I. passe notamment par la mise en place d'une charte"}
+      - {texte: "La loi interdit strictement tout usage d'un élément du S.I. par un salarié à des fins personnelles", correcte: true}
+    explication: "Seules les données personnelles relèvent de la CNIL (et depuis le RGPD il n'y a plus de déclaration systématique). Un usage personnel raisonnable des outils est toléré."
+
+  - id: 10
+    type: multiple
+    enonce: "Parmi les propositions suivantes, lesquelles peuvent matérialiser une « information » dans le S.I. ? (2 réponses ou plus)"
+    propositions:
+      - {texte: "Un fichier stocké sur une clé USB", correcte: true}
+      - {texte: "Un email (avec ou sans pièce jointe)", correcte: true}
+      - {texte: "Un intranet", correcte: true}
+      - {texte: "Une télévision en salle de pause", correcte: true}
+      - {texte: "Un carton d'archives au sous-sol", correcte: true}
+
+  - id: 11
+    type: multiple
+    enonce: "Parmi les propositions suivantes, lesquelles peuvent matérialiser ou identifier tout ou partie du S.I. ? (2 réponses ou plus)"
+    propositions:
+      - {texte: "Une procédure d'archivage des données d'un produit que l'entreprise cesse de vendre", correcte: true}
+      - {texte: "Une procédure de sauvegarde d'un serveur", correcte: true}
+      - {texte: "L'utilisation d'un logiciel métier", correcte: true}
+      - {texte: "Une procédure de création de compte pour un nouvel utilisateur", correcte: true}
+      - {texte: "Le traitement des retours clients grâce aux résultats d'un sondage", correcte: true}
+
+  # ---------- Partie 2 : Active Directory ----------
+  - id: 12
+    type: multiple
+    enonce: "Quelles sont les propositions **fausses** concernant les comptes utilisateurs d'une société ? (2 réponses)"
+    propositions:
+      - {texte: "Un compte utilisateur permet de tracer les activités du propriétaire du compte"}
+      - {texte: "Une gestion centralisée des comptes utilisateurs ne permet pas de donner un droit à une personne spécifique", correcte: true}
+      - {texte: "Microsoft Active Directory est un exemple d'annuaire de comptes"}
+      - {texte: "Microsoft DNS est un exemple d'annuaire de comptes", correcte: true}
+      - {texte: "Certains comptes utilisateurs peuvent être particulièrement protégés juridiquement"}
+
+  - id: 13
+    type: unique
+    enonce: "Quelle est la proposition valide à propos des annuaires de comptes ?"
+    propositions:
+      - {texte: "Une entreprise ne doit obligatoirement avoir qu'un seul annuaire de comptes"}
+      - {texte: "Lors du rachat d'une entreprise par une autre, il faut fusionner les annuaires de comptes"}
+      - {texte: "L'annuaire des comptes permet la gestion centralisée des droits d'accès", correcte: true}
+      - {texte: "L'annuaire des comptes est limité en nombre de comptes selon les licences que l'entreprise a payées"}
+      - {texte: "Pour optimiser les performances des serveurs du S.I., deux personnes ayant rigoureusement les mêmes droits n'ont pas besoin d'avoir deux comptes distincts"}
+
+  - id: 14
+    type: multiple
+    enonce: "Parmi les propositions suivantes, quelles sont celles qui **ne sont pas** un prérequis pour créer un Active Directory ? (2 réponses)"
+    propositions:
+      - {texte: "Un serveur DNS"}
+      - {texte: "Un Windows server et un poste Windows client", correcte: true}
+      - {texte: "Un disque dur formaté en NTFS"}
+      - {texte: "Un serveur DHCP", correcte: true}
+      - {texte: "Un nom de domaine"}
+    explication: "AD a besoin d'un DNS, d'un volume NTFS (SYSVOL) et d'un nom de domaine. Le DHCP et un poste client ne sont pas nécessaires."
+
+  - id: 15
+    type: multiple
+    enonce: "Identifiez les 2 propositions **fausses** parmi celles ci-dessous."
+    propositions:
+      - {texte: "Par son contenu, Active Directory est un moteur de base de données relationnelles", correcte: true}
+      - {texte: "Active Directory peut gérer plus de 100 000 comptes utilisateurs"}
+      - {texte: "Dans une installation de base, il faut un compte administrateur du domaine pour intégrer un poste au domaine", correcte: true}
+      - {texte: "On peut intégrer un Macbook Air à un domaine Active Directory"}
+      - {texte: "On peut intégrer un Windows Vista dans un Active Directory 2019"}
+    explication: "AD est une base hiérarchique (annuaire LDAP), pas relationnelle. Par défaut, un simple utilisateur du domaine peut joindre jusqu'à 10 postes."
+
+  - id: 16
+    type: unique
+    enonce: "Quelle est la proposition **incorrecte** concernant les limites de l'Active Directory ?"
+    propositions:
+      - {texte: "Un serveur membre ne peut pas appartenir à plus d'1 domaine à la fois"}
+      - {texte: "La longueur maximale du nom d'une OU est 128 caractères", correcte: true}
+      - {texte: "Un compte utilisateur ne peut pas avoir plus de 999 objets GPO appliqués"}
+      - {texte: "Le logon username (sAMAccountName) ne peut excéder 20 caractères"}
+      - {texte: "Un compte utilisateur simple (non admin) peut joindre par défaut 10 ordinateurs au domaine"}
+    explication: "Le nom d'une OU est limité à 64 caractères."
+
+  - id: 17
+    type: association
+    enonce: "Voici les 5 rôles FSMO. Reliez chaque rôle à sa propriété (une même propriété peut être utilisée plusieurs fois)."
+    paires:
+      - {element: "Schema master", reponse: "1 seul par forêt"}
+      - {element: "Domain naming master", reponse: "1 seul par forêt"}
+      - {element: "Relative ID master (RID)", reponse: "1 seul par domaine"}
+      - {element: "Primary domain controller (PDC)", reponse: "1 seul par domaine"}
+      - {element: "Infrastructure master", reponse: "1 seul par domaine"}
+
+  - id: 18
+    type: multiple
+    enonce: "À quels types d'objets peut-on associer des GPO ? (2 réponses)"
+    propositions:
+      - {texte: "À des utilisateurs AD", correcte: true}
+      - {texte: "À des ordinateurs AD", correcte: true}
+      - {texte: "À des groupes de sécurité AD"}
+      - {texte: "À des groupes de diffusion AD"}
+      - {texte: "À des partages de fichiers"}
+    explication: "Une GPO contient une partie Configuration ordinateur et une partie Configuration utilisateur : elle s'applique aux ordinateurs et aux utilisateurs (via les OU où ils se trouvent)."
+
+  - id: 19
+    type: multiple
+    enonce: "Quelles ruches du registre peuvent être mises à jour par les GPO ? (2 réponses ou plus)"
+    propositions:
+      - {texte: "HKU", correcte: true}
+      - {texte: "HKCU", correcte: true}
+      - {texte: "HCR", correcte: true}
+      - {texte: "HKLM", correcte: true}
+      - {texte: "HKCC", correcte: true}
+    explication: "La correction attend les 5 ruches : les préférences de GPO (Registre) peuvent écrire dans toutes les ruches."
+
+  - id: 20
+    type: multiple
+    enonce: "Identifiez les deux propositions **vraies** concernant les Unités d'Organisation (OU)."
+    propositions:
+      - {texte: "Une OU est un regroupement logique d'objets dans un annuaire AD", correcte: true}
+      - {texte: "Une OU ne peut regrouper que des objets de même type"}
+      - {texte: "Une OU permet de segmenter l'annuaire en blocs d'informations isolés"}
+      - {texte: "Une OU est nécessaire pour appliquer un objet GPO", correcte: true}
+      - {texte: "Une OU ne peut pas appliquer plus d'un objet GPO"}
+
+  - id: 21
+    type: multiple
+    enonce: "Identifiez les deux propositions **vraies** concernant les groupes."
+    propositions:
+      - {texte: "Il existe 3 étendues de groupes : domaine local, globale, universelle", correcte: true}
+      - {texte: "Les groupes d'étendue domaine local ne sont utilisables que sur les PC appartenant au domaine en question", correcte: true}
+      - {texte: "Un groupe d'étendue universelle est accessible/utilisable dans tous les domaines et sous-domaines du domaine concerné uniquement"}
+      - {texte: "Un groupe de domaine local ne peut pas contenir de groupe d'étendue globale"}
+      - {texte: "Un groupe de sécurité ne peut contenir que des groupes de sécurité"}
+    explication: "Un groupe universel est utilisable dans toute la forêt. Un groupe domaine local peut contenir des groupes globaux (c'est le principe d'AGDLP)."
+
+  - id: 22
+    type: multiple
+    enonce: "Quelles sont les deux propositions vraies concernant les groupes par défaut ?"
+    propositions:
+      - {texte: "Dans une installation AD toute fraîche, il n'y a aucun groupe créé"}
+      - {texte: "Dans une installation AD toute fraîche, il y a des groupes par défaut intégrés appelés « Built-in »", correcte: true}
+      - {texte: "Le groupe « Administrateurs » d'un annuaire AD contient tous les comptes administrateurs locaux des postes clients"}
+      - {texte: "Le groupe « Invités » permet de donner un accès en lecture seule à tous les partages réseaux du domaine"}
+      - {texte: "Le groupe « Utilisateurs authentifiés » inclut des ordinateurs du domaine", correcte: true}
+
+  - id: 23
+    type: multiple
+    enonce: "Quelles sont les bonnes pratiques de gestion des groupes Active Directory ? (2 réponses ou plus)"
+    propositions:
+      - {texte: "Lorsqu'on crée un groupe, on doit choisir l'étendue la plus adaptée aux types d'objets qu'il va contenir", correcte: true}
+      - {texte: "Il faut mettre en place une convention de nommage pour les groupes", correcte: true}
+      - {texte: "Il est possible de déléguer la gestion de l'appartenance à un groupe au service concerné", correcte: true}
+      - {texte: "Les groupes doivent refléter la vision hiérarchique de l'entreprise"}
+      - {texte: "Il faut créer un groupe pour appliquer des ACL sur un partage de fichiers, même s'il n'y a qu'un seul compte utilisateur concerné aujourd'hui", correcte: true}
+
+  - id: 24
+    type: multiple
+    enonce: "Quelles sont les bonnes pratiques concernant les Unités d'Organisation (OU) ? (2 réponses ou plus)"
+    propositions:
+      - {texte: "Les OU doivent avoir une convention de nommage", correcte: true}
+      - {texte: "Les OU permettent de mieux configurer le domaine en appliquant les paramètres de façon organisée", correcte: true}
+      - {texte: "Les OU permettent une meilleure efficacité / évolutivité de l'application des droits NTFS"}
+      - {texte: "Les OU doivent refléter la vision hiérarchique de l'entreprise"}
+      - {texte: "L'ordre d'application des objets GPO sur une OU peut être important", correcte: true}
+    explication: "Les droits NTFS s'appliquent à des groupes, pas à des OU. Les OU servent à appliquer des GPO et à déléguer."
+
+  - id: 25
+    type: multiple
+    enonce: "Choisissez les deux propositions **fausses** concernant les relations d'approbation."
+    propositions:
+      - {texte: "Elles ne concernent que les domaines", correcte: true}
+      - {texte: "Elles ne concernent que les forêts", correcte: true}
+      - {texte: "Dans une même forêt, tous les domaines sont automatiquement approuvés entre eux"}
+      - {texte: "On peut approuver deux forêts distinctes entre elles"}
+      - {texte: "La transitivité des approbations se limite aux relations d'approbation entre les domaines et non entre les forêts"}
+
+  - id: 26
+    type: multiple
+    enonce: "Choisissez les deux propositions **non valides** concernant la « directionnalité » des relations d'approbation."
+    propositions:
+      - {texte: "Si un domaine A approuve de façon unidirectionnelle un domaine B, un utilisateur du domaine B pourra accéder aux ressources du domaine A"}
+      - {texte: "Si un domaine A approuve de façon unidirectionnelle un domaine B, un utilisateur du domaine A pourra accéder aux ressources du domaine B", correcte: true}
+      - {texte: "On peut approuver des domaines situés dans des forêts différentes"}
+      - {texte: "Avec une approbation externe, on donne accès à tous les domaines de la forêt approuvée", correcte: true}
+      - {texte: "Les approbations permettent d'éviter de créer des comptes utilisateurs en double"}
+    explication: "L'accès va dans le sens inverse de l'approbation : si A approuve B, ce sont les utilisateurs de B qui accèdent aux ressources de A. Une approbation externe est non transitive et ne concerne qu'un domaine."
+
+  - id: 27
+    type: multiple
+    enonce: "J'ai un domaine de niveau fonctionnel 2012 R2. Que puis-je faire entrer dans ce domaine (« membre de ») ? (2 réponses ou plus)"
+    propositions:
+      - {texte: "Windows Server 2008R2", correcte: true}
+      - {texte: "Windows Server 2012", correcte: true}
+      - {texte: "Windows Server 2012R2", correcte: true}
+      - {texte: "Windows Server 2016", correcte: true}
+      - {texte: "Windows 10", correcte: true}
+    explication: "Le niveau fonctionnel ne contraint que l'OS des contrôleurs de domaine, pas celui des machines membres."
+
+  - id: 28
+    type: multiple
+    enonce: "Quelles sont les différences entre un serveur membre et un serveur autonome ? (2 réponses ou plus)"
+    propositions:
+      - {texte: "Un serveur membre n'a pas de FQDN"}
+      - {texte: "Un serveur autonome n'a pas forcément besoin de faire partie du DNS", correcte: true}
+      - {texte: "Un serveur membre appartient au domaine, sans forcément avoir le rôle de contrôleur de domaine", correcte: true}
+      - {texte: "Un serveur membre appartient au domaine et en ayant forcément le rôle de contrôleur de domaine"}
+      - {texte: "Un serveur autonome peut avoir un disque dur en FAT32", correcte: true}
+
+  - id: 29
+    type: unique
+    enonce: "Quelle proposition est valide concernant l'intégration à un domaine ?"
+    propositions:
+      - {texte: "Un PC sous Windows 10 Professionnel peut intégrer un domaine", correcte: true}
+      - {texte: "Un PC sous Windows 10 Home peut intégrer un domaine"}
+      - {texte: "Pour un PC membre d'un domaine, si le domaine n'est pas joignable, le PC ne peut plus quitter le domaine"}
+      - {texte: "En intégrant un PC à un domaine, une copie de la base SAM du PC est envoyée au contrôleur de domaine"}
+      - {texte: "En quittant un domaine, un PC télécharge sa copie de la base des comptes utilisateurs"}
+
+  - id: 30
+    type: multiple
+    enonce: "Choisissez les deux propositions **fausses** concernant les prérequis pour intégrer un domaine."
+    propositions:
+      - {texte: "Un PC sous Windows 10 Home Edition ne peut pas intégrer un domaine"}
+      - {texte: "Il faut obligatoirement connaître le compte administrateur du PC"}
+      - {texte: "Il faut un disque dur formaté en NTFS"}
+      - {texte: "Il faut que le PC soit sur la même plage réseau que le contrôleur de domaine", correcte: true}
+      - {texte: "Il faut que le PC soit au préalable déclaré dans le serveur DNS", correcte: true}
+    explication: "Le PC doit pouvoir joindre le DC (routage) et utiliser le DNS de l'AD, mais il n'a pas besoin d'être sur le même réseau ni d'être déclaré à l'avance dans le DNS."
+
+  - id: 31
+    type: multiple
+    enonce: "Quelles sont les propositions **fausses** concernant l'Active Directory ?"
+    propositions:
+      - {texte: "Il s'agit d'une base de données d'objets de différents types : utilisateurs, groupes, ordinateurs, etc."}
+      - {texte: "Il est répliqué sur tous les serveurs d'un domaine", correcte: true}
+      - {texte: "Il faut un serveur avec un rôle de Catalogue Global pour l'héberger"}
+      - {texte: "Il est enregistré dans un fichier NTDS.DIT"}
+      - {texte: "On peut l'interroger comme une base de données, via le protocole LDAP et le port 3306", correcte: true}
+    explication: "AD n'est répliqué que sur les contrôleurs de domaine (pas sur les serveurs membres). LDAP utilise le port 389 (636 en LDAPS) ; 3306 est le port de MySQL."

@@ -1,0 +1,350 @@
+# QCM : Système d'information - Rattrapage 2 (Scripting + Supervision + Sauvegarde)
+# Source : sujet de rattrapage (copie sans correction officielle).
+# Les bonnes réponses ont été établies à partir du cours : elles sont justifiées dans les explications.
+# Format : voir systeme-information-cctl.yml
+
+titre: "Système d'information - Rattrapage 2 (Scripting, Supervision, Sauvegarde)"
+note_sur: 20
+
+bareme:
+  unique:
+    0: 1
+  multiple:
+    0: 1
+    1: 0.5
+    2: 0.2
+  association:
+    0: 1
+    1: 0.5
+    2: 0.2
+
+questions:
+  # ---------- Scripting ----------
+  - id: 1
+    type: association
+    enonce: "En tant que langage de scripts, PowerShell permet de déclarer une variable. Associez chaque caractéristique d'une variable à la bonne proposition."
+    paires:
+      - {element: "Il commence par « $ » et est sensible à la casse", reponse: "Nom de la variable"}
+      - {element: "Il peut être entier numérique (integer), chaîne de caractères (string), etc.", reponse: "Type"}
+      - {element: "Peut être « global » ou « local »", reponse: "Scope"}
+      - {element: "Peut être « private » ou « public »", reponse: "Visibilité"}
+      - {element: "Représente l'élément actuel dans un pipeline", reponse: "$_"}
+
+  - id: 2
+    type: unique
+    enonce: "Quelle est la commande PowerShell qui installe la fonctionnalité Antivirus Microsoft Defender sur un serveur Windows Server 2022 ?"
+    propositions:
+      - {texte: "`Install-WindowsFeature -Name Windows-Defender`", correcte: true}
+      - {texte: "`Get-Service -Name windefend`"}
+      - {texte: "`Install-WindowsService -Name Windows-Defender`"}
+      - {texte: "`Get-Feature -Name Windows-Defender`"}
+      - {texte: "`Install -Name Windows-Defender`"}
+
+  - id: 3
+    type: unique
+    enonce: "Vous devez vérifier les mises à jour sur votre serveur Ubuntu. Comment vérifier s'il existe des mises à jour ?"
+    propositions:
+      - {texte: "`sudo apt update`", correcte: true}
+      - {texte: "`sudo apt upgrade`"}
+      - {texte: "`sudo apt unattended-update`"}
+      - {texte: "`sudo unattended-upgrades`"}
+      - {texte: "`sudo update`"}
+    explication: "`apt update` rafraîchit la liste des paquets et indique combien peuvent être mis à jour. `apt upgrade` les installe."
+
+  - id: 4
+    type: unique
+    enonce: "Que donne ce code PowerShell ?"
+    code: |
+      [string]$words = "Hello"
+      $words = 2
+      $words += 10
+      $words
+    propositions:
+      - {texte: "210", correcte: true}
+      - {texte: "12"}
+      - {texte: "Hello210"}
+      - {texte: "Hello12"}
+      - {texte: "Hello"}
+    explication: "La variable est typée `[string]` : 2 est converti en \"2\", puis `+= 10` fait une concaténation → \"210\"."
+
+  - id: 5
+    type: unique
+    enonce: "La commande `Set-ExecutionPolicy` permet de définir le niveau de sécurité appliqué aux scripts PowerShell. Quel est le niveau de sécurité appliqué par défaut sur un **serveur** Windows ?"
+    propositions:
+      - {texte: "RemoteSigned", correcte: true}
+      - {texte: "Restricted"}
+      - {texte: "AllSigned"}
+      - {texte: "Unrestricted"}
+      - {texte: "Bypass"}
+    explication: "Depuis Windows Server 2012 R2, la stratégie par défaut sur un serveur est RemoteSigned. Restricted est la valeur par défaut des postes clients Windows."
+
+  - id: 6
+    type: multiple
+    enonce: "Quelles commandes Linux ou Windows sont équivalentes à la cmdlet PowerShell `Get-ChildItem` ?"
+    propositions:
+      - {texte: "dir", correcte: true}
+      - {texte: "ls", correcte: true}
+      - {texte: "list"}
+      - {texte: "cat"}
+      - {texte: "ps"}
+    explication: "`dir`, `ls` et `gci` sont des alias de `Get-ChildItem`. `cat` = Get-Content, `ps` = Get-Process."
+
+  - id: 7
+    type: association
+    enonce: "Associez chaque niveau de sécurité de `Set-ExecutionPolicy` à sa définition."
+    paires:
+      - {element: "Les scripts locaux peuvent être exécutés sans restriction, mais les scripts téléchargés depuis Internet nécessitent une signature d'un éditeur de confiance", reponse: "RemoteSigned"}
+      - {element: "Seuls les scripts signés numériquement par un éditeur de confiance peuvent être exécutés. Les scripts non signés (même locaux) sont bloqués", reponse: "AllSigned"}
+      - {element: "Aucun script PowerShell ne peut être exécuté", reponse: "Restricted"}
+      - {element: "Aucun blocage n'est appliqué, mais les scripts téléchargés depuis Internet génèrent un avertissement avant leur exécution", reponse: "Unrestricted"}
+      - {element: "Aucune politique d'exécution n'est définie pour le scope donné. Cela revient à supprimer la stratégie d'exécution si elle a été configurée précédemment", reponse: "Undefined"}
+
+  - id: 8
+    type: unique
+    enonce: "Vous utilisez la commande `New-ADUser p.martin` pour créer un utilisateur dans Active Directory. Seule une proposition est exacte. Choisissez-la."
+    propositions:
+      - {texte: "Le compte utilisateur est créé mais désactivé", correcte: true}
+      - {texte: "Le compte est créé dans le conteneur « Utilisateurs Authentifiés »"}
+      - {texte: "Le compte est membre de l'unité d'organisation « Utilisateurs du domaine »"}
+      - {texte: "Un mot de passe par défaut est défini"}
+      - {texte: "L'attribut UserPrincipalName de l'utilisateur est défini avec la chaîne « p.martin »"}
+    explication: "Sans `-AccountPassword` ni `-Enabled $true`, le compte est créé sans mot de passe donc désactivé, dans le conteneur Users. Seuls le nom et le sAMAccountName sont renseignés."
+
+  - id: 9
+    type: multiple
+    enonce: "Un administrateur système utilise `crontab -e` sur un serveur Ubuntu, ajoute la ligne `0 2 * * * /usr/local/bin/mon_script.sh`, puis utilise `crontab -l`. Sélectionnez les deux propositions **erronées**."
+    propositions:
+      - {texte: "La première commande édite le crontab"}
+      - {texte: "Il ajoute une ligne pour planifier l'exécution du script tous les jours"}
+      - {texte: "Il ajoute une ligne pour exécuter le script au démarrage du processus crontab", correcte: true}
+      - {texte: "Il planifie une tâche puis affiche les tâches planifiées"}
+      - {texte: "Il arrête et exécute crontab", correcte: true}
+    explication: "`0 2 * * *` = tous les jours à 2h00. `crontab -e` édite, `crontab -l` liste. Pour une exécution au démarrage, ce serait `@reboot`."
+
+  - id: 10
+    type: unique
+    enonce: "Sous Linux, chaque fichier ou dossier possède des types de droits. Les permissions sont définies pour des catégories. Cochez la bonne réponse."
+    propositions:
+      - {texte: "Les droits sont r,w,x et les catégories sont u,g,o", correcte: true}
+      - {texte: "Les droits sont u,g,o et les catégories sont r,w,x"}
+      - {texte: "Les droits sont r,w,d et les catégories sont u,g,c"}
+      - {texte: "Les droits sont u,g,o et les catégories sont r,w,d"}
+      - {texte: "Les droits sont r,w,x et les catégories sont u,g,c"}
+    explication: "Droits : read, write, execute. Catégories : user (propriétaire), group, others."
+
+  # ---------- Supervision ----------
+  - id: 11
+    type: unique
+    enonce: "Qu'est-ce qu'une « chaîne de communauté SNMP » ?"
+    propositions:
+      - {texte: "Elle est similaire à un ID utilisateur ou à un mot de passe, qui autorise l'accès à un routeur ou aux statistiques d'autres équipements", correcte: true}
+      - {texte: "Elle utilise un nom d'utilisateur/mot de passe ainsi qu'une clé de cryptage"}
+      - {texte: "C'est un ensemble d'informations structuré sur une entité réseau, par exemple un routeur, un commutateur ou un serveur"}
+      - {texte: "C'est un identifiant universel, représenté sous la forme d'une suite d'entiers"}
+      - {texte: "C'est un processus serveur d'arrière-plan qui peut être exécuté sur n'importe quel hôte de poste de travail"}
+    explication: "B décrit SNMPv3, C une MIB, D un OID et E un agent (démon)."
+
+  - id: 12
+    type: unique
+    enonce: "Quels ports sont utilisés par le protocole SNMP ?"
+    propositions:
+      - {texte: "UDP 161 et 162", correcte: true}
+      - {texte: "TCP 161 et 162"}
+      - {texte: "UDP 51 et 53"}
+      - {texte: "TCP UDP 51 et 53"}
+      - {texte: "UDP 51 et 53 "}
+    explication: "UDP 161 pour les requêtes vers l'agent, UDP 162 pour les traps reçus par le manager."
+
+  - id: 13
+    type: multiple
+    enonce: "Quelles propositions **ne correspondent pas** à Syslog ?"
+    propositions:
+      - {texte: "Syslog est un système de sauvegarde de logs longue durée", correcte: true}
+      - {texte: "Syslog est un outil d'analyse ou de visualisation de logs", correcte: true}
+      - {texte: "C'est un protocole et un système pour collecter et transmettre des messages de journalisation dans un environnement informatique"}
+      - {texte: "Syslog est un protocole sécurisé", correcte: true}
+      - {texte: "Syslog utilise un format standard pour toutes les applications et tous les périphériques"}
+    explication: "Syslog sert à collecter et transmettre des journaux dans un format standard (RFC 5424). Il n'archive pas, n'analyse pas, et circule en clair par défaut (UDP 514)."
+
+  - id: 14
+    type: unique
+    enonce: "Cochez ce qui correspond le mieux à la définition : « Il s'agit d'une structure arborescente dans laquelle chaque nœud est défini par un nombre. »"
+    propositions:
+      - {texte: "MIB"}
+      - {texte: "OID", correcte: true}
+      - {texte: "OIB"}
+      - {texte: "MID"}
+      - {texte: "MAC"}
+    explication: "L'arborescence des OID (ex. `1.3.6.1.2.1`) : chaque nœud est un nombre. La MIB est la base qui décrit les objets associés à ces OID."
+
+  - id: 15
+    type: association
+    enonce: "Associez chaque proposition à la réponse qui lui correspond."
+    paires:
+      - {element: "Surveiller, connaître un état actuel mais aussi l'historique des états passés", reponse: "Supervision"}
+      - {element: "Récupérer la charge (chiffrée), permettant de tracer son évolution dans le temps. Obtenir, garder et tracer une valeur numérique", reponse: "Métrologie"}
+      - {element: "Récupérer l'état d'un service à l'instant t (avec la possibilité de récupérer une valeur chiffrée et de lui appliquer un seuil d'alerte). Répondre à la question « Le service est-il joignable ? »", reponse: "Monitoring"}
+      - {element: "Avertir l'administrateur si un système passe de UP à DOWN et inversement", reponse: "Alerte"}
+
+  - id: 16
+    type: multiple
+    enonce: "Cochez les 3 propositions qui correspondent à des étapes de la supervision informatique."
+    propositions:
+      - {texte: "Identification des indicateurs clés de performance (KPI)", correcte: true}
+      - {texte: "Protéger activement contre les menaces (virus, ransomwares ou intrusions)"}
+      - {texte: "Mise en place de la collecte de données", correcte: true}
+      - {texte: "Configuration des alertes et des seuils", correcte: true}
+      - {texte: "Résoudre automatiquement les problèmes détectés"}
+    explication: "La supervision observe et alerte : elle ne protège pas (rôle de l'antivirus/IPS) et ne corrige pas elle-même."
+
+  - id: 17
+    type: unique
+    enonce: "Cochez la requête qui permet d'obtenir la valeur d'un objet SNMP sur un agent."
+    propositions:
+      - {texte: "snmpget", correcte: true}
+      - {texte: "snmwalk"}
+      - {texte: "snmptranslate"}
+      - {texte: "snmpexplore"}
+      - {texte: "snmpmib"}
+
+  - id: 18
+    type: unique
+    enonce: "Quel outil est couramment utilisé pour la supervision d'un réseau informatique ?"
+    propositions:
+      - {texte: "HyperV"}
+      - {texte: "Nagios", correcte: true}
+      - {texte: "Odoo"}
+      - {texte: "GLPI"}
+      - {texte: "Visual Studio Code"}
+    explication: "Hyper-V est un hyperviseur, Odoo un ERP, GLPI un outil de gestion de parc et de tickets."
+
+  - id: 19
+    type: unique
+    enonce: "Quel outil standard Windows permet de centraliser les journaux système pour surveiller les erreurs, les avertissements et les événements critiques ?"
+    propositions:
+      - {texte: "Event Viewer", correcte: true}
+      - {texte: "Task Manager"}
+      - {texte: "Windows Admin Center"}
+      - {texte: "Performance Monitor"}
+      - {texte: "System Center Operations Manager"}
+    explication: "L'Observateur d'événements (Event Viewer) est l'outil standard intégré. SCOM est un produit séparé et payant."
+
+  - id: 20
+    type: unique
+    enonce: "Quel outil surveille les connexions réseau actives, les ports ouverts et les statistiques réseau sur un serveur Ubuntu par exemple ?"
+    propositions:
+      - {texte: "netstat", correcte: true}
+      - {texte: "ping"}
+      - {texte: "journalctl"}
+      - {texte: "top"}
+      - {texte: "netdata"}
+
+  # ---------- Sauvegarde ----------
+  - id: 21
+    type: unique
+    enonce: "Sélectionnez la proposition qui définit la règle « 3 - 2 - 1 »."
+    propositions:
+      - {texte: "3 copies de la sauvegarde sur 2 supports différents dont 1 hors du site", correcte: true}
+      - {texte: "3 supports différents, 2 copies de la sauvegarde dont 1 hors du site"}
+      - {texte: "3 copies de la sauvegarde sur 2 supports différents dont 1 complète"}
+      - {texte: "3 supports différents, 2 copies de la sauvegarde dont 1 obligatoirement dans le cloud"}
+      - {texte: "3 copies de la sauvegarde sur 2 supports différents dont 1 archivage"}
+
+  - id: 22
+    type: unique
+    enonce: "Qu'est-ce qu'une sauvegarde immuable ?"
+    propositions:
+      - {texte: "Une sauvegarde complète"}
+      - {texte: "Une sauvegarde qui ne peut pas être modifiée, écrasée ou supprimée mais peut être lue plusieurs fois", correcte: true}
+      - {texte: "Une sauvegarde qui peut uniquement être modifiée"}
+      - {texte: "Une sauvegarde dont le support ne peut pas être déplacé"}
+      - {texte: "Une sauvegarde qui applique la technique de stockage WORM qui veut dire Write Only Reading Modify"}
+    explication: "WORM signifie **Write Once, Read Many** : on écrit une fois, on lit autant de fois qu'on veut."
+
+  - id: 23
+    type: association
+    enonce: "Une politique de sauvegarde indique les moyens et garanties apportés par différents types de protections. Associez à chaque type de protection la réponse la plus pertinente."
+    paires:
+      - {element: "Protection contre les défaillances de sites ou de supports", reponse: "Plan de sauvegardes « 3-2-1 »"}
+      - {element: "Protection contre les corruptions techniques", reponse: "Contrôle d'intégrité et notification"}
+      - {element: "Protection contre les corruptions lentes", reponse: "Historique sur plusieurs mois"}
+      - {element: "Protection contre les divulgations de données par l'accès aux sauvegardes", reponse: "Chiffrement par la source"}
+      - {element: "Protection contre les erreurs de manipulation des utilisateurs", reponse: "Réduction du délai entre sauvegardes successives (de 1j à 1h pour les espaces de documents) et historisation « d'instantanés »"}
+    explication: "Une corruption lente n'est découverte que tard : il faut un historique long pour retrouver une version saine."
+
+  - id: 24
+    type: multiple
+    enonce: "Cochez les 3 principales différences entre sauvegarde incrémentielle et sauvegarde différentielle."
+    propositions:
+      - {texte: "Les sauvegardes différentielles nécessitent plus de temps que les sauvegardes incrémentielles, car la taille du fichier de l'image de sauvegarde augmente quotidiennement", correcte: true}
+      - {texte: "Les sauvegardes incrémentielles nécessitent moins d'espace de stockage", correcte: true}
+      - {texte: "Les sauvegardes différentielles deviennent de plus en plus coûteuses au fil du temps et vous devez effectuer des sauvegardes complètes plus fréquemment pour améliorer l'efficacité", correcte: true}
+      - {texte: "Les sauvegardes incrémentielles nécessitent plus d'espace de stockage"}
+      - {texte: "Les sauvegardes différentielles nécessitent moins de temps que les sauvegardes incrémentielles, car la taille du fichier de l'image de sauvegarde augmente quotidiennement"}
+
+  - id: 25
+    type: multiple
+    enonce: "Cochez les 2 objectifs principaux d'un PRI."
+    propositions:
+      - {texte: "Identifier clairement ce qui doit être rétabli et en quel délai", correcte: true}
+      - {texte: "Mettre en place des procédures de sauvegarde régulières et des plans de restauration", correcte: true}
+      - {texte: "Identifier et évaluer les risques potentiels pour la continuité informatique"}
+      - {texte: "Établir des systèmes redondants pour éviter les points uniques de défaillance"}
+      - {texte: "Prévenir les incidents autant que possible"}
+    explication: "Le PRI (plan de reprise informatique) organise le **redémarrage** après un sinistre. Redondance et prévention relèvent du PCI/PCA."
+
+  - id: 26
+    type: multiple
+    enonce: "Voici des définitions, cochez les 3 correctes."
+    propositions:
+      - {texte: "Le PCA et le PRA sont deux outils complémentaires qui permettent de renforcer la résilience d'une entreprise", correcte: true}
+      - {texte: "Le PRA est une partie du PCA"}
+      - {texte: "Le RTO est le délai dans lequel l'entreprise doit être en mesure de reprendre ses activités à un niveau acceptable", correcte: true}
+      - {texte: "Le RPO est le délai dans lequel l'entreprise doit être en mesure de reprendre ses activités à un niveau acceptable"}
+      - {texte: "Le PRA tient compte des objectifs de reprise de l'entreprise", correcte: true}
+      - {texte: "Le PRA vise à minimiser les interruptions opérationnelles et à garantir la continuité des services essentiels à l'entreprise"}
+    explication: "Le RPO est la perte de données maximale admissible, pas un délai de reprise. F décrit le PCA. B est discutable : le PCA et le PRA sont présentés comme deux plans distincts et complémentaires."
+
+  - id: 27
+    type: multiple
+    enonce: "Que doit-on trouver dans un SLA ?"
+    propositions:
+      - {texte: "Niveaux de performance", correcte: true}
+      - {texte: "Description des services", correcte: true}
+      - {texte: "Rôles et responsabilités", correcte: true}
+      - {texte: "Un manuel technique"}
+      - {texte: "Une garantie de performance parfaite et sans faille"}
+
+  - id: 28
+    type: unique
+    enonce: "Une entreprise utilise 3 équipements de sauvegarde. Chacun a 1 chance sur 100 de rencontrer un problème qui va le rendre illisible. Quelle est la probabilité de perdre toutes nos données sauvegardées ?"
+    propositions:
+      - {texte: "1 chance sur un million", correcte: true}
+      - {texte: "1 chance sur cent"}
+      - {texte: "1 chance sur mille"}
+      - {texte: "1 chance sur dix mille"}
+      - {texte: "1 chance sur cent mille"}
+    explication: "Les 3 pannes doivent se produire en même temps (événements indépendants) : (1/100)³ = 1/1 000 000."
+
+  - id: 29
+    type: unique
+    image: "systeme-information/sauvegarde-incrementale.png"
+    enonce: "Nous faisons une sauvegarde complète le premier jour, suivie d'une sauvegarde incrémentale les jours suivants. Cochez la bonne proposition."
+    propositions:
+      - {texte: "Si le 4e jour (J4) on souhaite restaurer la sauvegarde du 3e jour (J3), il faudra restaurer la sauvegarde complète Full (J1) puis les sauvegardes incrémentales Inc (J2) puis Inc (J3)", correcte: true}
+      - {texte: "Si le 4e jour (J4) on souhaite restaurer la sauvegarde du 3e jour (J3), il faudra restaurer la sauvegarde complète Full (J1) ainsi que la sauvegarde incrémentale Inc (J3)"}
+      - {texte: "Si le 4e jour (J4) on souhaite restaurer la sauvegarde du 3e jour (J3), il faudra restaurer la sauvegarde complète Full (J1) ainsi que les sauvegardes incrémentales Inc (J3) puis Inc (J2)"}
+      - {texte: "Si le 4e jour (J4) on souhaite restaurer la sauvegarde du 3e jour (J3), il faudra restaurer la sauvegarde incrémentale Inc (J3)"}
+      - {texte: "Si le 4e jour (J4) on souhaite restaurer la sauvegarde du 3e jour (J3), il faudra restaurer les sauvegardes incrémentales Inc (J2) puis Inc (J3) puis la sauvegarde complète Full (J1)"}
+    explication: "On restaure la complète, puis chaque incrémentale dans l'ordre chronologique."
+
+  - id: 30
+    type: multiple
+    enonce: "Cochez les 2 vecteurs d'attaques ou scénarios où les sauvegardes **ne sont pas** directement utiles."
+    propositions:
+      - {texte: "Vol de données et espionnage", correcte: true}
+      - {texte: "Attaques de type DoS/DDoS", correcte: true}
+      - {texte: "Corruption logicielle ou erreurs applicatives"}
+      - {texte: "Perte de données suite à un incident physique (incendies, inondations, catastrophes naturelles)"}
+      - {texte: "Ransomware et autres logiciels malveillants"}
+    explication: "Une sauvegarde permet de retrouver des données perdues ou corrompues. Elle n'empêche ni une fuite de données ni une indisponibilité due à une saturation."

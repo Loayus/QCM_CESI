@@ -73,17 +73,17 @@ const emptyAnswer = (q) => (isAssoc(q) ? new Map() : new Set());
 const isComplete = (q, given) => (isAssoc(q) ? given.size === q.paires.length : given.size > 0);
 
 function assocInputs(q, qi) {
-  // Réponses triées par ordre alphabétique, pour ne pas suivre l'ordre des éléments.
-  const options = q.paires.map((p, i) => ({ i, texte: p.reponse })).sort((a, b) => a.texte.localeCompare(b.texte, "fr"));
-  const opts = options.map((o) => `<option value="${o.i}">${esc(o.texte)}</option>`).join("");
+  // Réponses (sans doublon, + leurres éventuels) triées par ordre alphabétique, pour ne pas suivre l'ordre des éléments.
+  const options = [...new Set([...q.paires.map((p) => p.reponse), ...(q.leurres || [])])].sort((a, b) => a.localeCompare(b, "fr"));
+  const opts = options.map((o) => `<option value="${esc(o).replace(/"/g, "&quot;")}">${esc(o)}</option>`).join("");
   return q.paires.map((p, pi) => `<label class="assoc"><span class="assoc-el">${fmt(p.element)}</span>
     <select data-q="${qi}" data-p="${pi}"><option value="">Choisir…</option>${opts}</select></label>`).join("");
 }
 function assocCorrection(q, given) {
   return q.paires.map((p, pi) => {
-    const mine = given.get(pi), good = mine === pi;
+    const mine = given.get(pi), good = mine === p.reponse;
     const wrong = mine != null && !good
-      ? `<div class="assoc-line"><span class="tag err">Ta réponse</span> ${fmt(q.paires[mine].reponse)}</div>` : "";
+      ? `<div class="assoc-line"><span class="tag err">Ta réponse</span> ${fmt(mine)}</div>` : "";
     const tags = `<span class="tag exp">Attendue</span>${good ? ' <span class="tag mine">Ta réponse</span>' : ""}`;
     return `<div class="prop static ${good ? "good" : mine == null ? "missed" : "bad"}"><span class="body"><b>${fmt(p.element)}</b>
       <div class="assoc-line">${tags} ${fmt(p.reponse)}</div>${wrong}</span></div>`;
@@ -170,7 +170,7 @@ function start(data, titre) {
 function onAnswer(ev) {
   const qi = +ev.target.dataset.q, pi = +ev.target.dataset.p;
   if (isAssoc(quiz.questions[qi])) {
-    if (ev.target.value === "") answers[qi].delete(pi); else answers[qi].set(pi, +ev.target.value);
+    if (ev.target.value === "") answers[qi].delete(pi); else answers[qi].set(pi, ev.target.value);
     updateProgress();
     return;
   }
@@ -188,7 +188,7 @@ function updateProgress() {
 function gradeQuestion(q, given) {
   if (isAssoc(q)) {
     // 1 discordance par élément mal associé (ou laissé vide)
-    const disc = q.paires.filter((_, i) => given.get(i) !== i).length;
+    const disc = q.paires.filter((_, i) => given.get(i) !== q.paires[i].reponse).length;
     const table = q.bareme || (quiz.bareme && quiz.bareme.association) || { 0: 1 };
     return { disc, pts: given.size > 0 ? table[disc] ?? 0 : 0, answered: given.size > 0 };
   }

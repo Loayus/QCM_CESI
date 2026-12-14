@@ -60,3 +60,35 @@ sections:
         titre: "Système d'information - Entraînement 3"
         icone: globe
         couleur: vert
+      - fichier: systeme-information-cctl-architecture-annuaires.yml
+        titre: "SI - CCTL 1 Architecture du S.I. et Annuaires"
+        icone: globe
+        couleur: violet
+      - fichier: systeme-information-cctl-cryptographie.yml
+        titre: "SI - CCTL 1 Cryptographie"
+        icone: globe
+        couleur: violet
+      - fichier: systeme-information-cctl-securite-filtrage.yml
+        titre: "SI - CCTL 1 Sécurité et Filtrage"
+        icone: globe
+        couleur: violet
+      - fichier: systeme-information-cctl-interactions-scripting.yml
+        titre: "SI - CCTL Interactions systèmes et Scripting"
+        icone: globe
+        couleur: violet
+      - fichier: systeme-information-cctl-c.yml
+        titre: "SI - CCTL C Interaction systèmes"
+        icone: globe
+        couleur: bleu
+      - fichier: systeme-information-cctl-d.yml
+        titre: "SI - CCTL D Architecture du SI"
+        icone: globe
+        couleur: bleu
+      - fichier: systeme-information-rattrapage-1.yml
+        titre: "SI - Rattrapage 1 (AD et SI)"
+        icone: globe
+        couleur: orange
+      - fichier: systeme-information-rattrapage-2.yml
+        titre: "SI - Rattrapage 2 (Scripting, Supervision, Sauvegarde)"
+        icone: globe
+        couleur: orange

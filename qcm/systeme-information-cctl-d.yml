@@ -1,0 +1,289 @@
+# QCM : Système d'information - CCTL D (Architecture du SI)
+# Source : correction CCTL "Architecture du SI" (Système d'information + Active Directory)
+# La question 7 (association sur les menaces) avait été annulée à cause d'une erreur dans la correction :
+# elle est reprise ici avec la bonne réponse (Hoax).
+# Format : voir systeme-information-cctl.yml
+
+titre: "Système d'information - CCTL D Architecture du SI"
+note_sur: 20
+
+bareme:
+  unique:
+    0: 1
+  multiple:
+    0: 1
+    1: 0.5
+    2: 0.2
+  association:
+    0: 1
+    1: 0.5
+    2: 0.2
+
+questions:
+  # ---------- Système d'information ----------
+  - id: 1
+    type: association
+    enonce: "Associez chaque élément avec la formulation qui lui correspond."
+    paires:
+      - {element: "Définit un cadre de certification de cybersécurité des produits, services et processus des technologies de l'information, harmonisé à l'échelle européenne", reponse: "Cybersecurity Act"}
+      - {element: "Démontre que vous avez mis en place un système de management de la sécurité de l'information (SMSI) efficace construit sur la base d'une norme internationale de référence", reponse: "Certification ISO 27001"}
+      - {element: "Établit des règles relatives à la protection des personnes physiques à l'égard du traitement des données à caractère personnel et des règles relatives à la libre circulation de ces données", reponse: "RGPD"}
+      - {element: "Est investie d'une mission générale d'information des personnes et répond aux demandes des particuliers et des professionnels. Elle mène des actions de communication grand public (presse, site web, réseaux sociaux, outils pédagogiques)", reponse: "CNIL"}
+      - {element: "Est l'autorité nationale en matière de cybersécurité. Sa mission est de comprendre, prévenir et répondre au risque cyber", reponse: "ANSSI"}
+
+  - id: 2
+    type: multiple
+    enonce: "Quel est le rôle de la cartographie des systèmes d'information ?"
+    propositions:
+      - {texte: "Réaliser l'inventaire patrimonial du système d'information, à savoir la liste des composants du SI et leur description détaillée", correcte: true}
+      - {texte: "Présenter le système d'information sous forme de vues, à savoir des représentations partielles du SI, de ses liens et de son fonctionnement", correcte: true}
+      - {texte: "Présenter un plan d'action complet et détaillé des phases de migration du Système d'Information"}
+      - {texte: "Réaliser un audit de sécurité approfondi, qui vérifie les vulnérabilités et les risques spécifiques"}
+      - {texte: "Établir une description détaillée des processus métiers et une analyse de leur performance"}
+    explication: "La cartographie représente de manière visuelle et structurée les éléments clés du SI, leurs interactions et leur organisation."
+
+  - id: 3
+    type: multiple
+    enonce: "Quelles phrases définissent le système d'information ?"
+    propositions:
+      - {texte: "Il comprend l'ensemble des informations, formalisables ou non, structurées ou non, accessibles par les agents de l'entreprise", correcte: true}
+      - {texte: "Il capitalise le savoir collectif et structure fortement l'organisation, les décisions et le management", correcte: true}
+      - {texte: "Il comprend les process de création, de recherche, d'organisation, de conservation, de traitement, de diffusion de ces informations", correcte: true}
+      - {texte: "Il est parfaitement équivalent au système informatique, dont il structure l'architecture"}
+      - {texte: "Il a pour objectif principal de décrire les infrastructures technologiques accessibles par les agents de l'entreprise"}
+    explication: "Le SI ne se réduit ni aux outils technologiques, ni aux processus métiers isolés : c'est un écosystème qui regroupe les ressources nécessaires à la gestion des informations."
+
+  - id: 4
+    type: association
+    enonce: "Associez chaque élément à ce qui le qualifie le mieux."
+    paires:
+      - {element: "Consiste à fixer des objectifs pour orienter l'évolution du système d'information de l'entreprise et à contrôler son fonctionnement", reponse: "La gouvernance des systèmes d'information"}
+      - {element: "Définit et supervise la politique du SI et sa mise en œuvre", reponse: "La DSI"}
+      - {element: "Implique une nouvelle culture et une nouvelle façon de travailler rendues possibles par le développement de l'informatique en nuage, et remet en cause les modèles économiques, les chaînes de valeur, les process, les métiers et les modes d'organisation", reponse: "La transformation numérique"}
+      - {element: "Un processus unique, qui consiste en un ensemble d'activités coordonnées et maîtrisées comportant des dates de début et de fin, entrepris dans le but d'atteindre un objectif conforme à des exigences spécifiques (délais, coût, ressources)", reponse: "Un projet"}
+      - {element: "Sa mission est de définir la politique de sécurité du SI et de l'information (prévention, protection, défense, résilience/remédiation) et de veiller à son application", reponse: "Le RSSI"}
+
+  - id: 5
+    type: multiple
+    enonce: "Quels sont les types de services cloud ?"
+    propositions:
+      - {texte: "Platform as a Service", correcte: true}
+      - {texte: "Infrastructure as a Service", correcte: true}
+      - {texte: "Software as a Service", correcte: true}
+      - {texte: "Datacenter as a Service"}
+      - {texte: "System as a Service"}
+    explication: "Les principaux services cloud sont IaaS, PaaS et SaaS (déployés en cloud public, privé ou hybride)."
+
+  - id: 6
+    type: unique
+    enonce: "La sécurité des systèmes d'information vise généralement cinq objectifs. Cochez ceux qui en font partie."
+    propositions:
+      - {texte: "Confidentialité, authentification, intégrité, disponibilité, non-répudiation", correcte: true}
+      - {texte: "Confidentialité, identification, intégrité, disponibilité, non-répudiation"}
+      - {texte: "Confidentialité, authentification, intégrité, disponibilité, non-régression"}
+      - {texte: "Confidentialité, identification, intégrité, disponibilité, non-régression"}
+      - {texte: "Confidentialité, authentification, iniquité, disponibilité, non-répudiation"}
+
+  - id: 7
+    type: association
+    enonce: "Associez à chaque définition le type de menace qui lui correspond."
+    paires:
+      - {element: "Consiste à demander des informations personnelles en envoyant des e-mails semblant provenir d'organisations légitimes (service des impôts, banque...)", reponse: "Phishing"}
+      - {element: "Faux appel à la solidarité sous des prétextes divers", reponse: "Hoax"}
+      - {element: "Consiste à envoyer de multiples demandes en même temps vers une cible afin de saturer le système", reponse: "DDoS"}
+      - {element: "Programme introduit dans un ordinateur pour que son auteur puisse y accéder à sa guise, avec des intentions malveillantes", reponse: "Trojan"}
+      - {element: "Se propage à travers les réseaux en utilisant la messagerie par exemple pour toucher tous les contacts existant dans une boîte mail infectée", reponse: "Ver informatique"}
+    leurres: ["Rootkit", "Keylogger"]
+    explication: "Question annulée à l'examen : la correction associait le « faux appel à la solidarité » au Rootkit. C'est un **hoax** (canular). Un rootkit permet à un attaquant d'accéder à distance à la machine tout en restant caché."
+
+  # ---------- Active Directory ----------
+  - id: 8
+    type: multiple
+    enonce: "Qu'est-ce qu'une charte informatique ?"
+    propositions:
+      - {texte: "Elle a pour finalité de contribuer à la préservation de la sécurité du système d'information de l'entité", correcte: true}
+      - {texte: "Elle permet d'informer l'utilisateur (bien souvent le salarié) sur les usages permis des moyens informatiques mis à sa disposition", correcte: true}
+      - {texte: "Elle permet d'informer l'utilisateur (bien souvent le salarié) sur les mesures de contrôle prises par l'employeur", correcte: true}
+      - {texte: "Il s'agit de la politique de sécurité des systèmes d'information"}
+      - {texte: "Un document qui n'a pas de dimension juridique"}
+    explication: "La charte fixe les règles d'utilisation responsable et sécurisée des ressources informatiques. Elle a une portée juridique, mais ce n'est pas la PSSI."
+
+  - id: 9
+    type: multiple
+    enonce: "Votre entreprise utilise une seule forêt contenant un seul domaine. Vous essayez de convaincre votre responsable de mettre en place deux contrôleurs de domaine au lieu d'un seul. Quels sont vos arguments ?"
+    propositions:
+      - {texte: "Dans tous les cas Microsoft vous y oblige, c'est un prérequis lors de l'installation des services ADDS"}
+      - {texte: "Deux contrôleurs vont permettre de répartir la charge lors de l'authentification", correcte: true}
+      - {texte: "Deux contrôleurs sont nécessaires pour améliorer la résilience et la disponibilité du service AD", correcte: true}
+      - {texte: "Vous pourrez dédier un contrôleur à l'ouverture des sessions utilisateurs et un autre à celles des ordinateurs"}
+      - {texte: "Vous avez besoin d'un contrôleur de domaine pour le domaine racine et d'un autre pour la forêt"}
+
+  - id: 10
+    type: association
+    enonce: "On utilise la cmdlet `Get-ADForest` sur un contrôleur de domaine dans une forêt dont le domaine racine est « cesi.intra ». Associez les valeurs renvoyées à chaque propriété."
+    paires:
+      - {element: "Name", reponse: "cesi.intra"}
+      - {element: "ApplicationPartitions", reponse: "{DC=ForestDnsZones,DC=cesi,DC=intra, DC=DomainDnsZones,DC=cesi,DC=intra}"}
+      - {element: "ForestMode", reponse: "Windows2016Forest"}
+      - {element: "Sites", reponse: "{Default-First-Site-Name}"}
+      - {element: "DomainNamingMaster", reponse: "LAB-DC2.cesi.intra"}
+      - {element: "GlobalCatalogs", reponse: "{LAB-DC1.cesi.intra, LAB-DC2.cesi.intra}"}
+    explication: "Exemple de sortie de `Get-ADForest` : Name, RootDomain, ForestMode, DomainNamingMaster, SchemaMaster, GlobalCatalogs, Sites, ApplicationPartitions..."
+
+  - id: 11
+    type: unique
+    enonce: "Il est le seul à pouvoir initier des changements au niveau de la structure de l'annuaire. Choisir la proposition adaptée à ce rôle."
+    propositions:
+      - {texte: "Maître d'attribution des noms de domaine"}
+      - {texte: "Contrôleur de schéma", correcte: true}
+      - {texte: "Maître RID"}
+      - {texte: "Maître d'infrastructure"}
+      - {texte: "Émulateur PDC"}
+    explication: "Le schéma est la structure de l'annuaire. Le contrôleur de schéma est unique dans la forêt."
+
+  - id: 12
+    type: unique
+    enonce: "Il évite les conflits et les écrasements lors des modifications des stratégies de groupe du domaine et assure la fonction de serveur de temps (NTP). Choisir la proposition adaptée à ce rôle."
+    propositions:
+      - {texte: "Maître d'attribution des noms de domaine"}
+      - {texte: "Contrôleur de schéma"}
+      - {texte: "Maître RID"}
+      - {texte: "Maître d'infrastructure"}
+      - {texte: "Émulateur de PDC", correcte: true}
+    explication: "L'émulateur PDC (unique par domaine) gère aussi le verrouillage des comptes, les changements de mot de passe et la compatibilité avec les anciens DC NT."
+
+  - id: 13
+    type: unique
+    enonce: "Une stratégie de groupe peut être déclarée dans un fichier ADMX. Qu'en pensez-vous ?"
+    propositions:
+      - {texte: "Non, une stratégie de groupe est un objet de l'annuaire", correcte: true}
+      - {texte: "Non, il faut utiliser la base de registre donc un fichier .REG"}
+      - {texte: "Oui, si le fichier est dans le dossier SYSVOL"}
+      - {texte: "Non, il faut utiliser le format JSON"}
+      - {texte: "Oui, si le fichier est dans la bonne Unité d'Organisation"}
+    explication: "Une GPO est un objet de l'annuaire. Les fichiers ADMX ne sont que des modèles d'administration (Windows Server en fournit près de 200)."
+
+  - id: 14
+    type: multiple
+    enonce: "Quelles sont les étendues associées à un groupe de sécurité Active Directory ?"
+    propositions:
+      - {texte: "Domaine local", correcte: true}
+      - {texte: "Global", correcte: true}
+      - {texte: "Universel", correcte: true}
+      - {texte: "Forest"}
+      - {texte: "Domaine global"}
+
+  - id: 15
+    type: multiple
+    enonce: "La structure d'un annuaire Active Directory comprend les éléments suivants :"
+    propositions:
+      - {texte: "Les unités d'organisation", correcte: true}
+      - {texte: "Les groupes de sécurité"}
+      - {texte: "Des domaines", correcte: true}
+      - {texte: "Une forêt", correcte: true}
+      - {texte: "Le niveau fonctionnel"}
+
+  - id: 16
+    type: unique
+    enonce: "Que signifie l'acronyme de la méthode « AGDLP » préconisée par Microsoft ?"
+    propositions:
+      - {texte: "Account Global Domain Local Permissions", correcte: true}
+      - {texte: "Account General Definition Local Protection"}
+      - {texte: "Application des Groupes de Données Locales Partagées"}
+      - {texte: "Apply Group Domain Local Permissions"}
+      - {texte: "Account Group Domain Local Permissions"}
+    explication: "Comptes → Groupes globaux → Groupes de domaine local → Permissions."
+
+  - id: 17
+    type: unique
+    enonce: "Un administrateur crée un compte sur un contrôleur de domaine. Le deuxième contrôleur du domaine doit récupérer ces changements. Quelle fonction va être utilisée ?"
+    propositions:
+      - {texte: "Le provisionnement des comptes utilisateurs"}
+      - {texte: "Le traitement de l'accès aux ressources"}
+      - {texte: "Le mécanisme d'ouverture de session"}
+      - {texte: "La réplication des bases de données", correcte: true}
+      - {texte: "La synchronisation NTP"}
+
+  - id: 18
+    type: multiple
+    enonce: "Quels éléments constituent la structure physique d'Active Directory ?"
+    propositions:
+      - {texte: "Les sites Active Directory associés à des sous-réseaux", correcte: true}
+      - {texte: "Les contrôleurs de domaine", correcte: true}
+      - {texte: "Les arbres"}
+      - {texte: "Le niveau fonctionnel"}
+      - {texte: "Le catalogue global"}
+    explication: "La structure physique (sites + contrôleurs de domaine) sert à gérer le trafic réseau. Forêts, arbres, domaines et OU forment la structure logique."
+
+  - id: 19
+    type: unique
+    enonce: "Un administrateur AD souhaite déléguer des pouvoirs. Sélectionner la meilleure solution."
+    propositions:
+      - {texte: "Il va utiliser une unité d'organisation", correcte: true}
+      - {texte: "Il va créer un sous-domaine"}
+      - {texte: "Il va choisir une relation d'approbation externe"}
+      - {texte: "Il utilise une unité d'administration"}
+      - {texte: "Il crée un groupe de sécurité d'administration"}
+    explication: "On délègue l'administration sur une OU : par exemple, une OU des ordinateurs dont la gestion est confiée à un utilisateur sans droit sur les comptes."
+
+  - id: 20
+    type: multiple
+    enonce: "Que **ne permet pas** la stratégie de mots de passe native d'Active Directory ?"
+    propositions:
+      - {texte: "Appliquer une longueur minimale"}
+      - {texte: "Gérer le délai d'expiration des mots de passe"}
+      - {texte: "Bloquer les suites de caractères", correcte: true}
+      - {texte: "Bloquer la réutilisation d'un même mot de passe"}
+      - {texte: "Bloquer l'utilisation des informations personnelles", correcte: true}
+    explication: "Toutes les recommandations de l'ANSSI ne peuvent pas être appliquées avec les possibilités natives d'Active Directory."
+
+  - id: 21
+    type: association
+    enonce: "Bien qu'un annuaire soit comparable à une base de données pour un grand nombre de fonctionnalités, il en diffère en de nombreux points. Associez les points suivants à ce qu'ils caractérisent le mieux."
+    paires:
+      - {element: "Optimisé pour des lectures fréquentes et des recherches rapides", reponse: "Annuaire"}
+      - {element: "L'accès en écriture est généralement réservé aux administrateurs ou bien aux propriétaires des informations", reponse: "Annuaire"}
+      - {element: "Doit être optimisé pour les transactions (Atomicité, Cohérence, Isolation et Durabilité)", reponse: "Base de données relationnelle"}
+      - {element: "La fonctionnalité « écriture » est importante et doit par conséquent être optimisée", reponse: "Base de données relationnelle"}
+      - {element: "Conçu pour stocker, rechercher et gérer des informations hiérarchiques", reponse: "Annuaire"}
+
+  - id: 22
+    type: association
+    enonce: "Associez chaque terme à sa définition."
+    paires:
+      - {element: "Va permettre de spécifier formellement quels sont les attributs possibles pour une entrée représentant un objet particulier du monde réel", reponse: "Classes d'objet"}
+      - {element: "L'ensemble des définitions relatives à tous les objets que sait gérer un serveur LDAP", reponse: "Schéma"}
+      - {element: "Identifiant unique d'une entrée de l'annuaire", reponse: "Distinguished Name"}
+      - {element: "Format standardisé d'échange de données, qui permet la représentation des données contenues dans un annuaire", reponse: "LDAP Data Interchange Format"}
+      - {element: "Permet l'interrogation et la modification des services d'annuaire. A été initialement conçu pour accéder de manière légère aux annuaires X.500", reponse: "Lightweight Directory Access Protocol"}
+
+  - id: 23
+    type: multiple
+    enonce: "Sélectionnez les affirmations correctes dans ce contexte."
+    code: |
+      - Un Windows Server 2022 est le contrôleur d'un domaine Active Directory.
+      - Deux utilisateurs du domaine, "Pierre" et "Marie", sont membres du groupe "GG_Bureautique".
+      - Un Windows Server 2022, nommé SRV1, est membre du domaine. Un dossier "Bureautique"
+        est créé sur le disque D: (NTFS) du serveur. L'administrateur attribue au groupe
+        "GG_Bureautique" le droit NTFS "Modification" sur ce dossier.
+      - Un client Windows 10 est joint au domaine.
+      - Le dossier "Bureautique" est partagé avec les droits SMB uniquement pour l'utilisateur
+        "Pierre", les droits NTFS sont laissés par défaut.
+    propositions:
+      - {texte: "Pierre se connecte sur le PC Windows 10 et accède au dossier partagé `\\\\SRV1\\Bureautique`. Il peut voir le dossier et y créer des fichiers", correcte: true}
+      - {texte: "Pierre se connecte sur le PC Windows 10 et accède au dossier partagé `\\\\SRV1\\Bureautique`. Il peut voir le dossier mais pas son contenu"}
+      - {texte: "L'utilisatrice du domaine « Marie » ouvre une session sur le serveur SRV1. Elle voit le dossier `D:\\Bureautique`, peut en lire le contenu et a le droit de le modifier", correcte: true}
+      - {texte: "L'utilisatrice du domaine « Marie » ouvre une session sur le PC Windows 10, elle ne peut pas accéder au contenu de `\\\\SRV1\\Bureautique`", correcte: true}
+      - {texte: "L'utilisatrice du domaine « Marie » ouvre une session sur le PC Windows 10. Elle voit le contenu de `\\\\SRV1\\Bureautique`, mais ne peut pas le modifier"}
+    explication: "Les droits effectifs à travers le réseau = le plus restrictif entre SMB et NTFS. Marie a le droit NTFS « Modification » en local sur SRV1, mais aucun droit SMB : elle ne peut pas passer par le partage. Pierre a les deux."
+
+  - id: 24
+    type: multiple
+    enonce: "Vous devez installer deux nouveaux ordinateurs et les intégrer à votre domaine Active Directory. Que devez-vous paramétrer généralement sur chaque ordinateur pour pouvoir leur faire rejoindre le domaine AD ?"
+    propositions:
+      - {texte: "Vous indiquez l'adresse de serveur DNS 8.8.8.8 dans le paramétrage réseau"}
+      - {texte: "Vous devez pouvoir faire un ping réussi sur l'adresse IP du contrôleur de domaine, ICMP doit être autorisé"}
+      - {texte: "L'ordinateur doit avoir une adresse IP et un masque de sous-réseau", correcte: true}
+      - {texte: "Vous indiquez les adresses IP des contrôleurs de domaine comme adresses de serveur DNS", correcte: true}
+      - {texte: "Vous devez désactiver le pare-feu Windows « private »"}
+    explication: "Il faut une IP, un masque et un DNS (en général le contrôleur de domaine). Pas besoin de modifier le pare-feu, et le ping ne sert qu'à vérifier la connectivité."

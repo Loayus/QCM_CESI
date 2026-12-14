@@ -1,0 +1,496 @@
+# QCM : Système d'information - CCTL Interactions systèmes et Scripting
+# Source : correction CCTL "Administration du S.I. - Interactions systèmes et scripting"
+#          (Supervision, Virtualisation, PowerShell, Sauvegardes et sécurité)
+# La question à réponse ouverte (snmpwalk) a été transformée en question à réponse unique.
+# Format : voir systeme-information-cctl.yml
+
+titre: "Système d'information - CCTL Interactions systèmes et Scripting"
+note_sur: 20
+
+bareme:
+  unique:
+    0: 1
+  multiple:
+    0: 1
+    1: 0.5
+    2: 0.2
+  association:
+    0: 1
+    1: 0.5
+    2: 0.2
+
+questions:
+  # ---------- Supervision ----------
+  - id: 1
+    type: unique
+    enonce: "Parmi ces propositions, laquelle **n'est pas** une fonction première d'un outil de supervision ?"
+    propositions:
+      - {texte: "Surveillance matérielle (activité d'un équipement, charge...)"}
+      - {texte: "Mesure du réseau (débit, latence, taux d'erreur, QoS...)"}
+      - {texte: "Remontée système (logs, performances, intégrité)"}
+      - {texte: "Gestion du parc informatique (inventaire matériel et logiciel, gestion des licences...)", correcte: true}
+      - {texte: "Performance applicative (transactions web, temps d'affichage...)"}
+    explication: "La gestion de parc relève d'outils comme GLPI, pas de la supervision."
+
+  - id: 2
+    type: unique
+    enonce: "À quoi correspondent les traps SNMP ?"
+    propositions:
+      - {texte: "À des requêtes SNMP envoyées du serveur vers l'agent"}
+      - {texte: "À des requêtes SNMP envoyées de l'agent vers le serveur", correcte: true}
+      - {texte: "À des alarmes envoyées du serveur vers l'agent lorsqu'un problème survient"}
+      - {texte: "À des réponses reçues par le serveur suite à une requête SNMP émise vers l'agent"}
+      - {texte: "À des requêtes informatives envoyées par l'agent sans avoir connaissance de leur bonne réception par le serveur"}
+    explication: "Un trap est un message envoyé spontanément par l'agent au manager (port UDP 162)."
+
+  - id: 3
+    type: unique
+    enonce: "Quel port utilise l'ICMP ?"
+    propositions:
+      - {texte: "53"}
+      - {texte: "80"}
+      - {texte: "67"}
+      - {texte: "21"}
+      - {texte: "Aucun", correcte: true}
+    explication: "ICMP est un protocole de couche 3 : il n'utilise pas de port (contrairement à TCP et UDP)."
+
+  - id: 4
+    type: unique
+    enonce: "`snmpget` est une commande qui permet :"
+    propositions:
+      - {texte: "De lister les OID d'un sous-arbre MIB"}
+      - {texte: "D'obtenir le résultat d'un OID en particulier", correcte: true}
+      - {texte: "De lister l'ensemble des OID d'une MIB"}
+      - {texte: "De lister l'ensemble des MIB"}
+      - {texte: "De définir les autorisations pour la communauté SNMP privée"}
+
+  - id: 5
+    type: unique
+    enonce: "Le protocole SNMP, dans sa version 1, comprend comme élément de sécurité :"
+    propositions:
+      - {texte: "L'authentification des parties communicantes"}
+      - {texte: "Le chiffrement des informations"}
+      - {texte: "Implique principalement une sécurité renforcée"}
+      - {texte: "Le nom de communauté", correcte: true}
+      - {texte: "L'impossibilité de rejouer/réémettre des paquets interceptés"}
+    explication: "SNMPv1 (et v2c) ne protège l'accès que par le nom de communauté, transmis en clair. Authentification et chiffrement n'arrivent qu'avec SNMPv3."
+
+  - id: 6
+    type: unique
+    enonce: "Une entreprise privée souhaitant développer des objets propres à ses équipements doit s'appuyer sur la branche MIB :"
+    propositions:
+      - {texte: "Mgmt"}
+      - {texte: "Private", correcte: true}
+      - {texte: "Security"}
+      - {texte: "Experimental"}
+      - {texte: "Enterprise"}
+    explication: "Les MIB constructeurs sont sous `.1.3.6.1.4` (private), dans la sous-branche enterprises."
+
+  - id: 7
+    type: unique
+    enonce: "En général, une communauté SNMP nommée « public » par défaut est :"
+    propositions:
+      - {texte: "En lecture-écriture"}
+      - {texte: "En écriture"}
+      - {texte: "Sans droits"}
+      - {texte: "En exécution"}
+      - {texte: "En lecture", correcte: true}
+
+  - id: 8
+    type: unique
+    enonce: "Dans la commande SNMP ci-dessous, quelle information est manquante ?"
+    code: "~$ snmpget -v -c public -Ot 172.16.252.2 SNMPv2-MIB::sysName.0"
+    propositions:
+      - {texte: "La communauté"}
+      - {texte: "La version", correcte: true}
+      - {texte: "L'adresse IP de l'agent"}
+      - {texte: "La branche SNMP interrogée"}
+      - {texte: "Aucune, la commande est fonctionnelle"}
+    explication: "L'option `-v` attend une valeur (`1`, `2c` ou `3`)."
+
+  - id: 9
+    type: unique
+    enonce: "Observez la configuration SNMP ci-dessous. Un administrateur souhaite accéder à la branche `.iso.org.dod.internet.mgmt.mib-2.system.sysDescr` depuis l'adresse 192.168.10.68/24. À la vue de ces éléments, l'administrateur :"
+    code: |
+      com2sec public  default         public
+      com2sec private 192.168.1.0/24  private
+      group open  v1  public
+      group close v2c private
+      view system included .1.3.6.1.2.1.1.1
+      view all    included .1
+      access open  "" any noauth exact system none none
+      access close "" any noauth exact all    none none
+    propositions:
+      - {texte: "Peut accéder à la branche, il n'y a aucun problème"}
+      - {texte: "Ne peut pas y accéder car la version 3 de SNMP n'est pas utilisée"}
+      - {texte: "Ne peut pas y accéder car la branche n'existe pas"}
+      - {texte: "Manque d'information pour faire une première analyse"}
+      - {texte: "Ne peut pas y accéder car il n'est pas sur une plage IP correcte", correcte: true}
+    explication: "Réponse attendue par la correction : 192.168.10.68 n'est pas dans 192.168.1.0/24 (la plage autorisée pour la communauté private)."
+
+  - id: 10
+    type: association
+    enonce: "Associez les définitions aux termes auxquels elles correspondent."
+    paires:
+      - {element: "Son objectif est d'historiser la valeur numérique d'une charge dans le temps. Par exemple le pourcentage d'utilisation d'une liaison chez un opérateur télécom", reponse: "Métrologie"}
+      - {element: "Son objectif est de récupérer l'état d'un service à un instant donné", reponse: "Monitoring"}
+      - {element: "Son objectif est de surveiller un système dans son état actuel mais aussi de conserver l'historique des états et valeurs passés", reponse: "Supervision"}
+
+  - id: 11
+    type: unique
+    enonce: "L'architecture d'une MIB est organisée :"
+    propositions:
+      - {texte: "Hiérarchiquement", correcte: true}
+      - {texte: "Matriciellement"}
+      - {texte: "Fonctionnellement"}
+      - {texte: "Aléatoirement"}
+      - {texte: "Verticalement"}
+
+  - id: 12
+    type: unique
+    enonce: "À quoi correspond la chaîne de caractères `1.3.6.1.2.1.2.2.1.10` ?"
+    propositions:
+      - {texte: "À une MIB"}
+      - {texte: "À un OID", correcte: true}
+      - {texte: "À la sortie de la commande snmpwalk"}
+      - {texte: "À l'adresse IP de l'agent SNMP"}
+      - {texte: "À l'identifiant unique d'un équipement"}
+
+  - id: 13
+    type: unique
+    enonce: "Quelle commande faut-il écrire au début (zone soulignée) pour sortir sur la console toutes les informations accessibles sur le périphérique en interrogeant une MIB ?"
+    code: "~$ _________ -v 1 -c public 172.16.252.2"
+    propositions:
+      - {texte: "snmpget"}
+      - {texte: "snmpwalk", correcte: true}
+      - {texte: "snmpset"}
+      - {texte: "snmptranslate"}
+      - {texte: "snmptrap"}
+    explication: "`snmpwalk` parcourt toute l'arborescence (ou une sous-branche) de la MIB. Dans l'examen, c'était une question à réponse ouverte."
+
+  - id: 14
+    type: unique
+    enonce: "Quel est l'objectif du protocole SNMP ?"
+    propositions:
+      - {texte: "Se connecter sur des équipements distants pour en assurer l'administration à travers une console"}
+      - {texte: "Sécuriser les échanges d'une transmission avec un nom de communauté"}
+      - {texte: "Contrôler à distance ou récupérer l'état des principaux constituants du réseau afin d'identifier les problèmes", correcte: true}
+      - {texte: "Définir une arborescence contenant des objets appelés MIB"}
+      - {texte: "Déployer des agents afin d'effectuer l'inventaire de parc"}
+
+  - id: 15
+    type: unique
+    enonce: "Combien de versions de SNMP coexistent, comme le précise la RFC 3584 ?"
+    propositions:
+      - {texte: "2"}
+      - {texte: "3", correcte: true}
+      - {texte: "4"}
+      - {texte: "5"}
+      - {texte: "10"}
+    explication: "SNMPv1, SNMPv2c et SNMPv3."
+
+  - id: 16
+    type: unique
+    enonce: "Sous Windows, dans les propriétés du service SNMP, quel paramétrage est mis par défaut concernant l'acceptation des paquets SNMP ?"
+    propositions:
+      - {texte: "0.0.0.0"}
+      - {texte: "Localhost", correcte: true}
+      - {texte: "Tout le monde"}
+      - {texte: "Rien"}
+      - {texte: "L'adresse IP du manager SNMP"}
+
+  - id: 17
+    type: unique
+    enonce: "Parmi les propositions suivantes, laquelle **ne peut-on pas** superviser ?"
+    propositions:
+      - {texte: "Les systèmes (ex : état de fonctionnement d'un OS, saturation de la mémoire vive)"}
+      - {texte: "Le matériel (ex : état des onduleurs, connectivité des alimentations des serveurs)"}
+      - {texte: "Les applications (ex : l'authentification dans un progiciel métier est opérationnelle)"}
+      - {texte: "L'environnement (ex : température de la salle serveur)"}
+      - {texte: "Aucune des autres propositions car tout peut être supervisé", correcte: true}
+
+  # ---------- Virtualisation ----------
+  - id: 18
+    type: unique
+    enonce: "Un hyperviseur de type 1 :"
+    propositions:
+      - {texte: "Est installé directement sur un matériel physique", correcte: true}
+      - {texte: "Est installé sur le système d'exploitation"}
+      - {texte: "Ne possède que des émulations de périphériques"}
+      - {texte: "Est plus léger qu'un hyperviseur de type 3"}
+      - {texte: "Requiert l'application spécifique vmmng"}
+    explication: "Type 1 = bare metal (ESXi, Hyper-V, Proxmox). Type 2 = installé sur un OS (VirtualBox, VMware Workstation)."
+
+  - id: 19
+    type: unique
+    enonce: "Le DockerHub est :"
+    propositions:
+      - {texte: "La partie du système contenant les images Docker"}
+      - {texte: "Le référentiel public d'images Docker", correcte: true}
+      - {texte: "Le registre contenant les références d'images Docker"}
+      - {texte: "Le site d'informations et de partage de pratiques autour de Docker"}
+      - {texte: "Le portail de connexion lancé par Docker au démarrage du système"}
+
+  - id: 20
+    type: multiple
+    enonce: "Quelles fonctionnalités du noyau Linux permettent la mise en œuvre de solutions de conteneurisation dans un système GNU/Linux ? (2 réponses)"
+    propositions:
+      - {texte: "Les control groups (cgroups)", correcte: true}
+      - {texte: "Les namespaces", correcte: true}
+      - {texte: "Les instructions INTEL-VT"}
+      - {texte: "La commande chroot"}
+      - {texte: "Le programme « System Daemon » (Systemd)"}
+    explication: "Les namespaces isolent (processus, réseau, montages...), les cgroups limitent les ressources (CPU, RAM...)."
+
+  - id: 21
+    type: unique
+    enonce: "Dans un conteneur, le noyau du système d'exploitation utilisé par l'application est :"
+    propositions:
+      - {texte: "Celui du système hôte", correcte: true}
+      - {texte: "Celui installé dans le conteneur"}
+      - {texte: "Celui installé dans la première couche du conteneur"}
+      - {texte: "Celui installé dans l'hyperviseur"}
+      - {texte: "Celui du système exécutant la commande docker"}
+
+  - id: 22
+    type: unique
+    enonce: "Lequel de ces types de virtualisation **n'existe pas** ?"
+    propositions:
+      - {texte: "Virtualisation d'application"}
+      - {texte: "Virtualisation du poste de travail"}
+      - {texte: "Virtualisation de stockage"}
+      - {texte: "Virtualisation de réseau"}
+      - {texte: "Toutes les propositions existent", correcte: true}
+
+  - id: 23
+    type: unique
+    enonce: "Dans le cas de serveurs d'infrastructure Microsoft devant héberger Active Directory (multi contrôleurs de domaine), Serveur de Fichiers, RDS, quelle virtualisation semble a priori la plus appropriée ?"
+    propositions:
+      - {texte: "Conteneurisation"}
+      - {texte: "Virtualisation de serveurs", correcte: true}
+      - {texte: "Virtualisation de stockage"}
+      - {texte: "Virtualisation de bureaux"}
+      - {texte: "VSA"}
+
+  - id: 24
+    type: unique
+    enonce: "Parmi les propositions suivantes, laquelle est un avantage de Docker ?"
+    propositions:
+      - {texte: "Docker protège d'une corruption du système"}
+      - {texte: "Docker élimine les problèmes de gestion des conflits applicatifs", correcte: true}
+      - {texte: "Docker automatise la gestion des machines virtuelles"}
+      - {texte: "Docker permet la gestion d'un volume de données plus grand"}
+      - {texte: "Docker est indépendant du système d'exploitation"}
+    explication: "Chaque conteneur embarque ses propres dépendances : deux applications n'entrent plus en conflit."
+
+  - id: 25
+    type: unique
+    enonce: "Quelle action **n'est pas** liée à la virtualisation ?"
+    propositions:
+      - {texte: "Dissocier la gestion physique des disques des serveurs qui les utilisent"}
+      - {texte: "Dissocier le poste de l'utilisateur de sa machine physique"}
+      - {texte: "Partitionner un serveur en plusieurs serveurs indépendants"}
+      - {texte: "Empaqueter une application et ses dépendances dans une bulle applicative isolée"}
+      - {texte: "Autoriser l'authentification de plusieurs utilisateurs sur un poste de travail", correcte: true}
+
+  - id: 26
+    type: unique
+    enonce: "Dans le cas d'un hébergeur de sites web qui possède de multiples serveurs Apache et sites hébergés, quelle virtualisation semble a priori la plus appropriée ?"
+    propositions:
+      - {texte: "Conteneurisation", correcte: true}
+      - {texte: "Virtualisation de serveurs"}
+      - {texte: "VSA"}
+      - {texte: "Virtualisation de bureaux"}
+      - {texte: "VDI"}
+
+  # ---------- PowerShell ----------
+  - id: 27
+    type: unique
+    enonce: "PowerShell passe des objets d'une commande à une autre via :"
+    propositions:
+      - {texte: "IRC"}
+      - {texte: "Le pipeline", correcte: true}
+      - {texte: "SNMP"}
+      - {texte: "Le protocole objectmngt"}
+      - {texte: "Des traps système"}
+
+  - id: 28
+    type: unique
+    enonce: "Quelle est la différence entre `Write-Error` et `Throw` dans les scripts PowerShell ?"
+    code: |
+      # Script 1                          # Script 2
+      For ($i=0; $i -le 10; $i++)         For ($i=0; $i -le 10; $i++)
+      {                                   {
+        If ($i -eq 5)                       If ($i -eq 5)
+        {Write-Error "Error"}               {throw "Error"}
+      }                                   }
+    propositions:
+      - {texte: "Throw met fin à l'ensemble du script"}
+      - {texte: "Write-Error génère une erreur mais ne termine pas le script"}
+      - {texte: "Throw génère une erreur mais ne met pas fin au script", correcte: true}
+      - {texte: "Write-Error génère une erreur et met fin au script"}
+      - {texte: "Throw teste la valeur de la variable Error et, si nécessaire, met fin au script en cours"}
+    explication: "Attention : la correction officielle attend C. En réalité, `Write-Error` génère une erreur non bloquante (le script continue) et `Throw` génère une erreur bloquante qui arrête le script (réponses A/B). Retiens la réponse attendue pour l'examen."
+
+  - id: 29
+    type: unique
+    image: "systeme-information/script-msg.png"
+    enonce: "Vous créez un script pour envoyer des messages au bureau des utilisateurs sur des ordinateurs distants. Cependant, le message ne s'affiche pas sur les ordinateurs distants. En ce qui concerne uniquement les lignes 6 et 23, comment pouvez-vous résoudre ce problème ?"
+    propositions:
+      - {texte: "Ligne 23 : supprimer le paramètre `/V`"}
+      - {texte: "Ligne 23 : remplacer `$message` par `$using:message`", correcte: true}
+      - {texte: "Entrer `$global:message` en haut du code"}
+      - {texte: "Ligne 6 : ajouter le paramètre `-Prompt`"}
+      - {texte: "Ligne 6 : ajouter le paramètre `-SendWinRM $true`"}
+    explication: "Le bloc `-ScriptBlock` s'exécute sur la machine distante, où `$message` n'existe pas. `$using:message` transmet la variable locale à la session distante."
+
+  - id: 30
+    type: unique
+    enonce: "Laquelle des applets de commande PowerShell suivantes vous aide à gérer plus facilement la stratégie de groupe ?"
+    propositions:
+      - {texte: "Move-VM"}
+      - {texte: "Get-ResultantSetOfPolicy", correcte: true}
+      - {texte: "Set-VMCPUCount"}
+      - {texte: "Aucune de ces réponses"}
+      - {texte: "Update-GPO"}
+    explication: "`Get-GPResultantSetOfPolicy` (RSoP) donne le jeu de stratégies effectivement appliqué. `Update-GPO` n'existe pas (c'est `gpupdate` / `Invoke-GPUpdate`)."
+
+  - id: 31
+    type: unique
+    enonce: "Que fait la commande suivante ?"
+    code: "PS C:\\> Get-VpnConnection -Name \"Test3\" -AllUserConnection"
+    propositions:
+      - {texte: "Elle permet de créer une connexion VPN nommée Test3 dans l'annuaire téléphonique global pour tous les utilisateurs"}
+      - {texte: "Elle permet d'obtenir une connexion VPN standard"}
+      - {texte: "Elle récupère la connexion VPN nommée Test3 à partir de l'annuaire téléphonique global", correcte: true}
+      - {texte: "Elle affiche l'ensemble des connexions VPN actives sur le poste Test3"}
+      - {texte: "Elle autorise tous les utilisateurs de l'annuaire sur la connexion Test3"}
+
+  - id: 32
+    type: unique
+    enonce: "Que fait le script ci-dessous ?"
+    code: |
+      $folderPath = $env:SystemDrive + "\Public"
+      $shareName = "Public"
+      Security $folderPath @{"CONTOSO\Julien"="FullControl";"CONTOSO\Benjamin"="ReadAndExecute"}
+    propositions:
+      - {texte: "Créer des droits NTFS spécifiques pour l'ensemble des partages"}
+      - {texte: "Définir les autorisations du partage et les droits NTFS"}
+      - {texte: "Partager en public le système de fichier NTFS"}
+      - {texte: "Définir le chemin d'accès au dossier qui sera partagé (variable `$folderPath`), puis le nom du partage (variable `$shareName`) avec les autorisations et droits NTFS", correcte: true}
+      - {texte: "Récupérer les partages en cours dans les variables `$folderPath` et `$shareName` et afficher la liste des autorisations NTFS"}
+
+  - id: 33
+    type: unique
+    enonce: "Quel module est requis pour gérer les utilisateurs locaux ?"
+    propositions:
+      - {texte: "ActiveDirectory"}
+      - {texte: "Microsoft.PowerShell.LocalAccounts", correcte: true}
+      - {texte: "Microsoft.PowerShell.Utility"}
+      - {texte: "Microsoft.PowerShell.UsrMngt"}
+      - {texte: "User.Management"}
+
+  - id: 34
+    type: unique
+    enonce: "Comment obtenir le numéro de version de PowerShell ?"
+    propositions:
+      - {texte: "Ver"}
+      - {texte: "$Host.Version"}
+      - {texte: "(Get-Host).Version"}
+      - {texte: "PSVersionTable", correcte: true}
+      - {texte: "PS.GetVer"}
+    explication: "`$PSVersionTable` donne la version du moteur PowerShell. `$Host.Version` donne la version de l'hôte, qui peut être différente."
+
+  - id: 35
+    type: unique
+    enonce: "Parmi les commandes suivantes, laquelle a la capacité d'interagir avec un ordinateur à distance ?"
+    propositions:
+      - {texte: "Invoke-Command", correcte: true}
+      - {texte: "Enter-PSSession"}
+      - {texte: "Get-CimInstance"}
+      - {texte: "Get-WmiObject"}
+      - {texte: "Get-Host"}
+
+  # ---------- Sauvegardes et sécurité ----------
+  - id: 36
+    type: unique
+    enonce: "Lequel de ces mots de passe est mathématiquement le plus sécurisé (autrement dit, le plus long à casser) ? (On considère qu'ils utilisent tous le même alphabet.)"
+    propositions:
+      - {texte: "ExiaForever"}
+      - {texte: "ultimatecesi"}
+      - {texte: "CesiExia69"}
+      - {texte: "ceciestunlongmotdepasse", correcte: true}
+      - {texte: "Ce$i_007"}
+    explication: "À alphabet égal, c'est la longueur qui fait exploser le nombre de combinaisons."
+
+  - id: 37
+    type: unique
+    enonce: "Quelle caractéristique d'un mot de passe est la plus importante dans une politique de stratégie de mot de passe ?"
+    propositions:
+      - {texte: "Longueur", correcte: true}
+      - {texte: "Diversité des caractères"}
+      - {texte: "Sens"}
+      - {texte: "Durée de vie"}
+      - {texte: "Rémanence"}
+
+  - id: 38
+    type: unique
+    enonce: "Quelle méthode sera utilisée pour enregistrer des données légales pour une longue durée ?"
+    propositions:
+      - {texte: "Stockage"}
+      - {texte: "Sauvegarde"}
+      - {texte: "Archivage", correcte: true}
+      - {texte: "Redondance"}
+      - {texte: "Aucun de ces éléments"}
+
+  - id: 39
+    type: unique
+    enonce: "Quelle méthode sera utilisée pour enregistrer des données avec lesquelles on est en train de travailler ?"
+    propositions:
+      - {texte: "Stockage", correcte: true}
+      - {texte: "Sauvegarde"}
+      - {texte: "Archivage"}
+      - {texte: "Redondance"}
+      - {texte: "Aucun de ces éléments"}
+
+  - id: 40
+    type: unique
+    enonce: "Quelle méthode sera utilisée pour enregistrer des données qui doivent être mises en sécurité et que l'on pourra restaurer en cas de défaillance ?"
+    propositions:
+      - {texte: "Stockage"}
+      - {texte: "Sauvegarde", correcte: true}
+      - {texte: "Archivage"}
+      - {texte: "Redondance"}
+      - {texte: "Aucun de ces éléments"}
+
+  - id: 41
+    type: unique
+    enonce: "Parmi ces éléments, lequel fera partie d'un PCA/PCI (et pas d'un PRA/PRI) ?"
+    propositions:
+      - {texte: "Procédure de restauration d'une VM avec un snapshot de la veille"}
+      - {texte: "Remplacement d'un switch en y injectant une configuration enregistrée sur un FTP"}
+      - {texte: "2 serveurs en Load-Balancing afin d'assurer une redondance", correcte: true}
+      - {texte: "Vérification de l'intégrité d'une BDD avant sa remise en production"}
+      - {texte: "Aucun de ces éléments"}
+    explication: "Le PCA vise à ne pas interrompre le service (redondance). Le PRA intervient après l'incident (restauration, remplacement)."
+
+  - id: 42
+    type: unique
+    enonce: "Quel élément **ne permet PAS** d'assurer la disponibilité d'un système ?"
+    propositions:
+      - {texte: "Le protocole Spanning-Tree sur des commutateurs"}
+      - {texte: "Les protocoles de routage"}
+      - {texte: "Le contrôle de redondance cyclique", correcte: true}
+      - {texte: "Plusieurs serveurs en clusters"}
+      - {texte: "Le RAID 5 avec des disques durs"}
+    explication: "Le CRC détecte des erreurs de transmission (intégrité), il n'apporte aucune disponibilité."
+
+  - id: 43
+    type: unique
+    enonce: "Une entreprise doit, pour des besoins réglementaires, conserver certains fichiers 25 ans. Ils ne seront pas utilisés sauf en cas de contrôle par l'État. En cas d'absence de données, les amendes sont très élevées. Actuellement les données ont 10 ans. Quelle est la pratique à adopter ?"
+    propositions:
+      - {texte: "Les données sont sauvegardées régulièrement avec alternance de complètes et incrémentales"}
+      - {texte: "Les données sont sauvegardées (sauvegarde complète) une seule fois sur des disques à hautes performances"}
+      - {texte: "Les données sont sauvegardées (sauvegarde complète) une seule fois sur des disques à basses performances"}
+      - {texte: "Les données sont archivées en conservant une copie à l'endroit d'origine"}
+      - {texte: "Les données sont archivées (déplacées)", correcte: true}

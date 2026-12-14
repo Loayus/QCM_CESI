@@ -1,0 +1,226 @@
+# QCM : Système d'information - CCTL 1 Cryptographie
+# Source : correction CCTL "Administration du S.I. - Cryptographie" (Crypto bases + Crypto mise en oeuvre)
+# Format : voir systeme-information-cctl.yml
+
+titre: "Système d'information - CCTL 1 Cryptographie"
+note_sur: 20
+
+bareme:
+  unique:
+    0: 1
+  multiple:
+    0: 1
+    1: 0.5
+    2: 0.2
+
+questions:
+  # ---------- Crypto bases ----------
+  - id: 1
+    type: unique
+    enonce: "Quelle notion est utilisée pour passer de `EXIA FOREVER` à `XIEA RFOEVRE` ?"
+    propositions:
+      - {texte: "Substitution"}
+      - {texte: "Inversion"}
+      - {texte: "Transposition", correcte: true}
+      - {texte: "Arrangement"}
+      - {texte: "Combinaison"}
+    explication: "Un chiffrement par transposition (ou par permutation) change l'ordre des lettres : il construit des anagrammes."
+
+  - id: 2
+    type: unique
+    enonce: "Comment appelle-t-on une situation dans laquelle deux données ont un résultat identique avec la même fonction de hachage ?"
+    propositions:
+      - {texte: "Collision", correcte: true}
+      - {texte: "Restitution"}
+      - {texte: "Perturbation"}
+      - {texte: "Modification"}
+      - {texte: "Salage"}
+    explication: "Une collision : deux entrées différentes donnent la même empreinte. Le salage est une parade possible."
+
+  - id: 3
+    type: unique
+    enonce: "Quelle est la caractéristique principale concernant les clés d'un chiffrement symétrique ?"
+    propositions:
+      - {texte: "La clé utilisée pour chiffrer est la même que pour déchiffrer le message", correcte: true}
+      - {texte: "La clé utilisée pour chiffrer est l'inverse de la clé utilisée pour déchiffrer le message"}
+      - {texte: "La clé utilisée pour chiffrer est un modulo de la clé utilisée pour déchiffrer le message"}
+      - {texte: "La clé utilisée pour chiffrer n'a aucun lien avec la clé utilisée pour déchiffrer le message"}
+      - {texte: "La clé utilisée pour chiffrer est obligatoirement plus grande que la clé utilisée pour déchiffrer le message"}
+    explication: "La symétrie vient du fait que la même clé sert à chiffrer et à déchiffrer."
+
+  - id: 4
+    type: unique
+    enonce: "Selon le principe de Kerckhoffs, quel élément (et SEULEMENT cet élément) doit/peut être aisément modifiable pour assurer la sécurité du cryptosystème ?"
+    propositions:
+      - {texte: "L'algorithme"}
+      - {texte: "La clé", correcte: true}
+      - {texte: "Aucun des éléments ne doit être modifiable, tout doit rester secret"}
+      - {texte: "Tous les éléments peuvent être modifiables, rien n'est secret"}
+      - {texte: "Un élément aléatoire au sein du cryptosystème"}
+    explication: "La sécurité d'un cryptosystème ne doit reposer que sur le secret de la clé : tout le reste est supposé public."
+
+  - id: 5
+    type: unique
+    enonce: "Quel est le résultat de ce message si on le chiffre avec ROT13 : `exia forever` ?"
+    propositions:
+      - {texte: "dwhz enqdudq"}
+      - {texte: "qjum radqhqd"}
+      - {texte: "rkvn sberire", correcte: true}
+      - {texte: "slwo tcfsjsf"}
+      - {texte: "tmxp udgtktg"}
+    explication: "ROT13 est un chiffre de César avec un décalage de 13 : le « e » devient « r », le « x » devient « k »..."
+
+  - id: 6
+    type: unique
+    enonce: "De quelle forme est la clé de chiffrement lorsqu'on utilise le chiffre de Hill ?"
+    propositions:
+      - {texte: "Un chiffre"}
+      - {texte: "Un nombre constitué d'au moins 4 caractères"}
+      - {texte: "Un mot de 6 caractères"}
+      - {texte: "Une matrice", correcte: true}
+      - {texte: "Une phrase d'une longueur aléatoire"}
+    explication: "Le chiffre de Hill étend le chiffrement affine à des blocs : la clé est une matrice."
+
+  - id: 7
+    type: unique
+    enonce: "Je chiffre le message `MA VIE POUR LA HORDE` avec la clé `ZOG` et j'obtiens `LOBHSVNIXKONNFJD`. Quelle technique de chiffrement ai-je utilisée ?"
+    propositions:
+      - {texte: "Carré de Polybe"}
+      - {texte: "Chiffre des templiers"}
+      - {texte: "Chiffre de Vigenère", correcte: true}
+      - {texte: "Code de César"}
+      - {texte: "Une autre technique non listée"}
+    explication: "Vigenère est un chiffrement par substitution polyalphabétique avec une clé (ici ZOG) : une même lettre claire peut donner des lettres chiffrées différentes."
+
+  - id: 8
+    type: unique
+    enonce: "Je chiffre le message `POUR L ALLIANCE` et j'obtiens `35 34 45 42 31 11 31 31 24 11 33 13 15`. Quelle technique de chiffrement ai-je utilisée ?"
+    propositions:
+      - {texte: "Carré de Polybe", correcte: true}
+      - {texte: "Chiffre des templiers"}
+      - {texte: "Chiffre de Vigenère"}
+      - {texte: "Code de César"}
+      - {texte: "Une autre technique non listée"}
+    explication: "Le carré de Polybe place l'alphabet dans un tableau 5×5 : chaque lettre est remplacée par son numéro de ligne et de colonne (P = 35)."
+
+  # ---------- Crypto mise en oeuvre ----------
+  - id: 9
+    type: unique
+    enonce: "Quel algorithme **n'est PAS** une fonction de hachage ?"
+    propositions:
+      - {texte: "MD4"}
+      - {texte: "MD5"}
+      - {texte: "CRC32"}
+      - {texte: "SHA"}
+      - {texte: "RSA", correcte: true}
+    explication: "RSA est un algorithme de chiffrement asymétrique, pas une fonction de hachage."
+
+  - id: 10
+    type: unique
+    enonce: "En théorie et en premier lieu, dans un système de chiffrement asymétrique, lorsque je chiffre un message avec une **clé publique**, quel élément est assuré ?"
+    propositions:
+      - {texte: "La confidentialité", correcte: true}
+      - {texte: "L'intégrité"}
+      - {texte: "La disponibilité"}
+      - {texte: "La non-répudiation"}
+      - {texte: "L'authentification"}
+    explication: "Seul le détenteur de la clé privée pourra déchiffrer : c'est la confidentialité."
+
+  - id: 11
+    type: unique
+    enonce: "En théorie et en premier lieu, dans un système de chiffrement asymétrique, lorsque je chiffre un message avec une **clé privée**, quel élément est assuré ?"
+    propositions:
+      - {texte: "La confidentialité"}
+      - {texte: "L'intégrité"}
+      - {texte: "La disponibilité"}
+      - {texte: "La non-répudiation"}
+      - {texte: "L'authentification", correcte: true}
+    explication: "Tout le monde peut déchiffrer avec ma clé publique, mais seul moi ai pu chiffrer avec ma clé privée : cela prouve que le message vient de moi (authentification)."
+
+  - id: 12
+    type: unique
+    enonce: "Quelle phrase est **FAUSSE** concernant IPsec ?"
+    propositions:
+      - {texte: "IPsec s'applique à tout le trafic qui franchit le périmètre"}
+      - {texte: "IPsec est complètement transparent pour les applications"}
+      - {texte: "IPsec est assez simple à comprendre et est d'ailleurs référencé en une seule RFC", correcte: true}
+      - {texte: "IPsec est robuste et assure la confidentialité des données"}
+      - {texte: "IPsec utilise l'AH et l'ESP pour chiffrer les données"}
+    explication: "IPsec est un ensemble de technologies et de protocoles : pas moins de 40 RFC y font référence (ESP, IKE, AH...)."
+
+  - id: 13
+    type: unique
+    enonce: "AH (Authentication Header) et ESP (Encapsulating Security Payload) sont des composantes de quelle technologie ?"
+    propositions:
+      - {texte: "MPLS"}
+      - {texte: "GRE"}
+      - {texte: "PPTP"}
+      - {texte: "IPsec", correcte: true}
+      - {texte: "IKE"}
+    explication: "AH (RFC 2402) et ESP (RFC 2406) sont les deux protocoles de protection des données de la spécification IPsec."
+
+  - id: 14
+    type: unique
+    enonce: "L2TP combine des fonctionnalités de 2 autres protocoles tunnel, lesquels ?"
+    propositions:
+      - {texte: "L2F et PPTP", correcte: true}
+      - {texte: "L2F et GRE"}
+      - {texte: "PPTP et GRE"}
+      - {texte: "IPsec et SSL"}
+      - {texte: "SSL et PPTP"}
+    explication: "L2TP combine L2F (Cisco) et PPTP (Microsoft)."
+
+  - id: 15
+    type: unique
+    enonce: "Qu'est-ce qu'une Autorité de Certification ?"
+    propositions:
+      - {texte: "Composant décisionnel et de confiance dans le processus de certification qui cautionne l'application de la politique de certification de l'organisme", correcte: true}
+      - {texte: "Ensemble de composants physiques, de procédures humaines et de logiciels destinés à gérer les clés publiques des utilisateurs d'un système"}
+      - {texte: "Carte d'identité numérique utilisée principalement pour identifier et authentifier une personne physique ou morale, mais aussi pour chiffrer des échanges"}
+      - {texte: "Système qui permet à la fois de chiffrer et de déchiffrer des messages à l'aide d'un même mot clé"}
+      - {texte: "Aucune des définitions"}
+    explication: "À ne pas confondre avec la PKI (réponse B), le certificat (réponse C) ou le serveur qui héberge l'autorité."
+
+  - id: 16
+    type: unique
+    enonce: "Quel élément **n'est PAS** vérifié à l'aide des certificats électroniques ?"
+    propositions:
+      - {texte: "La confidentialité"}
+      - {texte: "L'intégrité"}
+      - {texte: "La disponibilité", correcte: true}
+      - {texte: "Aucune des réponses"}
+      - {texte: "L'authentification"}
+    explication: "Un certificat peut servir à l'authentification, la confidentialité et l'intégrité, mais il ne peut pas assurer la disponibilité d'un système."
+
+  - id: 17
+    type: unique
+    enonce: "Selon la norme X.509, quel élément **n'est PAS** inscrit dans un certificat électronique ?"
+    propositions:
+      - {texte: "Nom du propriétaire"}
+      - {texte: "Validité"}
+      - {texte: "Clé publique"}
+      - {texte: "Algorithme de chiffrement"}
+      - {texte: "Taille du certificat", correcte: true}
+    explication: "Un certificat X.509 contient le propriétaire, la période de validité, la clé publique et l'algorithme utilisé, mais pas sa propre taille."
+
+  - id: 18
+    type: unique
+    enonce: "Quel standard **n'est PAS** supporté ou utilisé par OpenSSL ?"
+    propositions:
+      - {texte: "MD5", correcte: true}
+      - {texte: "RC4"}
+      - {texte: "RSA"}
+      - {texte: "SHA"}
+      - {texte: "Toutes les méthodes sont supportées par OpenSSL"}
+    explication: "Attention : la correction officielle coche MD5, alors que son propre commentaire précise qu'OpenSSL est compatible avec MD5, RC4, RSA et SHA (ce qui donnerait la réponse E). La réponse attendue reste MD5."
+
+  - id: 19
+    type: unique
+    enonce: "Quel système **ne permet pas** de faire de l'authentification ?"
+    propositions:
+      - {texte: "Un mot de passe"}
+      - {texte: "La biométrie"}
+      - {texte: "Un code PIN"}
+      - {texte: "Un login seul", correcte: true}
+      - {texte: "Un certificat"}
+    explication: "Un login seul ne permet qu'une identification. Pour une authentification, il faut un élément secret connu ou possédé uniquement par son propriétaire."

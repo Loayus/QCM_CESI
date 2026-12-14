@@ -1,0 +1,363 @@
+# QCM : Système d'information - CCTL C (Interaction systèmes)
+# Source : correction CCTL "Interaction systèmes" (Sauvegarde, Scripting, Supervision)
+# Format : voir systeme-information-cctl.yml
+
+titre: "Système d'information - CCTL C Interaction systèmes"
+note_sur: 20
+
+bareme:
+  unique:
+    0: 1
+  multiple:
+    0: 1
+    1: 0.5
+    2: 0.2
+  association:
+    0: 1
+    1: 0.5
+    2: 0.2
+
+questions:
+  # ---------- Sauvegarde ----------
+  - id: 1
+    type: unique
+    enonce: "Dans une politique de sauvegarde incrémentielle, quel est l'un de ses principaux avantages ?"
+    propositions:
+      - {texte: "Elle offre une meilleure sécurité de données"}
+      - {texte: "Elle est plus rapide à restaurer qu'une sauvegarde complète"}
+      - {texte: "Elle nécessite moins d'espace de stockage", correcte: true}
+      - {texte: "Elle ne nécessite pas de sauvegarde initiale"}
+      - {texte: "Elle élimine totalement les pertes de données"}
+    explication: "Une sauvegarde incrémentielle ne copie que les données modifiées depuis la dernière sauvegarde : gain de place et de temps."
+
+  - id: 2
+    type: multiple
+    enonce: "Quelles sont les bonnes pratiques à adopter pour sécuriser les sauvegardes de données ?"
+    propositions:
+      - {texte: "Sauvegarder uniquement les données critiques"}
+      - {texte: "Stocker une copie hors site", correcte: true}
+      - {texte: "Réaliser des tests réguliers de restauration", correcte: true}
+      - {texte: "Utiliser des mots de passe faibles pour simplifier l'accès aux sauvegardes"}
+      - {texte: "Chiffrer les sauvegardes", correcte: true}
+    explication: "La sécurisation des sauvegardes combine chiffrement, tests et redondance géographique."
+
+  - id: 3
+    type: multiple
+    enonce: "Quelles métriques permettent d'évaluer l'efficacité d'une politique de sauvegarde ?"
+    propositions:
+      - {texte: "Le RTO (Recovery Time Objective)", correcte: true}
+      - {texte: "Le RPO (Recovery Point Objective)", correcte: true}
+      - {texte: "Le temps moyen entre les sauvegardes"}
+      - {texte: "Le taux d'erreurs lors des restaurations", correcte: true}
+      - {texte: "Le taux de satisfaction des utilisateurs finaux"}
+    explication: "Ces métriques vérifient que la politique de sauvegarde répond aux besoins de l'entreprise. (Dans le sujet, la réponse A était écrite « RPO (Recovery Time Objective) » : c'est bien le RTO.)"
+
+  - id: 4
+    type: association
+    enonce: "Dans un contexte de continuité d'activité au sein d'une entreprise, associez chaque élément avec sa définition."
+    paires:
+      - {element: "RTO (Recovery Time Objective)", reponse: "Durée maximale admissible d'interruption d'une activité critique avant que cela n'impacte gravement l'organisation"}
+      - {element: "RPO (Recovery Point Objective)", reponse: "Perte de données maximale admissible en cas d'incident, exprimée en temps"}
+      - {element: "BIA (Business Impact Analysis)", reponse: "Processus permettant d'évaluer les impacts potentiels d'une interruption d'activité"}
+      - {element: "PRA (Plan de Reprise d'Activité)", reponse: "Plan détaillant les actions pour rétablir les systèmes après un sinistre"}
+      - {element: "PCA (Plan de Continuité d'Activité)", reponse: "Ensemble de mesures préventives et correctives pour garantir la continuité des activités critiques"}
+
+  - id: 5
+    type: multiple
+    enonce: "Quels sont les principaux avantages offerts par une sauvegarde sur le cloud ?"
+    propositions:
+      - {texte: "Accessible depuis n'importe où", correcte: true}
+      - {texte: "Temps de restauration plus rapide qu'une sauvegarde locale"}
+      - {texte: "Nécessité d'une connexion Internet fiable"}
+      - {texte: "Protection contre les catastrophes locales", correcte: true}
+      - {texte: "Lenteur du téléchargement des données"}
+    explication: "Le cloud apporte flexibilité et résilience, mais il est limité par la bande passante (C et E sont des inconvénients)."
+
+  - id: 6
+    type: unique
+    enonce: "Quel outil est souvent utilisé pour automatiser les politiques de sauvegarde dans les grandes entreprises ?"
+    propositions:
+      - {texte: "Une plateforme de gestion de projets"}
+      - {texte: "Un logiciel de gestion de bases de données"}
+      - {texte: "Un logiciel de sauvegarde et de restauration", correcte: true}
+      - {texte: "Un outil de surveillance réseau"}
+      - {texte: "Une feuille de calcul Excel"}
+
+  - id: 7
+    type: multiple
+    enonce: "Quels sont les avantages d'une sauvegarde différentielle ?"
+    propositions:
+      - {texte: "Réduction des coûts liés aux supports"}
+      - {texte: "Temps de restauration rapide", correcte: true}
+      - {texte: "Moins d'espace requis qu'une sauvegarde complète", correcte: true}
+      - {texte: "Sauvegarde rapide par rapport à l'incrémentielle"}
+      - {texte: "Facilité de combinaison avec des sauvegardes complètes", correcte: true}
+    explication: "La différentielle trouve un équilibre entre l'espace requis et la facilité de restauration (complète + dernière différentielle)."
+
+  - id: 8
+    type: unique
+    enonce: "Quel type de sauvegarde est le plus rapide à effectuer au quotidien, mais peut être plus long à restaurer ?"
+    propositions:
+      - {texte: "Sauvegarde complète"}
+      - {texte: "Sauvegarde incrémentielle", correcte: true}
+      - {texte: "Sauvegarde différentielle"}
+      - {texte: "Sauvegarde locale"}
+      - {texte: "Sauvegarde hybride"}
+    explication: "L'incrémentielle ne copie que ce qui a changé depuis la dernière sauvegarde (complète ou incrémentielle), mais la restauration demande toute la chaîne."
+
+  - id: 9
+    type: association
+    enonce: "Associez chaque type de sauvegarde avec sa description."
+    paires:
+      - {element: "Sauvegarde complète", reponse: "Inclut toutes les données sélectionnées, indépendamment des sauvegardes précédentes"}
+      - {element: "Sauvegarde incrémentale", reponse: "Ne sauvegarde que les données modifiées depuis la dernière sauvegarde complète ou incrémentale"}
+      - {element: "Sauvegarde différentielle", reponse: "Sauvegarde uniquement les données modifiées depuis la dernière sauvegarde complète"}
+      - {element: "Sauvegarde miroir", reponse: "Copie exacte des données sans compression ni versioning"}
+      - {element: "Sauvegarde continue", reponse: "Capture chaque modification des données en temps réel pour une récupération à tout moment"}
+
+  - id: 10
+    type: unique
+    enonce: "Dans un contexte de sauvegarde, quelle stratégie réduit les risques de compromission en cas de cyberattaque ?"
+    propositions:
+      - {texte: "Sauvegarde incrémentielle quotidienne"}
+      - {texte: "Application de la règle 3-2-1", correcte: true}
+      - {texte: "Utilisation de disques durs externes uniquement"}
+      - {texte: "Limitation des sauvegardes hors site"}
+      - {texte: "Compression des données avant stockage"}
+    explication: "La règle 3-2-1 : trois copies des données, sur deux supports différents, dont une copie hors site."
+
+  # ---------- Scripting ----------
+  - id: 11
+    type: unique
+    enonce: "Que fait ce script Bash ?"
+    code: |
+      domaine=vm1235.ledomainecctl.lan
+      openssl genrsa -aes128 2048 > $domaine.key
+      openssl rsa -in $domaine.key -out $domaine.key
+      openssl req -utf8 -new -key $domaine.key -out $domaine.csr
+      openssl x509 -in $domaine.csr -out $domaine.crt -req -signkey $domaine.key -days 3650
+    propositions:
+      - {texte: "Il génère un certificat SSL/TLS auto-signé pour un domaine donné en utilisant une clé privée de longueur 2048", correcte: true}
+      - {texte: "Il génère une autorité de certification qui va délivrer des certificats SSL/TLS pour des domaines privés"}
+      - {texte: "Il génère une demande de certificat SSL/TLS et l'envoie à une autorité de certification publique"}
+      - {texte: "Il génère un certificat SSL/TLS auto-signé pour un domaine donné en utilisant une clé privée de longueur 128"}
+      - {texte: "Il génère un certificat SSL/TLS wildcard X.509"}
+    explication: "`openssl genrsa` génère une clé RSA privée de 2048 bits (`-aes128` la protège par un mot de passe). Le CSR est ensuite signé avec sa propre clé (`-signkey`) : certificat auto-signé."
+
+  - id: 12
+    type: multiple
+    enonce: "Voici le contenu d'un script Shell bash. Cochez les propositions qui permettent de l'exécuter."
+    code: |
+      #!/bin/bash
+      fonctiondetest(){
+        echo "Ma première fonction"
+      }
+      fonctiondetest
+    propositions:
+      - {texte: "J'enregistre ce script dans un fichier, par exemple `fonctionDeTest.sh`, j'ajoute les permissions d'exécution avec `chmod +x fonctionDeTest.sh`, je me place dans le dossier où est le script et je l'exécute avec `./fonctionDeTest.sh`", correcte: true}
+      - {texte: "J'enregistre ce script dans un fichier, par exemple `fonctionDeTest`, j'ajoute les permissions d'exécution avec `chmod +x fonctionDeTest`, je me place dans le dossier où est le script et je l'exécute avec `./fonctionDeTest`", correcte: true}
+      - {texte: "J'enregistre ce script dans un fichier, par exemple `fonctionDeTest.sh`, et je l'exécute avec `fonctionDeTest.sh` : l'extension est suffisante pour me permettre de l'exécuter quel que soit le dossier"}
+      - {texte: "J'enregistre ce script dans un fichier, par exemple `fonctionDeTest.sh`, je me place dans le dossier où est le script et je l'exécute avec `bash fonctionDeTest.sh`", correcte: true}
+      - {texte: "Il ne pourra pas s'exécuter, `#!/bin/bash` n'est pas un shebang valide"}
+    explication: "Soit `bash nom_du_script`, soit `chmod +x nom_du_script` puis `./nom_du_script`. Sous Linux, l'extension n'a aucune importance."
+
+  - id: 13
+    type: multiple
+    enonce: "Que fait ce script ? Cochez les propositions qui décrivent une ou plusieurs actions faites par ce script."
+    code: |
+      #!/bin/bash
+      cd /home/espace/stockage/
+      timestamp=$(date +%d-%m-%Y_%Hh-%Mmn-%Ss)
+      mysqldump -u root -pMDP blog --log-error=/var/log/mysql/dump-errors.log | gzip -f9 > $timestamp.BLOG.sql.gz
+      echo "Sauvegarde de la base blog: $timestamp.BLOG.sql.gz" > /var/log/sauv_sql.log
+      cat /var/log/mysql/dump-errors.log >> /var/log/sauv_sql.log
+      scp $timestamp.BLOG.sql.gz root@serveur_backup:/home/espace/bdd/
+      rsync -avznu --delete --stats /var/www/blog/ root@serveur_backup:/home/espace/www/blog/ >> /var/log/sauv_sql.log
+      find /home/espace/stockage/bdd/ -name "*.sql*" -mtime +5 -exec rm -vf {} \;
+      ls -l /home/espace/stockage/ >> /var/log/sauv_sql.log
+      mail -s [BLOG]Sauvegarde fred@domaine.tld /log/sauv_sql.log
+    propositions:
+      - {texte: "Il envoie le fichier log par mail", correcte: true}
+      - {texte: "Il sauvegarde une base de données MySQL/MariaDB", correcte: true}
+      - {texte: "Il supprime les sauvegardes locales anciennes (plus de 7 jours)"}
+      - {texte: "Il s'assure après chaque commande que tout s'exécute correctement"}
+      - {texte: "Il synchronise les fichiers d'un site avec un serveur distant", correcte: true}
+    explication: "Le `find ... -mtime +5` supprime les fichiers de plus de 5 jours (et pas 7). Aucun code retour n'est vérifié."
+
+  - id: 14
+    type: unique
+    enonce: "Quelle est la seule commande valide et bien formée pour interroger les utilisateurs dans une unité organisationnelle spécifique ?"
+    propositions:
+      - {texte: "`get-aduser -filter * -searchbase \"ou=users,dc=cesi-formation,dc=fr\"`", correcte: true}
+      - {texte: "`get-aduser -filter \"ou=user,dc=cesi-formation,dc=fr\"`"}
+      - {texte: "`set-aduser -filter * -searchbase \"ou=users,dc=cesi-formation,dc=fr\"`"}
+      - {texte: "`get-user -filter * -searchbase \"ou=users,dc=cesi-formation,dc=fr\"`"}
+      - {texte: "`dadcmd -searchbase \"ou=users,dc=cesi-formation,dc=fr\"`"}
+    explication: "`Get-ADUser` interroge les utilisateurs AD, `-Filter *` les récupère tous, `-SearchBase` cible l'OU."
+
+  - id: 15
+    type: unique
+    enonce: "Cochez l'opérateur utilisé pour passer la sortie d'une commande comme entrée à une autre commande en PowerShell."
+    propositions:
+      - {texte: "`|`", correcte: true}
+      - {texte: "`&`"}
+      - {texte: "`,`"}
+      - {texte: "`||`"}
+      - {texte: "`>>`"}
+    explication: "Le pipe `|` connecte les commandes et transfère les objets de l'une à l'autre."
+
+  - id: 16
+    type: multiple
+    enonce: "Quelles cmdlets respectent la grammaire et la syntaxe de Microsoft ?"
+    propositions:
+      - {texte: "Get-Action", correcte: true}
+      - {texte: "Add-Thing", correcte: true}
+      - {texte: "Get_Action"}
+      - {texte: "Set_An_information"}
+      - {texte: "Put-Action"}
+    explication: "Une cmdlet suit la forme « Verbe-Nom » avec un verbe approuvé (Get, Set, Add...). `Put` n'est pas un verbe approuvé, et le `_` n'est pas accepté."
+
+  - id: 17
+    type: multiple
+    enonce: "Quels concepts sont essentiels en scripting pour gérer les fichiers et les répertoires ?"
+    propositions:
+      - {texte: "Permissions (chmod)", correcte: true}
+      - {texte: "Lecture de fichiers (cat)", correcte: true}
+      - {texte: "Création de processus concurrents"}
+      - {texte: "Redirections d'entrée/sortie (>, >>)", correcte: true}
+      - {texte: "Gestion de la mémoire RAM"}
+
+  - id: 18
+    type: unique
+    enonce: "Quelle est la cmdlet utilisée pour exporter des données au format CSV ?"
+    propositions:
+      - {texte: "Save-CSV"}
+      - {texte: "Write-CSV"}
+      - {texte: "Set-CSV"}
+      - {texte: "Export-CSV", correcte: true}
+      - {texte: "Export-Data"}
+
+  - id: 19
+    type: unique
+    enonce: "Quelle cmdlet est utilisée pour afficher la version actuelle de PowerShell ?"
+    propositions:
+      - {texte: "Get-Version"}
+      - {texte: "Get-Host", correcte: true}
+      - {texte: "Get-PowerShellVersion"}
+      - {texte: "Get-PSVersion"}
+      - {texte: "Show-Version"}
+    explication: "`Get-Host` affiche des informations sur l'hôte PowerShell, dont sa version (la variable `$PSVersionTable` donne aussi la version du moteur)."
+
+  - id: 20
+    type: multiple
+    enonce: "Quelles sont les bonnes pratiques pour écrire un script PowerShell ?"
+    propositions:
+      - {texte: "Ajouter des commentaires descriptifs", correcte: true}
+      - {texte: "Utiliser des variables explicites", correcte: true}
+      - {texte: "Tester les scripts avant de les exécuter en production", correcte: true}
+      - {texte: "Éviter l'utilisation de cmdlets imbriquées"}
+      - {texte: "Gérer les erreurs avec « try-catch-finally »", correcte: true}
+
+  # ---------- Supervision ----------
+  - id: 21
+    type: unique
+    enonce: "Quel protocole est utilisé pour centraliser les journaux d'événements d'un système informatique ?"
+    propositions:
+      - {texte: "SNMP"}
+      - {texte: "RDP"}
+      - {texte: "Syslog", correcte: true}
+      - {texte: "HTTP"}
+      - {texte: "FTP"}
+
+  - id: 22
+    type: unique
+    enonce: "Dans une architecture de supervision technique, quel protocole est le plus couramment utilisé pour superviser les équipements d'un réseau ?"
+    propositions:
+      - {texte: "FTP"}
+      - {texte: "ICMP"}
+      - {texte: "IMAP"}
+      - {texte: "HTTP"}
+      - {texte: "SNMP", correcte: true}
+
+  - id: 23
+    type: multiple
+    enonce: "Quels éléments peuvent être représentés dans une MIB (Management Information Base) ?"
+    propositions:
+      - {texte: "Utilisation CPU d'un serveur", correcte: true}
+      - {texte: "Température d'un équipement", correcte: true}
+      - {texte: "Historique des alertes Syslog"}
+      - {texte: "Adresse IP d'un hôte"}
+      - {texte: "État d'un port réseau", correcte: true}
+    explication: "Les MIB décrivent des objets SNMP de supervision : performances et état des équipements."
+
+  - id: 24
+    type: unique
+    enonce: "Quel est le principal avantage des OID dans SNMP ?"
+    propositions:
+      - {texte: "Fournir un format lisible pour l'utilisateur"}
+      - {texte: "Identifier de manière unique les objets supervisés", correcte: true}
+      - {texte: "Automatiser la configuration des réseaux"}
+      - {texte: "Protéger les données via un chiffrement"}
+      - {texte: "Remplacer les adresses IP dans les requêtes SNMP"}
+
+  - id: 25
+    type: multiple
+    enonce: "Dans la liste suivante, quels outils de supervision permettent de surveiller l'utilisation des ressources d'un serveur (CPU, RAM, disque) ?"
+    propositions:
+      - {texte: "Grafana"}
+      - {texte: "Cisco Packet Tracer"}
+      - {texte: "Nagios", correcte: true}
+      - {texte: "Wireshark"}
+      - {texte: "Zabbix", correcte: true}
+    explication: "Grafana ne fait que de la visualisation (il affiche les données d'une autre source), Wireshark est un analyseur de paquets."
+
+  - id: 26
+    type: multiple
+    enonce: "Quels sont les avantages qu'offrent des outils open source de supervision tels que Zabbix et Nagios ?"
+    propositions:
+      - {texte: "Coût réduit", correcte: true}
+      - {texte: "Support technique offert par le fabricant"}
+      - {texte: "Communauté active, permettant de résoudre les problèmes rapidement", correcte: true}
+      - {texte: "Documentation limitée pour les utilisateurs"}
+      - {texte: "Flexibilité et personnalisation adaptées aux besoins spécifiques", correcte: true}
+
+  - id: 27
+    type: unique
+    enonce: "En sécurité informatique, quelle méthode permet d'identifier et définir les besoins de supervision fonctionnelle ?"
+    propositions:
+      - {texte: "L'installation des mises à jour"}
+      - {texte: "L'analyse des logs"}
+      - {texte: "La définition des SLA (Service Level Agreements)", correcte: true}
+      - {texte: "La configuration automatisée des alertes"}
+      - {texte: "Le monitoring réseau"}
+    explication: "Les SLA fixent les exigences de disponibilité et de performance : ils servent de base à la supervision fonctionnelle."
+
+  - id: 28
+    type: multiple
+    enonce: "Dans un contexte de supervision technique, quels sont les éléments qui peuvent être supervisés ?"
+    propositions:
+      - {texte: "Le trafic réseau", correcte: true}
+      - {texte: "Les logs système", correcte: true}
+      - {texte: "Les ressources matérielles (processeur, RAM, disque)", correcte: true}
+      - {texte: "La conformité RGPD"}
+      - {texte: "Les performances des bases de données", correcte: true}
+
+  - id: 29
+    type: unique
+    enonce: "Dans un contexte de surveillance de périphériques compatibles SNMP, quel outil permet de traduire un OID en une information lisible ?"
+    propositions:
+      - {texte: "Un visualiseur de logs"}
+      - {texte: "Un analyseur de paquets"}
+      - {texte: "Une console de commande CLI"}
+      - {texte: "Un MIB browser", correcte: true}
+      - {texte: "Une base de données SQL"}
+
+  - id: 30
+    type: unique
+    enonce: "Dans un système de supervision, quels types d'alertes peuvent être configurés par l'administrateur ?"
+    propositions:
+      - {texte: "Les alertes basées sur des seuils (threshold)"}
+      - {texte: "Les alertes en cas de non-respect des SLA"}
+      - {texte: "Les alertes sur des logs applicatifs spécifiques"}
+      - {texte: "Les alertes basées sur des prédictions de panne"}
+      - {texte: "Toutes les réponses sont vraies", correcte: true}
